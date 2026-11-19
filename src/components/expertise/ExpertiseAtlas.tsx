@@ -47,8 +47,11 @@ export function ExpertiseAtlas({ disciplines }: { disciplines: AtlasDiscipline[]
 
   const current = disciplines[active];
 
+  // 2026-11-19: one wrapping element (not a fragment) so the sticky bar is
+  // released at the end of the atlas instead of riding over the closing
+  // enquiry band and the footer.
   return (
-    <>
+    <div className="relative">
       {/* Discipline bar: navigation + progress */}
       <nav
         aria-label="Disciplines on this page"
@@ -178,11 +181,11 @@ export function ExpertiseAtlas({ disciplines }: { disciplines: AtlasDiscipline[]
           <aside aria-label="Building systems drawing" className="hidden lg:col-span-5 lg:block">
             <div className="sticky top-40">
               <div className="overflow-hidden rounded-[3px] border border-(--color-line-strong) bg-white">
-                <div className="flex items-center justify-between border-b border-(--color-line) px-4 py-3 font-mono text-[0.75rem] uppercase tracking-[0.14em]">
-                  <span style={{ color: SYSTEM_TEXT_COLOR[current.slug] }}>
+                <div className="flex items-center justify-between gap-4 border-b border-(--color-line) px-4 py-3 font-mono text-[0.75rem] uppercase tracking-[0.14em] whitespace-nowrap">
+                  <span className="min-w-0 truncate" style={{ color: SYSTEM_TEXT_COLOR[current.slug] }}>
                     {current.code} · {SYSTEM_SHORT[current.slug]}
                   </span>
-                  <span className="text-(--color-steel)">Typical building, not to scale</span>
+                  <span className="hidden shrink-0 text-(--color-steel) xl:inline">Typical building · not to scale</span>
                 </div>
                 <div className="relative h-[24rem] px-2 xl:h-[28rem]">
                   <BuildingModel
@@ -210,6 +213,6 @@ export function ExpertiseAtlas({ disciplines }: { disciplines: AtlasDiscipline[]
           </aside>
         </div>
       </Container>
-    </>
+    </div>
   );
 }

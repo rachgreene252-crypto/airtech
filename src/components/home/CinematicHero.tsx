@@ -3,6 +3,7 @@ import { ButtonLink } from "@/components/ui/Button";
 import type { Route } from "next";
 import { Reveal } from "@/components/ui/Reveal";
 import { SYSTEM_COLOR } from "@/components/engineering/model";
+import { HeroVideo } from "./HeroVideo";
 
 // 2026-10-07 client: the first thing after the video should say what
 // Airtech does. The service line is now the headline; "Keeping Nepal
@@ -32,26 +33,29 @@ const DISCIPLINES = [
  * the text panel began. The bottom edge now fades into the exact same
  * background colour the text panel sits on, so the video dissolves into
  * the page instead of ending at a hard rectangle.
+ *
+ * 2026-11-19: that fade went to flat --color-paper, but the page behind the
+ * text panel is the sitewide artwork (body::before), so a hard line was
+ * still visible. The block is now masked to transparent over its last
+ * 120px, so the render (on its --color-paper stage) feathers into whatever
+ * the page canvas shows. On desktop the block's height is tied to the
+ * viewport (100svh - 540px, 320px min) so eyebrow, headline and Enquire
+ * sit inside the first screen at 1440x900. The video itself only loads on
+ * >=768px without Save-Data / reduced motion (see HeroVideo).
  */
 export function CinematicHero() {
   return (
     <div className="relative w-full">
-      <div className="relative h-[62svh] min-h-[380px] w-full overflow-hidden bg-(--color-paper) sm:h-[74svh]">
-        <video
-          autoPlay
-          muted
-          loop
-          playsInline
+      <div
+        className="relative h-[36svh] min-h-[260px] w-full overflow-hidden bg-(--color-paper) sm:h-[56svh] lg:h-[clamp(320px,calc(100svh-540px),62svh)] lg:min-h-0"
+        style={{
+          maskImage: "linear-gradient(to bottom, #000 calc(100% - 120px), transparent)",
+          WebkitMaskImage: "linear-gradient(to bottom, #000 calc(100% - 120px), transparent)",
+        }}
+      >
+        <HeroVideo
           poster="/images/hero/poster.webp"
-          className="absolute inset-0 h-full w-full object-cover"
-          aria-label="A 3D visualisation of a coordinated MEP installation: ductwork, fire-protection and domestic water pipework, cable tray and a pump skid"
-        >
-          <source src="/videos/hero-mep.mp4" type="video/mp4" />
-        </video>
-        <div
-          aria-hidden="true"
-          className="absolute inset-x-0 bottom-0 h-24 sm:h-32"
-          style={{ background: "linear-gradient(to bottom, transparent, var(--color-paper))" }}
+          label="A 3D visualisation of a coordinated MEP installation: ductwork, fire-protection and domestic water pipework, cable tray and a pump skid"
         />
       </div>
       <HeroTextPanel />
@@ -68,29 +72,29 @@ export function CinematicHero() {
 function HeroTextPanel() {
   return (
     <section
-      className="relative bg-site-texture px-6 py-14 text-center sm:px-10 sm:py-20"
+      className="relative bg-site-texture px-6 pt-8 pb-14 text-center sm:px-10 sm:py-20 lg:pt-10"
       aria-label="Airtech Industries: integrated MEP and HVAC engineering"
     >
-      <div className="mx-auto flex max-w-3xl flex-col items-center">
+      <div className="mx-auto flex max-w-3xl flex-col items-center lg:max-w-[58rem]">
         <Reveal delay={0}>
           <p className="font-mono text-label uppercase tracking-[0.14em] text-(--color-brand-blue)">
             Integrated MEP &amp; HVAC engineering · Nepal · Since 2000
           </p>
         </Reveal>
         <Reveal delay={0.12}>
-          <h1 className="mt-7 max-w-[22ch] font-display text-display-xl font-semibold leading-[1.05] tracking-[-0.025em] text-balance text-(--color-ink) lg:text-[3.75rem]">
+          <h1 className="mt-7 max-w-[22ch] font-display text-display-xl font-semibold leading-[1.05] tracking-[-0.025em] text-balance text-(--color-ink) lg:mt-5 lg:max-w-[24ch] lg:text-[3.75rem]">
             Integrated MEP and HVAC, from first drawing to{" "}
             <span className="text-(--color-brand-blue)">commissioning</span>.
           </h1>
         </Reveal>
         <Reveal delay={0.24}>
-          <p className="mt-7 max-w-xl text-body-l leading-relaxed text-(--color-steel)">
+          <p className="mt-7 max-w-xl text-body-l lg:mt-5 leading-relaxed text-(--color-steel)">
             And the years of support that follow. Six building systems designed, installed and
             maintained by one accountable engineering team.
           </p>
         </Reveal>
         <Reveal delay={0.3}>
-          <ul className="mt-8 flex max-w-2xl flex-wrap justify-center gap-2" aria-label="Engineering disciplines">
+          <ul className="mt-8 flex max-w-2xl flex-wrap justify-center gap-2 lg:mt-6" aria-label="Engineering disciplines">
             {DISCIPLINES.map((d) => (
               <li key={d.href}>
                 <Link
@@ -105,7 +109,7 @@ function HeroTextPanel() {
           </ul>
         </Reveal>
         <Reveal delay={0.36}>
-          <div className="mt-11 flex flex-wrap items-center justify-center gap-7">
+          <div className="mt-11 flex flex-wrap items-center justify-center gap-7 lg:mt-8">
             <ButtonLink href="/contact/project-enquiry" size="lg">
               Enquire
             </ButtonLink>

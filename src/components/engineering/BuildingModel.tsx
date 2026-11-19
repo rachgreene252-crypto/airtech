@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import {
   BASEMENT_SLAB,
@@ -38,6 +39,18 @@ const LINE = "var(--color-line-strong)";
 const PAPER = "var(--color-paper)";
 const EASE = [0.22, 1, 0.36, 1] as const;
 
+/**
+ * Callout labels (2026-11-19): sized from the drawing's rendered scale so
+ * they read at >= 11.5 screen px wherever the model is placed (they were a
+ * fixed 9 units, ~8px in the /expertise panel), with a white halo so pipe
+ * runs never cut through the letters.
+ */
+const LABEL_SCREEN_PX = 11.5;
+const LABEL_MIN = 9;
+const LABEL_MAX = 16;
+const VIEW_LEFT = VIEW_ASSEMBLED[0];
+const VIEW_RIGHT = VIEW_ASSEMBLED[0] + VIEW_ASSEMBLED[2];
+
 
 /**
  * Renders the shared building model. State, not choreography, drives it:
@@ -74,12 +87,30 @@ export function BuildingModel({
   const live = complete || phase === "commissioning" || phase === "amc";
   const view = exploded ? VIEW_EXPLODED : VIEW_ASSEMBLED;
 
+  // Labels only show on the assembled view, so size them for that scale.
+  const svgRef = useRef<SVGSVGElement>(null);
+  const [labelSize, setLabelSize] = useState(12);
+  useEffect(() => {
+    const el = svgRef.current;
+    if (!el || typeof ResizeObserver === "undefined") return;
+    const ro = new ResizeObserver(([entry]) => {
+      const { width, height } = entry.contentRect;
+      if (!width || !height) return;
+      const scale = Math.min(width / VIEW_ASSEMBLED[2], height / VIEW_ASSEMBLED[3]);
+      const size = Math.min(LABEL_MAX, Math.max(LABEL_MIN, LABEL_SCREEN_PX / scale));
+      setLabelSize(Math.round(size * 2) / 2);
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
   // Architecture opacity: ghosted while a system is isolated.
   const shellOpacity = phase === "brief" ? 0 : highlight && !exploded ? 0.28 : 1;
   const blueprint = phase === "engineering";
 
   return (
     <motion.svg
+      ref={svgRef}
       role="img"
       aria-label={title}
       className={className}
@@ -139,6 +170,7 @@ export function BuildingModel({
           live={live}
           phase={phase}
           showLabels={highlight === sys.slug && !exploded}
+          labelSize={labelSize}
           color={colorCoded && !phase ? SYSTEM_COLOR[sys.slug] : undefined}
           reduce={!!reduce}
           t={t}
@@ -215,6 +247,7 @@ function SystemLayer({
   live,
   phase,
   showLabels,
+  labelSize,
   reduce,
   t,
   onHover,
@@ -222,6 +255,7 @@ function SystemLayer({
   color,
 }: {
   color?: string;
+  labelSize: number;
   sys: SystemGeometry;
   index: number;
   state: LayerState;
@@ -305,6 +339,7 @@ function SystemLayer({
           built={built}
           service={phase === "amc"}
           showLabel={showLabels && !!eq.label}
+          labelSize={labelSize}
           reduce={reduce}
           t={t}
         />
@@ -321,11 +356,13 @@ function EquipmentBox({
   staged,
   service,
   showLabel,
+  labelSize,
   reduce,
   t,
   accent,
 }: {
   accent?: string;
+  labelSize: number;
   eq: Equipment;
   stroke: string;
   active: boolean;
@@ -352,6 +389,18 @@ function EquipmentBox({
   const shade = accent ? `color-mix(in srgb, ${accent} 38%, white)` : "var(--color-brand-blue-soft)";
   const fill = outline ? "none" : active ? tint : "var(--color-paper)";
   const dash = outline ? "3 3" : undefined;
+  // Flip the callout to the left when the label would run off the drawing.
+  const labelText = eq.label.toUpperCase();
+  const labelWidth = labelText.length * labelSize * 0.66;
+  // Prefer the side the label fits on; if neither fits, take the roomier
+  // side and slide the text back inside the drawing so it never clips.
+  const ax = b.topCentre[0] + dx;
+  const rightRoom = VIEW_RIGHT - (ax + 23);
+  const leftRoom = ax - 23 - VIEW_LEFT;
+  const flip = labelWidth > rightRoom && (labelWidth <= leftRoom || leftRoom > rightRoom);
+  const labelX = flip
+    ? Math.max(b.topCentre[0] - 23, VIEW_LEFT - dx + labelWidth + 4)
+    : Math.min(b.topCentre[0] + 23, VIEW_RIGHT - dx - labelWidth - 4);
   return (
     <motion.g initial={false} animate={{ x: dx, y: dy }} transition={t(0.9)}>
       <path d={b.top} fill={fill} stroke={stroke} strokeWidth={1} strokeDasharray={dash} />
@@ -370,23 +419,26 @@ function EquipmentBox({
       {showLabel && (
         <g aria-hidden="true">
           <path
-            d={`M${b.topCentre[0]},${b.topCentre[1]} l14,-14 h6`}
+            d={`M${b.topCentre[0]},${b.topCentre[1]} l${flip ? -14 : 14},-14 h${flip ? -6 : 6}`}
             fill="none"
             stroke={accent ?? BLUE}
-            strokeWidth={0.8}
+            strokeWidth={0.9}
           />
           <text
-            x={b.topCentre[0] + 23}
-            y={b.topCentre[1] - 11}
-            fontSize={9}
+            x={labelX}
+            y={b.topCentre[1] - 14 + labelSize * 0.35}
+            textAnchor={flip ? "end" : "start"}
+            fontSize={labelSize}
+            fontWeight={500}
             fontFamily="var(--font-mono)"
-            letterSpacing="0.06em"
+            letterSpacing="0.04em"
             fill="var(--color-ink)"
             style={{ paintOrder: "stroke" }}
-            stroke="var(--color-paper)"
-            strokeWidth={3}
+            stroke="#ffffff"
+            strokeWidth={labelSize * 0.42}
+            strokeLinejoin="round"
           >
-            {eq.label.toUpperCase()}
+            {labelText}
           </text>
         </g>
       )}

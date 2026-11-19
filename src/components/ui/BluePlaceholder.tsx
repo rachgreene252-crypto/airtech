@@ -2,9 +2,14 @@ import { cn } from "@/lib/cn";
 
 /**
  * Replaces TechnicalPlaceholder everywhere a photograph is missing. Never
- * renders a fake photo — a graded blue field with faint architectural
- * line-work (a simplified echo of SystemMotif's stroke language) plus an
- * honest, sentence-case caption instead.
+ * renders a fake photo. 2026-11-19: was a graded dark-blue field, which
+ * read as a broken image beside real photography and broke the "no dark
+ * blocks" rule; now the light brand tint with faint drawing-sheet grid
+ * lines and a thin line-drawn building in text blue, plus an honest,
+ * sentence-case caption in dark ink. The name is kept for its callers.
+ *
+ * Parents that overlay their own text (ProjectTile) can push the icon up
+ * with padding through `className`; the icon scales down for thumbnails.
  */
 export function BluePlaceholder({
   label,
@@ -15,29 +20,40 @@ export function BluePlaceholder({
 }) {
   return (
     <div
-      className={cn("absolute inset-0 flex items-end overflow-hidden p-5", className)}
-      style={{
-        backgroundImage:
-          "linear-gradient(135deg, var(--color-blue-deep) 0%, var(--color-brand-blue) 100%)",
-      }}
+      className={cn(
+        "absolute inset-0 flex items-center justify-center overflow-hidden bg-(--color-brand-blue-tint)",
+        className
+      )}
     >
       <svg
-        className="absolute inset-0 h-full w-full opacity-[0.14]"
+        className="absolute inset-0 h-full w-full text-(--color-brand-blue) opacity-[0.12]"
         viewBox="0 0 300 200"
         preserveAspectRatio="none"
         aria-hidden="true"
       >
         <path
           d="M0 150 H300 M50 0 V200 M150 0 V200 M250 0 V200 M0 55 H300 M0 105 H300"
-          stroke="white"
+          stroke="currentColor"
           strokeWidth={0.75}
           fill="none"
+          vectorEffect="non-scaling-stroke"
         />
-        <circle cx={150} cy={55} r={3} fill="white" />
-        <circle cx={250} cy={105} r={3} fill="white" />
+      </svg>
+      <svg
+        className="relative h-auto w-[34%] max-w-[4.5rem] min-w-6 text-(--color-brand-blue)"
+        viewBox="0 0 48 48"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth={1.25}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+      >
+        {/* Tower + low wing, windows, ground line. */}
+        <path d="M6 42h36M12 42V10l14-4v36M26 16h10v26M17 14h4M17 20h4M17 26h4M17 32h4M30 22h2M30 28h2M30 34h2M17 42v-5h4v5" />
       </svg>
       {label && (
-        <p className="relative font-sans text-label font-medium text-white/80">
+        <p className="absolute inset-x-0 bottom-0 p-5 font-sans text-label font-medium text-(--color-ink-soft)">
           {label}
         </p>
       )}

@@ -88,19 +88,18 @@ export default function CareersPage() {
       </Section>
 
       <Section>
-        <div className="relative isolate overflow-hidden rounded-[6px] bg-(--color-brand-blue) px-8 py-12 text-white sm:px-12 sm:py-14">
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 -z-10 opacity-[0.12] [background-image:linear-gradient(to_right,white_1px,transparent_1px),linear-gradient(to_bottom,white_1px,transparent_1px)] [background-size:48px_48px]"
-          />
+        {/* 2026-11-19: light tinted card with ink text and blue accents (was a
+            solid #0074AB block; client: no dark blue blocks). */}
+        <div className="relative overflow-hidden rounded-[6px] border border-(--color-brand-blue-vivid)/20 bg-(--color-brand-blue-tint) px-8 py-12 sm:px-12 sm:py-14">
+          <span aria-hidden="true" className="absolute inset-y-0 left-0 w-1 bg-(--color-brand-blue-vivid)" />
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
             <div>
-              <p className="font-mono text-[0.75rem] font-medium uppercase tracking-[0.22em] text-white/75">How to apply</p>
-              <h2 className="mt-4 font-display text-display-m font-semibold leading-[1.1] text-balance">Send us your CV.</h2>
-              <p className="mt-4 max-w-lg text-body leading-relaxed text-white/85">
+              <p className="font-mono text-[0.75rem] font-medium uppercase tracking-[0.22em] text-(--color-brand-blue)">How to apply</p>
+              <h2 className="mt-4 font-display text-display-m font-semibold leading-[1.1] text-balance text-(--color-ink)">Send us your CV.</h2>
+              <p className="mt-4 max-w-lg text-body leading-relaxed text-(--color-steel)">
                 Email your CV and the discipline you&apos;d like to work in (HVAC, electrical, PHE,
                 fire, ELV or BMS) to{" "}
-                <a href={`mailto:${siteSettings.careersEmail}`} className="font-semibold text-white underline underline-offset-4">
+                <a href={`mailto:${siteSettings.careersEmail}`} className="font-semibold text-(--color-brand-blue) underline underline-offset-4">
                   {siteSettings.careersEmail}
                 </a>
                 .
@@ -108,7 +107,7 @@ export default function CareersPage() {
             </div>
             <a
               href={`mailto:${siteSettings.careersEmail}?subject=${encodeURIComponent("Job application")}`}
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-7 py-3.5 text-base font-semibold text-(--color-brand-blue) transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_14px_30px_-12px_rgba(0,0,0,0.45)]"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-(--color-brand-blue-vivid) px-7 py-3.5 text-base font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-(--color-brand-blue-hover) hover:shadow-[0_10px_24px_-8px_rgba(0,152,209,0.55)]"
             >
               Email {siteSettings.careersEmail} <span aria-hidden="true">&rarr;</span>
             </a>

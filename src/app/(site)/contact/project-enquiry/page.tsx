@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { PageHero } from "@/components/ui/PageHero";
 import { Section } from "@/components/ui/Section";
 import { Suspense } from "react";
 import { EnquiryForm, EnquiryFormFromUrl } from "@/components/forms/EnquiryForm";
+import { EnquiryHero, EnquiryHeroFromUrl } from "@/components/forms/EnquiryHero";
 import { industries } from "@/content/industries";
 
 export const metadata: Metadata = {
@@ -14,16 +14,12 @@ export const metadata: Metadata = {
 export default function ProjectEnquiryPage() {
   return (
     <>
-      <PageHero
-        breadcrumbs={[
-          { label: "Home", href: "/" },
-          { label: "Contact", href: "/contact" },
-          { label: "Inquire for Services" },
-        ]}
-        eyebrow="Project enquiry"
-        heading="Inquire for services."
-        description="Tell us what you're building. A member of Airtech's engineering team will respond within one business day."
-      />
+      {/* The header and form both adapt to `?need=` (e.g. amc-service from
+          Service & Support); the static fallbacks are the default project
+          versions, so the page stays prerendered. */}
+      <Suspense fallback={<EnquiryHero />}>
+        <EnquiryHeroFromUrl />
+      </Suspense>
       <Section>
         <div className="mx-auto max-w-2xl">
           <Suspense fallback={<EnquiryForm industries={industries} />}>

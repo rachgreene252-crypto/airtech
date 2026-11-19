@@ -1,9 +1,35 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
+import type { Route } from "next";
 import { motion, useReducedMotion } from "framer-motion";
 import { clientGroups, type Client } from "@/content/clients";
+import { projects } from "@/content/projects";
 import { cn } from "@/lib/cn";
+
+/*
+ * Register rows that have a published case study link to it. A row matches
+ * a project when its normalised name equals the project's name, its slug, or
+ * its approved client name, and only when exactly one project matches (a
+ * group name shared by several projects stays plain text).
+ */
+const norm = (v: string) =>
+  v.toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]+/g, " ").trim();
+const CASE_STUDY = new Map<string, string>();
+{
+  const hits = new Map<string, Set<string>>();
+  for (const p of projects) {
+    const keys = [p.name, p.slug, p.clientDisplayApproved ? p.client : undefined];
+    for (const k of keys) {
+      if (!k) continue;
+      const n = norm(k);
+      if (!hits.has(n)) hits.set(n, new Set());
+      hits.get(n)!.add(p.slug);
+    }
+  }
+  for (const [n, slugs] of hits) if (slugs.size === 1) CASE_STUDY.set(n, [...slugs][0]);
+}
 
 /**
  * The client register (2026-10-01): every organisation in the client's own
@@ -54,6 +80,11 @@ export function ClientRegister({ initialSector = "" }: { initialSector?: string 
   }, [q]);
 
   const list: (Client & { sectorLabel?: string })[] = results ?? group.clients;
+  // When every row carries the same scope, it is stated once above the list
+  // instead of as a column of identical tags.
+  const scopes = new Set(list.map((c) => c.scope));
+  const sharedScope = scopes.size === 1 ? [...scopes][0] : undefined;
+  const statedScope = sharedScope ?? (results ? undefined : group.scope);
   const logos = results ? [] : group.clients.filter((c) => c.logo);
 
   return (
@@ -130,15 +161,20 @@ export function ClientRegister({ initialSector = "" }: { initialSector?: string 
       </div>
 
       <div aria-live="polite" className="mt-10">
-        {!results && group.scope && (
+        {!results && statedScope && (
           <p className="mb-6 text-small text-(--color-steel)">
             Scope across {group.label.toLowerCase()}:{" "}
-            <span className="font-medium text-(--color-ink)">{group.scope}</span>
+            <span className="font-medium text-(--color-ink)">{statedScope}</span>
           </p>
         )}
         {results && (
           <p className="mb-6 text-small text-(--color-steel)">
             {results.length} {results.length === 1 ? "match" : "matches"} for &ldquo;{query.trim()}&rdquo;
+            {results.length > 0 && sharedScope && (
+              <>
+                {" "}· scope: <span className="font-medium text-(--color-ink)">{sharedScope}</span>
+              </>
+            )}
           </p>
         )}
 
@@ -181,40 +217,66 @@ export function ClientRegister({ initialSector = "" }: { initialSector?: string 
             variants={{ hidden: {}, show: { transition: { staggerChildren: reduceMotion ? 0 : 0.015 } } }}
             className="grid grid-cols-1 gap-x-10 sm:grid-cols-2 lg:grid-cols-3"
           >
-            {list.map((c, i) => (
-              <motion.li
-                key={`${c.name}-${c.sectorLabel ?? ""}`}
-                variants={{
-                  hidden: reduceMotion ? { opacity: 1 } : { opacity: 0, y: 6 },
-                  show: { opacity: 1, y: 0, transition: { duration: 0.3 } },
-                }}
-                className="group flex items-baseline gap-4 border-b border-(--color-line) py-3.5"
-              >
-                <span className="w-7 shrink-0 font-mono text-[0.75rem] tabular-nums text-(--color-steel-soft) transition-colors group-hover:text-(--color-brand-blue)">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <span className="min-w-0 flex-1">
-                  <span className="block text-body font-medium leading-snug text-(--color-ink)">{c.name}</span>
-                  {(c.city || c.sectorLabel) && (
-                    <span className="mt-0.5 block font-mono text-[0.75rem] uppercase tracking-[0.12em] text-(--color-steel-soft)">
-                      {[c.city, c.sectorLabel].filter(Boolean).join(" · ")}
+            {list.map((c, i) => {
+              const slug = CASE_STUDY.get(norm(c.name));
+              const body = (
+                <>
+                  <span className="w-7 shrink-0 font-mono text-[0.75rem] tabular-nums text-(--color-steel-soft) transition-colors group-hover:text-(--color-brand-blue)">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span
+                      className={cn(
+                        "block text-body font-medium leading-snug text-(--color-ink)",
+                        slug && "transition-colors group-hover:text-(--color-brand-blue)"
+                      )}
+                    >
+                      {c.name}
+                      {slug && (
+                        <span
+                          aria-hidden="true"
+                          className="ml-1.5 inline-block text-(--color-brand-blue) transition-transform duration-300 group-hover:translate-x-0.5"
+                        >
+                          &rarr;
+                        </span>
+                      )}
+                      {slug && <span className="sr-only"> (case study)</span>}
+                    </span>
+                    {(c.city || c.sectorLabel) && (
+                      <span className="mt-0.5 block font-mono text-[0.75rem] uppercase tracking-[0.12em] text-(--color-steel-soft)">
+                        {[c.city, c.sectorLabel].filter(Boolean).join(" · ")}
+                      </span>
+                    )}
+                  </span>
+                  {c.scope && !sharedScope && (
+                    <span className="shrink-0 self-center rounded-full border border-(--color-line-strong) px-2 py-px font-mono text-[0.6875rem] font-medium uppercase tracking-[0.1em] text-(--color-steel)">
+                      {c.scope}
                     </span>
                   )}
-                </span>
-                {c.scope && (
-                  <span
-                    className={cn(
-                      "shrink-0 self-center rounded-full px-2.5 py-0.5 font-mono text-[0.6875rem] font-medium uppercase tracking-[0.1em]",
-                      c.scope === "HVAC"
-                        ? "bg-(--color-brand-blue-tint) text-(--color-brand-blue)"
-                        : "bg-(--color-brand-blue) text-white"
-                    )}
-                  >
-                    {c.scope}
-                  </span>
-                )}
-              </motion.li>
-            ))}
+                </>
+              );
+              return (
+                <motion.li
+                  key={`${c.name}-${c.sectorLabel ?? ""}`}
+                  variants={{
+                    hidden: reduceMotion ? { opacity: 1 } : { opacity: 0, y: 6 },
+                    show: { opacity: 1, y: 0, transition: { duration: 0.3 } },
+                  }}
+                  className="border-b border-(--color-line)"
+                >
+                  {slug ? (
+                    <Link
+                      href={`/projects/${slug}` as Route}
+                      className="group flex items-baseline gap-4 py-3.5 outline-offset-2"
+                    >
+                      {body}
+                    </Link>
+                  ) : (
+                    <div className="group flex items-baseline gap-4 py-3.5">{body}</div>
+                  )}
+                </motion.li>
+              );
+            })}
           </motion.ol>
         )}
       </div>

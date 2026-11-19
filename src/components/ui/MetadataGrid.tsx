@@ -1,3 +1,5 @@
+import { cn } from "@/lib/cn";
+
 export interface MetadataItem {
   label: string;
   value: string;
@@ -34,18 +36,53 @@ function FieldIcon({ label }: { label: string }) {
   );
 }
 
-export function MetadataGrid({ items }: { items: MetadataItem[] }) {
+/*
+ * Balanced rows at lg (2026-11-19): the old fixed 3-col grid left an orphan
+ * tile on a second row (4 → 3+1, 5 → 3+2 with a hole). Rows are now chosen
+ * from the count and every row is filled edge to edge on a 12-col grid:
+ * 1, 2, 3, 4 → one row; 5 → 3+2; 6 → 3+3; 7 → 4+3; 8 → 4+4.
+ * `maxCols={2}` (a half-width column) pairs tiles, the odd last one spanning.
+ */
+const SPAN: Record<number, string> = {
+  1: "lg:col-span-12",
+  2: "lg:col-span-6",
+  3: "lg:col-span-4",
+  4: "lg:col-span-3",
+};
+
+function rowSizes(n: number, maxCols: 2 | 4): number[] {
+  if (maxCols === 2) return Array.from({ length: Math.ceil(n / 2) }, (_, i) => Math.min(2, n - i * 2));
+  if (n <= 4) return [n];
+  const rows = Math.ceil(n / 4);
+  const base = Math.floor(n / rows);
+  const extra = n % rows;
+  // Fuller rows first (7 → 4+3).
+  return Array.from({ length: rows }, (_, i) => base + (i < extra ? 1 : 0));
+}
+
+export function MetadataGrid({ items, maxCols = 4 }: { items: MetadataItem[]; maxCols?: 2 | 4 }) {
   const visible = items.filter((item) => Boolean(item.value));
   if (visible.length === 0) return null;
 
+  const spans = rowSizes(visible.length, maxCols).flatMap((perRow) =>
+    Array.from({ length: perRow }, () => SPAN[perRow])
+  );
+  const odd = visible.length % 2 === 1;
+
   return (
-    <dl className="grid grid-cols-1 gap-4 border-t border-(--color-line-strong) pt-8 sm:grid-cols-2 lg:grid-cols-3">
-      {visible.map((item) => (
+    <dl className="grid grid-cols-1 gap-4 border-t border-(--color-line-strong) pt-8 sm:grid-cols-2 lg:grid-cols-12">
+      {visible.map((item, i) => (
         // dl > div > (dt, dd) only: the icon sits inside the dt, positioned
         // into the tile's left gutter, so the list stays valid markup.
         <div
           key={item.label}
-          className="relative min-w-0 border border-(--color-line) bg-(--color-paper) py-5 pr-5 pl-[4.25rem]"
+          className={cn(
+            "relative min-w-0 border border-(--color-line) bg-(--color-paper) py-5 pr-5 pl-[4.25rem]",
+            // Two-up below lg: an odd last tile spans the row instead of
+            // sitting beside a hole.
+            odd && i === visible.length - 1 && "sm:col-span-2",
+            spans[i]
+          )}
         >
           <dt className="font-mono text-[0.75rem] font-medium uppercase tracking-[0.22em] text-(--color-steel-soft)">
             <span aria-hidden="true" className="absolute top-5 left-5">

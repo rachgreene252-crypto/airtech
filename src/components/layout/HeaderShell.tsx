@@ -12,7 +12,11 @@ import { HeaderNav } from "./HeaderNav";
  * so it can also serve as the Suspense fallback for `usePathname` (Cache
  * Components requires a Suspense boundary around it — the fallback state
  * is simply "solid", which is also the correct permanent state for every
- * non-home route). */
+ * non-home route).
+ *
+ * Inline nav from lg (1024px), not xl: between lg and xl the tagline is
+ * hidden and the nav/link gaps tighten so logo + five links + Careers +
+ * Enquire fit a 1024px viewport with ~30px to spare (measured). */
 export function HeaderShell({ transparent }: { transparent: boolean }) {
   return (
     <header
@@ -23,7 +27,7 @@ export function HeaderShell({ transparent }: { transparent: boolean }) {
           : "border-(--color-line) bg-(--color-paper)/90 backdrop-blur supports-backdrop-blur:bg-(--color-paper)/75"
       )}
     >
-      <Container className="flex h-18 items-center justify-between gap-6 py-3">
+      <Container className="flex h-18 items-center justify-between gap-4 py-3 xl:gap-6">
         <Link href="/" className="flex items-center gap-3 shrink-0">
           <Image
             src="/images/brand/airtech-logo.png"
@@ -33,14 +37,14 @@ export function HeaderShell({ transparent }: { transparent: boolean }) {
             priority
             className="h-7 w-auto sm:h-8"
           />
-          <span className="hidden sm:inline font-mono text-[0.75rem] uppercase tracking-[0.14em] text-(--color-steel)">
+          <span className="hidden sm:inline lg:hidden xl:inline font-mono text-[0.75rem] uppercase tracking-[0.14em] text-(--color-steel)">
             {siteSettings.tagline}
           </span>
         </Link>
 
         <HeaderNav items={primaryNav} />
 
-        <div className="hidden xl:flex shrink-0 items-center gap-2.5">
+        <div className="hidden lg:flex shrink-0 items-center gap-2.5">
           <ButtonLink href="/company/careers" variant="secondary" size="md">
             Careers
           </ButtonLink>

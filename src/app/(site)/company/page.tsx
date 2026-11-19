@@ -47,13 +47,17 @@ const stats = [
 ];
 
 
+// 2026-11-19: each photograph is used once on this page. The values panel
+// now shows Airtech's own installations (from the project register's
+// galleries) plus one team photo, instead of repeating the MD and the
+// anniversary pictures shown elsewhere on the page.
 const coreValues: Value[] = [
-  { title: "Integrity", body: "Taking responsibility for what we promise.", image: { src: "/images/team/founder-manoj-bhansali.jpg", alt: "Manoj Bhansali, Managing Director" } },
-  { title: "Technical excellence", body: "Through proper thinking, planning and implementation.", image: { src: "/images/team/team-strategy-meeting.jpg", alt: "The leadership team planning a project" } },
-  { title: "Reliability", body: "Systems that keep running, and a team that stays accountable for them.", image: { src: "/images/team/anniversary-stage.jpg", alt: "The team under the Reliability Matters banner" } },
-  { title: "Flexibility", body: "Understanding what each client actually needs.", image: { src: "/images/team/team-showroom-meeting.jpg", alt: "The team meeting in the showroom" } },
-  { title: "Responsiveness", body: "A receptive approach to customer needs.", image: { src: "/images/team/founder-at-work.jpg", alt: "The Managing Director at work" } },
-  { title: "Collaborative teamwork", body: "Open exchange of information and resources with our clients.", image: { src: "/images/team/anniversary-cake.jpg", alt: "The team cutting the 25th-anniversary cake" } },
+  { title: "Integrity", body: "Taking responsibility for what we promise.", image: { src: "/images/projects/golyan-tower-5.jpg", alt: "Rooftop air-conditioning plant at Golyan Tower" } },
+  { title: "Technical excellence", body: "Through proper thinking, planning and implementation.", image: { src: "/images/projects/mit-college-4.jpg", alt: "Ceiling cassette and refrigerant piping detail at MIT College" } },
+  { title: "Reliability", body: "Systems that keep running, and a team that stays accountable for them.", image: { src: "/images/projects/mit-college-2.jpg", alt: "Rooftop air-conditioning outdoor units at MIT College" } },
+  { title: "Flexibility", body: "Understanding what each client actually needs.", image: { src: "/images/projects/mit-college-3.jpg", alt: "Classroom with ceiling cassette units and exposed ducting at MIT College" } },
+  { title: "Responsiveness", body: "A receptive approach to customer needs.", image: { src: "/images/projects/club-nova-5.jpg", alt: "Indoor unit and ductwork above the ceiling at Club NOVA" } },
+  { title: "Collaborative teamwork", body: "Open exchange of information and resources with our clients.", image: { src: "/images/team/team-strategy-meeting.jpg", alt: "The Airtech team in a strategy meeting" } },
 ];
 
 const morePages = [
@@ -61,7 +65,7 @@ const morePages = [
     label: "History",
     href: "/company/history",
     description: "From an HVAC specialist in 2000 to an integrated MEP contractor.",
-    image: { src: "/images/team/anniversary-hall.jpg", alt: "The 25th-anniversary celebration hall" },
+    image: { src: "/images/projects/hotel-yak-and-yeti-heritage.jpg", alt: "Hotel Yak & Yeti, Kathmandu: the heritage palace wing" },
   },
   {
     label: "Leadership",
@@ -73,7 +77,7 @@ const morePages = [
     label: "Quality & Certifications",
     href: "/company/quality-certifications",
     description: "How we hold every installation to standard.",
-    image: { src: "/images/team/team-showroom-meeting.jpg", alt: "The Airtech team meeting in the showroom" },
+    image: { src: "/images/process/fire-pump-room.jpg", alt: "A fire-fighting pump room: sprinkler and hydrant pumps, a diesel fire pump, valves and gauges" },
   },
 ];
 
@@ -121,10 +125,10 @@ export default function CompanyPage() {
             <Reveal delay={0.1}>
               <div className="grid grid-cols-5 gap-3 sm:gap-4">
                 <figure className="relative col-span-3 aspect-[4/5] overflow-hidden rounded-[3px]">
-                  <Image src="/images/team/team-strategy-meeting.jpg" alt="Airtech's leadership team in a strategy meeting" fill sizes="(min-width: 1024px) 34vw, 60vw" className="object-cover object-center" />
+                  <Image src="/images/team/team-showroom-meeting.jpg" alt="Airtech engineers in a project meeting" fill sizes="(min-width: 1024px) 34vw, 60vw" className="object-cover object-center" />
                 </figure>
                 <figure className="relative col-span-2 mt-12 aspect-[3/4] overflow-hidden rounded-[3px]">
-                  <Image src="/images/team/team-showroom-meeting.jpg" alt="Airtech engineers in a project meeting" fill sizes="(min-width: 1024px) 22vw, 40vw" className="object-cover object-center" />
+                  <Image src="/images/projects/jai-nepal-cinema-3.jpg" alt="Platinum screen foyer with cassette units at Jai Nepal Cinema" fill sizes="(min-width: 1024px) 22vw, 40vw" className="object-cover object-center" />
                 </figure>
               </div>
             </Reveal>
@@ -242,7 +246,7 @@ export default function CompanyPage() {
                 <Reveal delay={i * 0.06} className="h-full">
                   <Link
                     href={p.href as Route}
-                    className="group relative block aspect-[4/3] overflow-hidden rounded-[3px] bg-(--color-blue-deep) text-white"
+                    className="group relative block aspect-[4/3] overflow-hidden rounded-[3px] bg-(--color-paper-raised) text-white"
                   >
                     <Image
                       src={p.image.src}
@@ -251,7 +255,7 @@ export default function CompanyPage() {
                       sizes="(min-width: 768px) 33vw, 100vw"
                       className="object-cover object-center transition-transform duration-[900ms] ease-out group-hover:scale-[1.045] motion-reduce:transition-none"
                     />
-                    <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-(--color-blue-deep)/90 via-(--color-blue-deep)/25 to-transparent" />
+                    <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[rgba(12,16,20,0.78)] via-[rgba(12,16,20,0.15)] via-50% to-transparent" />
                     <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5">
                       <span>
                         <span className="block font-display text-[1.375rem] font-semibold leading-tight">{p.label}</span>
@@ -276,8 +280,8 @@ export default function CompanyPage() {
             <div className="mt-8 grid overflow-hidden rounded-[3px] border border-(--color-line) bg-(--color-paper-raised) lg:grid-cols-2">
               <div className="relative aspect-[16/10] lg:aspect-auto">
                 <Image
-                  src="/images/team/anniversary-hall.jpg"
-                  alt="The Airtech team gathered in the anniversary hall"
+                  src="/images/projects/nepal-mediciti.jpg"
+                  alt="Nepal Mediciti hospital, Lalitpur"
                   fill
                   sizes="(min-width: 1024px) 50vw, 100vw"
                   className="object-cover object-center"

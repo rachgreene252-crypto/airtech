@@ -8,7 +8,7 @@ import { SectionHeader } from "@/components/ui/SectionHeader";
 import { ButtonLink } from "@/components/ui/Button";
 import { TechnicalFrame } from "@/components/ui/TechnicalFrame";
 import { MetadataGrid } from "@/components/ui/MetadataGrid";
-import { ProjectTile } from "@/components/projects/ProjectTile";
+import { ProjectTile, SIDE_MARGIN } from "@/components/projects/ProjectTile";
 import type { Route } from "next";
 import { ProjectGallery } from "@/components/projects/ProjectGallery";
 import { ProjectJsonLd } from "@/components/seo/ProjectJsonLd";
@@ -101,6 +101,79 @@ export default async function ProjectDetailPage({ params }: PageProps<"/projects
   const frameMaxWidth = heroW
     ? Math.min(heroW, heroRatio && heroRatio < 1 ? 620 : Infinity)
     : undefined;
+  // Portrait, square-ish or small photos (2026-11-19): centred under a
+  // left-aligned H1 they floated in ~400px of dead space. They now sit in a
+  // two-column header on lg+ (title and project facts left, photo right at
+  // its natural aspect, never past its native width). Large landscape
+  // photos that just miss full-bleed keep the wide stacked frame.
+  const heroSideBySide =
+    Boolean(project.heroImage?.src) && heroRatio > 0 && (heroRatio < 1.2 || heroW < 1100);
+  const frameStyle = heroRatio
+    ? {
+        maxWidth: `min(${frameMaxWidth && Number.isFinite(frameMaxWidth) ? `${frameMaxWidth}px` : "100%"}, calc(75svh * ${heroRatio.toFixed(3)}))`,
+      }
+    : undefined;
+
+  // Client tile only when it adds something: most records name the client
+  // as the project ("Hotel Yak & Yeti" on Hotel Yak & Yeti). Compared
+  // ignoring case, punctuation, a leading "the" and legal suffixes.
+  const plainName = (v: string) =>
+    v
+      .toLowerCase()
+      .replace(/&/g, " and ")
+      .replace(/[^a-z0-9]+/g, " ")
+      .replace(/\b(pvt|p|private)?\s*ltd\b|\blimited\b/g, " ")
+      .replace(/^\s*the\s+/, "")
+      .replace(/\s+/g, " ")
+      .trim();
+  const clientValue =
+    project.clientDisplayApproved && project.client && plainName(project.client) !== plainName(project.name)
+      ? project.client
+      : "";
+  // Status only when it's a fact a buyer can use; provisional records
+  // ("case study in progress") read as an unfinished page, so they omit it.
+  const statusValue =
+    project.projectStatus === "ongoing" ? "Ongoing" : project.projectStatus === "provisional" ? "" : "Completed";
+
+  const overview = (compact: boolean) => (
+    <>
+      <p className="mb-6 font-mono text-[0.75rem] font-medium uppercase tracking-[0.22em] text-(--color-brand-blue)">
+        Project overview
+      </p>
+      <MetadataGrid
+        maxCols={compact ? 2 : 4}
+        items={[
+          { label: "Client", value: clientValue },
+          { label: "Location", value: project.location ?? "" },
+          { label: "Industry", value: industry?.name ?? "" },
+          { label: "Airtech role", value: specificRole },
+          { label: "Project type", value: project.projectType },
+          { label: "Completion", value: project.completionYear ?? "" },
+          { label: "Installed capacity", value: project.installedCapacity ?? "" },
+          { label: "Status", value: statusValue },
+        ]}
+      />
+      {relatedServices.length > 0 && (
+        <div className={compact ? "mt-8 border-t border-(--color-line) pt-6" : "mt-10 border-t border-(--color-line) pt-8"}>
+          <p className="font-mono text-[0.75rem] font-medium uppercase tracking-[0.22em] text-(--color-steel-soft)">
+            Systems Airtech delivered
+          </p>
+          <div className="mt-4 flex flex-wrap gap-2.5">
+            {relatedServices.map((s) => (
+              <Link
+                key={s.slug}
+                href={`/expertise/${s.slug}`}
+                className="group inline-flex items-center gap-2 rounded-full bg-(--color-brand-blue-tint) px-4 py-2 text-small font-medium text-(--color-brand-blue) transition-colors hover:bg-(--color-brand-blue-vivid) hover:text-white"
+              >
+                <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-current" />
+                {s.name}
+              </Link>
+            ))}
+          </div>
+        </div>
+      )}
+    </>
+  );
 
   return (
     <>
@@ -127,14 +200,20 @@ export default async function ProjectDetailPage({ params }: PageProps<"/projects
           // Radisson, 2026-09-29) shows in full instead of a fixed 62vh slice.
           style={{ aspectRatio: String(heroRatio.toFixed(3)) }}
         >
-          <Image
-            src={project.heroImage.src}
-            alt={project.heroImage.alt}
-            fill
-            priority
-            sizes="(max-width: 767px) 220vw, 100vw"
-            className="object-cover object-center"
-          />
+          {/* Same baked-in side margins fix as ProjectTile (Holiday Inn Express). */}
+          <div
+            className="absolute inset-y-0"
+            style={{ left: `-${SIDE_MARGIN[project.heroImage.src] ?? "0px"}`, right: `-${SIDE_MARGIN[project.heroImage.src] ?? "0px"}` }}
+          >
+            <Image
+              src={project.heroImage.src}
+              alt={project.heroImage.alt}
+              fill
+              priority
+              sizes="(max-width: 767px) 220vw, 100vw"
+              className="object-cover object-center"
+            />
+          </div>
           <div className="absolute inset-0 bg-gradient-to-t from-(--color-ink) via-(--color-ink)/30 to-(--color-ink)/5" />
           {project.heroImage.credit && (
             <p className="absolute right-3 bottom-2 z-10 text-[0.6875rem] text-white/60">{project.heroImage.credit}</p>
@@ -146,6 +225,34 @@ export default async function ProjectDetailPage({ params }: PageProps<"/projects
             <h1 className="max-w-4xl font-display text-display-xl font-semibold leading-[1.05] tracking-[-0.018em] text-balance text-(--color-paper)">
               {project.name}
             </h1>
+          </Container>
+        </section>
+      ) : heroSideBySide ? (
+        <section className="border-b border-(--color-line)">
+          <Container className="pt-10 pb-14">
+            {kicker && (
+              <p className="font-mono text-[0.75rem] font-medium uppercase tracking-[0.18em] text-(--color-brand-blue)">{kicker}</p>
+            )}
+            {/* DOM order title → photo → facts stacks naturally on mobile;
+                on lg the photo moves to the right column, top-aligned with
+                the H1, and the facts sit under the title. */}
+            <div className="mt-4 grid grid-cols-1 gap-x-12 gap-y-10 lg:grid-cols-2 lg:grid-rows-[auto_1fr] xl:gap-x-16">
+              <h1 className="max-w-4xl font-display text-display-xl font-semibold leading-[1.05] tracking-[-0.018em] text-balance text-(--color-ink) lg:col-start-1 lg:row-start-1">
+                {project.name}
+              </h1>
+              {/* Native-width cap as below: never upscaled past the source. */}
+              <div className="w-full lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:justify-self-end" style={frameStyle}>
+                <TechnicalFrame
+                  image={project.heroImage}
+                  label={project.name}
+                  aspect=""
+                  aspectRatio={heroRatio}
+                  sizes="(min-width: 1024px) 50vw, 100vw"
+                  priority
+                />
+              </div>
+              <div className="lg:col-start-1 lg:row-start-2">{overview(true)}</div>
+            </div>
           </Container>
         </section>
       ) : (
@@ -169,16 +276,7 @@ export default async function ProjectDetailPage({ params }: PageProps<"/projects
                 framed photo never exceeds ~75% of the viewport height.
                 Centred (2026-10-08) so a capped photo doesn't leave a dead
                 band down the right-hand side. */}
-            <div
-              className="mx-auto"
-              style={
-                heroRatio
-                  ? {
-                      maxWidth: `min(${frameMaxWidth && Number.isFinite(frameMaxWidth) ? `${frameMaxWidth}px` : "100%"}, calc(75svh * ${heroRatio.toFixed(3)}))`,
-                    }
-                  : undefined
-              }
-            >
+            <div className="mx-auto" style={frameStyle}>
               <TechnicalFrame
                 image={project.heroImage}
                 label={project.name}
@@ -191,50 +289,11 @@ export default async function ProjectDetailPage({ params }: PageProps<"/projects
         </section>
       )}
 
-      <Section border={false} className="pt-10 pb-12 sm:pb-14">
-        <p className="mb-6 font-mono text-[0.75rem] font-medium uppercase tracking-[0.22em] text-(--color-brand-blue)">
-          Project overview
-        </p>
-        <MetadataGrid
-          items={[
-            { label: "Client", value: project.clientDisplayApproved ? (project.client ?? "") : "" },
-            { label: "Location", value: project.location ?? "" },
-            { label: "Industry", value: industry?.name ?? "" },
-            { label: "Airtech role", value: specificRole },
-            { label: "Project type", value: project.projectType },
-            { label: "Completion", value: project.completionYear ?? "" },
-            { label: "Installed capacity", value: project.installedCapacity ?? "" },
-            {
-              label: "Status",
-              value:
-                project.projectStatus === "provisional"
-                  ? "Case study in progress"
-                  : project.projectStatus === "ongoing"
-                    ? "Ongoing"
-                    : "Completed",
-            },
-          ]}
-        />
-        {relatedServices.length > 0 && (
-          <div className="mt-10 border-t border-(--color-line) pt-8">
-            <p className="font-mono text-[0.75rem] font-medium uppercase tracking-[0.22em] text-(--color-steel-soft)">
-              Systems Airtech delivered
-            </p>
-            <div className="mt-4 flex flex-wrap gap-2.5">
-              {relatedServices.map((s) => (
-                <Link
-                  key={s.slug}
-                  href={`/expertise/${s.slug}`}
-                  className="group inline-flex items-center gap-2 rounded-full bg-(--color-brand-blue-tint) px-4 py-2 text-small font-medium text-(--color-brand-blue) transition-colors hover:bg-(--color-brand-blue-vivid) hover:text-white"
-                >
-                  <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-current" />
-                  {s.name}
-                </Link>
-              ))}
-            </div>
-          </div>
-        )}
-      </Section>
+      {!heroSideBySide && (
+        <Section border={false} className="pt-10 pb-12 sm:pb-14">
+          {overview(false)}
+        </Section>
+      )}
 
       {storySections.map((section, i) => (
         <Section key={section.label} tone={i % 2 === 0 ? "raised" : "paper"}>
@@ -255,12 +314,19 @@ export default async function ProjectDetailPage({ params }: PageProps<"/projects
         </Section>
       ))}
 
-      {project.gallery.length > 0 && (
+      {/* A lone photo gets no "Gallery" heading: it shows as one wide
+          figure (ProjectGallery handles count 1). Two or more get the section. */}
+      {project.gallery.length > 1 && (
         <Section tone="raised">
-          <SectionHeader eyebrow="Gallery" heading="On site." />
+          <SectionHeader eyebrow="Gallery" heading="On site." align="left" />
           <div className="mt-10">
             <ProjectGallery images={project.gallery} projectName={project.name} />
           </div>
+        </Section>
+      )}
+      {project.gallery.length === 1 && (
+        <Section tone="raised">
+          <ProjectGallery images={project.gallery} projectName={project.name} />
         </Section>
       )}
 
@@ -279,7 +345,7 @@ export default async function ProjectDetailPage({ params }: PageProps<"/projects
 
       {relatedProjects.length > 0 && (
         <Section>
-          <SectionHeader eyebrow="More work" heading="Related projects." />
+          <SectionHeader eyebrow="More work" heading="Related projects." align="left" />
           <ul className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
             {relatedProjects.slice(0, 6).map((p) => (
               <li key={p.slug} className="relative aspect-[4/3]">

@@ -4,11 +4,15 @@ import { useRef } from "react";
 import Image from "@/components/ui/Image";
 import { useScrollGsap } from "@/components/motion/useScrollGsap";
 
+// 2026-11-19: a strict 12-column grid (row 1 = 8 + 4, row 2 = 4 + 8), one
+// row height, equal gutters and one radius. The parallax now drifts each
+// photo inside its fixed frame instead of moving the frames out of line.
+const FRAME = "relative col-span-12 aspect-[4/3] overflow-hidden rounded-[4px] sm:aspect-[16/10] lg:aspect-auto lg:h-[420px]";
 const PHOTOS = [
-  { src: "/images/team/anniversary-stage.jpg", alt: "Airtech's leadership on stage under the '25 years of legacy, built together' backdrop", cls: "col-span-12 aspect-[16/9] lg:col-span-7", speed: -6 },
-  { src: "/images/team/anniversary-md-address.jpg", alt: "The Managing Director addressing the team at the anniversary", cls: "col-span-6 aspect-[4/3] lg:col-span-5 lg:mt-24", speed: 14 },
-  { src: "/images/team/anniversary-cake.jpg", alt: "Cutting the 25th-anniversary cake", cls: "col-span-6 aspect-[4/5] lg:col-span-4 lg:col-start-2 lg:-mt-10", speed: 10 },
-  { src: "/images/team/anniversary-hall.jpg", alt: "The anniversary celebration hall", cls: "col-span-12 aspect-[16/9] lg:col-span-6 lg:mt-10", speed: -10 },
+  { src: "/images/team/anniversary-stage.jpg", alt: "Airtech's leadership on stage under the '25 years of legacy, built together' backdrop", cls: `${FRAME} lg:col-span-8`, pos: "object-center", speed: -5 },
+  { src: "/images/team/anniversary-md-address.jpg", alt: "The Managing Director addressing the team at the anniversary", cls: `${FRAME} sm:col-span-6 lg:col-span-4`, pos: "object-[78%_center]", speed: 5 },
+  { src: "/images/team/anniversary-cake.jpg", alt: "Cutting the 25th-anniversary cake", cls: `${FRAME} sm:col-span-6 lg:col-span-4`, pos: "object-center", speed: 5 },
+  { src: "/images/team/anniversary-hall.jpg", alt: "The anniversary celebration hall", cls: `${FRAME} lg:col-span-8`, pos: "object-center", speed: -5 },
 ];
 
 /**
@@ -33,7 +37,7 @@ export function AnniversaryParallax() {
   });
 
   return (
-    <section ref={ref} className="relative isolate overflow-hidden border-t border-(--color-line) bg-white py-20 text-(--color-ink) sm:py-28">
+    <section ref={ref} id="anniversary" className="relative isolate scroll-mt-24 overflow-hidden border-t border-(--color-line) bg-white py-20 text-(--color-ink) sm:py-28">
       <p
         data-line
         aria-hidden="true"
@@ -56,11 +60,11 @@ export function AnniversaryParallax() {
 
         <div className="mt-14 grid grid-cols-12 gap-4 sm:gap-6">
           {PHOTOS.map((p) => (
-            <div key={p.src} className={p.cls}>
-              <div data-speed={p.speed} className="relative h-full w-full overflow-hidden rounded-[3px] will-change-transform">
-                <Image src={p.src} alt={p.alt} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover object-center" />
+            <figure key={p.src} className={p.cls}>
+              <div data-speed={p.speed} className="absolute inset-x-0 -top-[8%] -bottom-[8%] will-change-transform">
+                <Image src={p.src} alt={p.alt} fill sizes="(min-width: 1024px) 66vw, 100vw" className={`object-cover ${p.pos}`} />
               </div>
-            </div>
+            </figure>
           ))}
         </div>
       </div>

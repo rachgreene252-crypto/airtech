@@ -1,5 +1,4 @@
 import Link from "next/link";
-import Image from "@/components/ui/Image";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
 import { milestones } from "@/content/history";
@@ -12,8 +11,11 @@ import { SYSTEM_COLOR, SYSTEM_SHORT, type SystemSlug } from "@/components/engine
  * colour once Airtech offered them: HVAC alone in 2000, the MEP division in
  * 2013, every discipline today. The evolution reads at a glance, and every
  * slot comes straight from src/content/history.ts (no invented milestones).
- * The 2025 anniversary row carries its photograph instead.
+ * The 2025 anniversary row links down to the anniversary gallery instead.
  */
+/** Column-key labels short enough to sit centred over a ~85px slot at 1440. */
+const COLUMN_LABEL: Partial<Record<SystemSlug, string>> = { electrical: "Elec", "fire-protection": "Fire" };
+
 export function CapabilityGrowth() {
   const order = services.map((s) => s.slug as SystemSlug);
   return (
@@ -36,8 +38,8 @@ export function CapabilityGrowth() {
           <span className="col-span-7 font-mono text-[0.75rem] uppercase tracking-[0.16em] text-(--color-steel)">Milestone</span>
           <span className="col-span-5 grid grid-cols-6 gap-1.5">
             {order.map((s) => (
-              <span key={s} className="font-mono text-[0.6875rem] uppercase tracking-[0.08em] text-(--color-steel)">
-                {SYSTEM_SHORT[s]}
+              <span key={s} className="truncate whitespace-nowrap text-center font-mono text-[0.6875rem] uppercase tracking-[0.06em] text-(--color-steel)">
+                {COLUMN_LABEL[s] ?? SYSTEM_SHORT[s]}
               </span>
             ))}
           </span>
@@ -79,9 +81,17 @@ export function CapabilityGrowth() {
                         })}
                       </ul>
                     ) : (
-                      <div className="relative aspect-[21/9] overflow-hidden rounded-[2px]">
-                        <Image src="/images/team/anniversary-stage.jpg" alt="Airtech's leadership on stage at the 25th-anniversary celebration" fill sizes="(min-width: 1024px) 38vw, 100vw" className="object-cover" />
-                      </div>
+                      // 2026-11-19: was the anniversary stage photo, which the
+                      // gallery further down already shows; link to it instead.
+                      <a
+                        href="#anniversary"
+                        className="group flex min-h-12 items-center justify-between gap-4 rounded-[2px] border border-(--color-brand-blue-vivid)/25 bg-(--color-brand-blue-tint) px-4 py-3 lg:min-h-14"
+                      >
+                        <span className="font-display text-[1.0625rem] font-semibold leading-snug text-(--color-ink)">25 years of legacy, built together</span>
+                        <span className="shrink-0 whitespace-nowrap text-sm font-semibold text-(--color-brand-blue) group-hover:underline">
+                          The celebration <span aria-hidden="true">&darr;</span>
+                        </span>
+                      </a>
                     )}
                   </div>
                 </div>

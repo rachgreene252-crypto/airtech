@@ -48,7 +48,7 @@ export function CompanyHero({ stats, careersHref }: { stats: HeroStat[]; careers
   });
 
   return (
-    <section ref={ref} className="relative bg-(--color-blue-deep) md:motion-safe:h-[250vh]">
+    <section ref={ref} className="relative bg-(--color-paper) md:motion-safe:h-[250vh]">
       <div className="relative flex min-h-[calc(100svh-4.5rem)] flex-col overflow-hidden md:h-[calc(100svh-4.5rem)] md:min-h-[600px] md:motion-safe:sticky md:motion-safe:top-18">
         <div data-photo className="absolute inset-0 will-change-transform">
           <Image
@@ -63,7 +63,7 @@ export function CompanyHero({ stats, careersHref }: { stats: HeroStat[]; careers
         <div
           data-shade
           aria-hidden="true"
-          className="absolute inset-0 bg-[linear-gradient(180deg,rgba(5,29,43,0.3)_0%,rgba(5,29,43,0.45)_30%,rgba(5,29,43,0.88)_58%,rgba(5,29,43,0.97)_100%)] md:motion-safe:opacity-0"
+          className="absolute inset-0 bg-[linear-gradient(180deg,rgba(12,16,20,0.05)_0%,rgba(12,16,20,0.3)_35%,rgba(12,16,20,0.62)_70%,rgba(12,16,20,0.5)_100%)] md:bg-[linear-gradient(180deg,rgba(12,16,20,0)_35%,rgba(12,16,20,0.4)_100%),linear-gradient(90deg,rgba(12,16,20,0.55)_0%,rgba(12,16,20,0.25)_45%,rgba(12,16,20,0)_72%)] md:motion-safe:opacity-0"
         />
 
         {/* The paper sheet with the "25" window (desktop, motion only). */}
@@ -96,14 +96,13 @@ export function CompanyHero({ stats, careersHref }: { stats: HeroStat[]; careers
           </div>
         </div>
 
-        <div aria-hidden="true" className="absolute inset-0 bg-(--color-blue-deep)/45 md:hidden" />
         <div data-content className="relative flex flex-1 flex-col md:motion-safe:opacity-0">
         <Container className="flex flex-1 flex-col justify-end pt-48 pb-10 sm:pb-14 md:pt-0">
           <p className="flex items-center gap-3 font-mono text-[0.75rem] font-medium uppercase tracking-[0.22em] text-white/85">
             <span aria-hidden="true" className="h-px w-8 bg-(--color-brand-blue-soft)" />
             About Airtech · Est. 2000
           </p>
-          <h1 className="mt-5 max-w-[18ch] font-display text-[2.5rem] leading-[1.02] font-semibold tracking-[-0.03em] text-balance text-white sm:text-[3.5rem] lg:text-[4.5rem]">
+          <h1 className="mt-5 max-w-[18ch] font-display text-[2.5rem] leading-[1.02] font-semibold tracking-[-0.03em] text-balance text-white [text-shadow:0_2px_28px_rgba(0,0,0,0.3)] sm:text-[3.5rem] lg:text-[4.5rem]">
             Built around one idea: <span className="text-(--color-brand-blue-soft)">reliability matters.</span>
           </h1>
           <div className="mt-7 flex flex-wrap items-center gap-4">
@@ -117,11 +116,12 @@ export function CompanyHero({ stats, careersHref }: { stats: HeroStat[]; careers
               Careers at Airtech <span aria-hidden="true">&rarr;</span>
             </Link>
           </div>
-          <dl className="mt-10 grid grid-cols-2 gap-x-5 gap-y-6 border-t border-white/20 pt-7 sm:grid-cols-4">
+          {/* 2026-11-19: the numbers sit on a light paper band, not navy (client: no dark blue blocks). */}
+          <dl className="mt-10 grid grid-cols-2 gap-x-5 gap-y-6 rounded-[4px] border border-white/60 bg-(--color-paper)/95 px-5 py-6 shadow-[0_18px_40px_-24px_rgba(12,16,20,0.45)] backdrop-blur-sm sm:grid-cols-4 sm:px-8">
             {stats.map((s) => (
-              <div key={s.label} data-stat className="flex flex-col-reverse justify-end">
-                <dt className="mt-2 font-mono text-[0.75rem] uppercase tracking-[0.16em] text-white/75">{s.label}</dt>
-                <dd className="font-display text-[1.75rem] leading-none font-semibold tracking-[-0.03em] text-white tabular-nums sm:text-[2.25rem] lg:text-[2.75rem]">
+              <div key={s.label} data-stat className="flex flex-col-reverse justify-end border-l-2 border-(--color-brand-blue-vivid) pl-4">
+                <dt className="mt-2 font-mono text-[0.75rem] uppercase tracking-[0.16em] text-(--color-brand-blue)">{s.label}</dt>
+                <dd className="font-display text-[1.75rem] leading-none font-semibold tracking-[-0.03em] text-(--color-ink) tabular-nums sm:text-[2.25rem] lg:text-[2.75rem]">
                   {s.value}
                 </dd>
               </div>

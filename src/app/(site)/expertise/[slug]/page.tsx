@@ -7,6 +7,7 @@ import { Container } from "@/components/ui/Container";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { ButtonLink } from "@/components/ui/Button";
 import { ProjectTile } from "@/components/projects/ProjectTile";
+import { FinalCTA } from "@/components/home/FinalCTA";
 import { BuildingModel } from "@/components/engineering/BuildingModel";
 import { SYSTEM_COLOR, SYSTEM_TEXT_COLOR, SYSTEM_SHORT, type SystemSlug } from "@/components/engineering/model";
 import { services, getServiceBySlug } from "@/content/services";
@@ -241,6 +242,9 @@ export default async function ServiceDetailPage({ params }: PageProps<"/expertis
           </ul>
         </Container>
       </nav>
+
+      {/* Closing enquiry band, the same one /expertise and the home page end on. */}
+      <FinalCTA />
     </>
   );
 }

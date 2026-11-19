@@ -41,15 +41,30 @@ export function Credibility() {
   return (
     <section aria-labelledby="credibility-heading" className="border-t border-(--color-line) bg-white py-20 sm:py-24 lg:py-28">
       <Container>
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-14">
+        {/* 2026-11-19: heading across the top so it aligns with the grid,
+            then the photograph matched to the full height of the facts and
+            reasons beside it (it used to stop ~170px short of the list). */}
+        <Reveal>
+          <p className="font-mono text-[0.75rem] font-medium uppercase tracking-[0.2em] text-(--color-brand-blue)">
+            05 · Why clients return
+          </p>
+          <h2
+            id="credibility-heading"
+            className="mt-4 font-display text-display-l font-semibold leading-[1.06] tracking-[-0.018em] text-balance text-(--color-ink)"
+          >
+            Reliability is the whole job.
+          </h2>
+        </Reveal>
+
+        <div className="mt-10 grid gap-12 lg:mt-12 lg:grid-cols-12 lg:items-stretch lg:gap-14">
           <div className="lg:col-span-6">
-            <ClipReveal className="relative aspect-[4/3] overflow-hidden rounded-[3px] lg:sticky lg:top-28">
+            <ClipReveal className="relative aspect-[4/3] overflow-hidden rounded-[3px] lg:aspect-auto lg:h-full lg:min-h-[28rem]">
               <Image
                 src="/images/team/anniversary-team.jpg"
                 alt="The Airtech team gathered for the company's 25th anniversary"
                 fill
                 sizes="(min-width: 1024px) 48vw, 100vw"
-                className="object-cover"
+                className="object-cover object-[center_60%]"
               />
               <span className="absolute bottom-0 left-0 bg-white px-4 py-2.5 font-mono text-[0.75rem] uppercase tracking-[0.14em] text-(--color-ink)">
                 The Airtech team · 25 years
@@ -58,19 +73,7 @@ export function Credibility() {
           </div>
 
           <div className="lg:col-span-6">
-            <Reveal>
-              <p className="font-mono text-[0.75rem] font-medium uppercase tracking-[0.2em] text-(--color-brand-blue)">
-                05 · Why clients return
-              </p>
-              <h2
-                id="credibility-heading"
-                className="mt-4 font-display text-display-l font-semibold leading-[1.06] tracking-[-0.018em] text-balance text-(--color-ink)"
-              >
-                Reliability is the whole job.
-              </h2>
-            </Reveal>
-
-            <dl className="mt-10 grid grid-cols-3 border-y border-(--color-line)">
+            <dl className="grid grid-cols-3 border-y border-(--color-line)">
               {FACTS.map((f) => (
                 <div key={f.label} className="border-l border-(--color-line) py-6 pl-4 first:border-l-0 first:pl-0 sm:pl-6">
                   <dt className="sr-only">{f.label}</dt>
@@ -86,7 +89,7 @@ export function Credibility() {
 
             <ol className="mt-4">
               {REASONS.map((r, i) => (
-                <li key={r.title} className="border-b border-(--color-line) py-7">
+                <li key={r.title} className="border-b border-(--color-line) py-7 last:border-b-0 last:pb-0">
                   <Reveal delay={i * 0.06}>
                     <div className="flex gap-5">
                       <span aria-hidden="true" className="pt-1 font-mono text-[0.75rem] tabular-nums text-(--color-brand-blue)">

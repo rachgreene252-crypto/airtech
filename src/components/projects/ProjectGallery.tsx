@@ -19,29 +19,33 @@ index,
 count,
 onOpen,
 className,
+aspectRatio,
 }: {
 image: SanityImageRef;
 index: number;
 count: number;
 onOpen: (index: number, trigger: HTMLButtonElement) => void;
 className?: string;
+/** Exact width/height ratio for an uncropped single photo. */
+aspectRatio?: number;
 }) {
   return (
     <button
       type="button"
       onClick={(e) => onOpen(index, e.currentTarget)}
       className={cn(
-        "group relative block w-full overflow-hidden rounded-[4px] bg-(--color-ink) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--color-brand-blue)",
+        "group relative block w-full overflow-hidden rounded-[4px] bg-(--color-paper-raised) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--color-brand-blue)",
         className
       )}
-      aria-label={`Open photo ${index + 1} of ${count}: ${image.alt}`}
+      style={aspectRatio ? { aspectRatio: String(aspectRatio) } : undefined}
+      aria-label={count === 1 ? `Enlarge photo: ${image.alt}` : `Open photo ${index + 1} of ${count}: ${image.alt}`}
     >
       <Image
         src={image.src}
         alt={image.alt}
         fill
         sizes="(min-width: 1024px) 90vw, 120vw"
-        className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+        className="object-cover object-center transition-[scale] duration-500 ease-out motion-safe:group-hover:scale-[1.03] motion-reduce:transition-none"
       />
       <span
         aria-hidden="true"
@@ -101,9 +105,19 @@ export function ProjectGallery({ images, projectName }: { images: SanityImageRef
       {count === 1 ? (
         // A lone photo is never stretched past its own pixel width (several
         // supplied gallery photos are 770–1020px wide); it centres instead.
-        <div className="mx-auto w-full" style={lead.width ? { maxWidth: lead.width } : undefined}>
-          <Thumb image={lead} index={0} count={count} onOpen={openAt} className="aspect-[16/9]" />
-        </div>
+        // Shown as one figure at its own aspect (no crop), captioned by its
+        // description rather than a "1 photo" count.
+        <figure className="mx-auto w-full" style={lead.width ? { maxWidth: lead.width } : undefined}>
+          <Thumb
+            image={lead}
+            index={0}
+            count={count}
+            onOpen={openAt}
+            className={lead.width && lead.height ? undefined : "aspect-[16/9]"}
+            aspectRatio={lead.width && lead.height ? lead.width / lead.height : undefined}
+          />
+          {lead.alt && <figcaption className="mt-3 text-small text-(--color-steel)">{lead.alt}</figcaption>}
+        </figure>
       ) : rest.length === 4 ? (
         // 1 + 4: lead fills a 2×2 block beside a 2×2 of thumbnails — no gaps.
         <div className="grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-4">
@@ -135,9 +149,9 @@ export function ProjectGallery({ images, projectName }: { images: SanityImageRef
           </div>
         </div>
       )}
-      <p className={`mt-4 text-small text-(--color-steel) ${count === 1 ? "text-center" : ""}`}>
-        {count} {count === 1 ? "photo" : "photos"} · select to enlarge
-      </p>
+      {count > 1 && (
+        <p className="mt-4 text-small text-(--color-steel)">{count} photos · select to enlarge</p>
+      )}
 
       <AnimatePresence>
         {current && open !== null && (

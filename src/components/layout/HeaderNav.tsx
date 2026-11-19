@@ -38,7 +38,7 @@ export function HeaderNav({ items }: { items: NavGroup[] }) {
 
   return (
     <>
-      <div ref={navRef} className="hidden xl:flex items-center gap-1">
+      <div ref={navRef} className="hidden lg:flex items-center gap-0 xl:gap-1">
         {items.map((item) => (
           <div key={item.label} className="relative">
             {item.children ? (
@@ -46,7 +46,7 @@ export function HeaderNav({ items }: { items: NavGroup[] }) {
                 type="button"
                 aria-expanded={openGroup === item.label}
                 onClick={() => setOpenGroup((cur) => (cur === item.label ? null : item.label))}
-                className="flex items-center gap-1.5 px-3.5 py-2 text-sm font-medium text-(--color-ink) hover:text-(--color-brand-blue) transition-colors"
+                className="flex items-center gap-1.5 px-2.5 py-2 text-sm xl:px-3.5 font-medium text-(--color-ink) hover:text-(--color-brand-blue) transition-colors"
               >
                 {item.label}
                 <span aria-hidden="true" className={cn("text-[10px] transition-transform", openGroup === item.label && "rotate-180")}>
@@ -58,7 +58,7 @@ export function HeaderNav({ items }: { items: NavGroup[] }) {
                 href={item.href as Route}
                 aria-current={isActive(pathname, item.href) ? "page" : undefined}
                 className={cn(
-                  "block px-3.5 py-2 text-sm font-medium transition-colors hover:text-(--color-brand-blue)",
+                  "block px-2.5 py-2 text-sm font-medium xl:px-3.5 transition-colors hover:text-(--color-brand-blue)",
                   isActive(pathname, item.href) ? "text-(--color-brand-blue)" : "text-(--color-ink)"
                 )}
               >
@@ -89,11 +89,11 @@ export function HeaderNav({ items }: { items: NavGroup[] }) {
         aria-expanded={mobileOpen}
         aria-label="Open menu"
         onClick={() => setMobileOpen(true)}
-        className="xl:hidden flex flex-col gap-1.5 p-2 -mr-2"
+        className="lg:hidden -mr-2.5 flex h-11 w-11 flex-col items-center justify-center gap-1.5"
       >
         <span className="block h-[1.5px] w-6 bg-(--color-ink)" />
         <span className="block h-[1.5px] w-6 bg-(--color-ink)" />
-        <span className="block h-[1.5px] w-4 bg-(--color-ink) self-end" />
+        <span className="block h-[1.5px] w-4 bg-(--color-ink) self-end mr-2.5" />
       </button>
 
       {mobileOpen &&
@@ -117,14 +117,14 @@ function MobileMenu({ items, onClose }: { items: NavGroup[]; onClose: () => void
   }, []);
 
   return (
-    <div className="fixed inset-0 z-50 bg-(--color-paper) xl:hidden overflow-y-auto">
+    <div className="fixed inset-0 z-50 bg-(--color-paper) lg:hidden overflow-y-auto">
       <div className="flex items-center justify-between px-5 py-4 border-b border-(--color-line)">
         <span className="font-display text-title font-normal">Menu</span>
         <button
           type="button"
           aria-label="Close menu"
           onClick={onClose}
-          className="p-2 -mr-2 font-mono text-2xl leading-none"
+          className="-mr-2.5 flex h-11 w-11 items-center justify-center font-mono text-2xl leading-none"
         >
           ×
         </button>

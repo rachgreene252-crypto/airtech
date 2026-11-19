@@ -34,7 +34,7 @@ export function TechnicalFrame({
   return (
     <figure className={cn("crop-frame text-(--color-brand-blue)", className)}>
       <div
-        className={cn("relative w-full overflow-hidden bg-(--color-ink)", aspect)}
+        className={cn("relative w-full overflow-hidden bg-(--color-paper-raised)", aspect)}
         style={aspectRatio ? { aspectRatio: String(aspectRatio) } : undefined}
       >
         {image?.src ? (

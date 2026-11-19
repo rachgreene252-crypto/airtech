@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, useTransition } from "react";
+import { useMemo, useRef, useState, useTransition } from "react";
 import { useSearchParams } from "next/navigation";
 import { intentOptions, projectStageOptions, enquirySchema, type EnquiryInput } from "@/lib/enquiry";
 import { submitEnquiry } from "@/app/(site)/contact/actions";
@@ -43,6 +43,14 @@ export function EnquiryFormFromUrl({ industries }: { industries: Industry[] }) {
 
 export function EnquiryForm({ industries, initialIntent = [] }: { industries: Industry[]; initialIntent?: string[] }) {
   const [step, setStep] = useState(0);
+  // Options pre-ticked from the URL (e.g. AMC from Service & Support) are
+  // listed first so they are visible without scrolling on a phone. Ordered
+  // once from the initial selection, so options never jump while toggling.
+  const initialKey = initialIntent.join(",");
+  const orderedOptions = useMemo(() => {
+    const pre = initialKey ? initialKey.split(",") : [];
+    return [...intentOptions].sort((a, b) => Number(pre.includes(b.value)) - Number(pre.includes(a.value)));
+  }, [initialKey]);
   const [form, setForm] = useState<EnquiryInput>({ ...emptyForm, intent: initialIntent });
   const [files, setFiles] = useState<File[]>([]);
   const [fileError, setFileError] = useState<string | null>(null);
@@ -123,16 +131,39 @@ export function EnquiryForm({ industries, initialIntent = [] }: { industries: In
 
   return (
     <div ref={formTopRef} className="scroll-mt-28">
-      <ol className="mb-10 flex flex-wrap gap-x-5 gap-y-2 font-mono text-[0.75rem] uppercase tracking-[0.12em]">
+      {/* Below md: a compact "Step N of 5" line with a progress bar (the
+          five-label row wrapped onto two lines at 390px). md+: full row. */}
+      <div className="mb-8 md:hidden">
+        <p className="font-mono text-[0.75rem] uppercase tracking-[0.12em] text-(--color-steel)">
+          Step {step + 1} of {STEPS.length} <span aria-hidden="true">·</span>{" "}
+          <span className="text-(--color-ink)">{STEPS[step]}</span>
+        </p>
+        <div
+          className="mt-2.5 h-0.5 w-full bg-(--color-line)"
+          role="progressbar"
+          aria-label="Enquiry progress"
+          aria-valuemin={1}
+          aria-valuemax={STEPS.length}
+          aria-valuenow={step + 1}
+        >
+          <div
+            className="h-full bg-(--color-brand-blue) transition-[width] duration-300"
+            style={{ width: `${((step + 1) / STEPS.length) * 100}%` }}
+          />
+        </div>
+      </div>
+      <ol className="mb-10 hidden flex-wrap gap-x-5 gap-y-2 font-mono text-[0.75rem] uppercase tracking-[0.12em] md:flex">
         {STEPS.map((label, i) => (
           <li
             key={label}
+            aria-current={i === step ? "step" : undefined}
             className={cn(
               "flex items-center gap-2",
               i === step ? "text-(--color-ink)" : "text-(--color-steel-soft)"
             )}
           >
             <span
+              aria-hidden="true"
               className={cn(
                 "flex h-6 w-6 items-center justify-center border text-[0.75rem]",
                 i === step
@@ -152,8 +183,13 @@ export function EnquiryForm({ industries, initialIntent = [] }: { industries: In
       {step === 0 && (
         <fieldset>
           <legend className="font-display text-2xl font-semibold mb-6">What do you need?</legend>
-          <div role="group" aria-label="What do you need">
-            {intentOptions.map((opt) => {
+          <div
+            role="group"
+            aria-label="What do you need"
+            aria-describedby={errors.intent ? "enq-intent-error" : undefined}
+            className={cn(errors.intent && "border border-[#B42318]")}
+          >
+            {orderedOptions.map((opt) => {
               const checked = form.intent.includes(opt.value);
               return (
                 <label
@@ -187,7 +223,7 @@ export function EnquiryForm({ industries, initialIntent = [] }: { industries: In
               );
             })}
           </div>
-          {errors.intent && <p className="mt-3 text-sm text-(--color-brand-blue)" role="alert">{errors.intent}</p>}
+          {errors.intent && <ErrorMessage id="enq-intent-error" className="mt-3">{errors.intent}</ErrorMessage>}
           <div className="mt-8">
             <Button type="button" onClick={handleNext} size="lg">
               Continue
@@ -200,44 +236,55 @@ export function EnquiryForm({ industries, initialIntent = [] }: { industries: In
         <fieldset>
           <legend className="font-display text-2xl font-semibold mb-6">Your details</legend>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-            <Field label="Full name" error={errors.name}>
+            <Field label="Full name" id="enq-name" error={errors.name}>
               <input
+                {...controlProps("enq-name", errors.name)}
                 type="text"
+                name="name"
+                autoComplete="name"
                 value={form.name}
                 onChange={(e) => update("name", e.target.value)}
-                className={inputClass}
               />
             </Field>
-            <Field label="Company / organisation" error={errors.company}>
+            <Field label="Company / organisation" id="enq-company" error={errors.company}>
               <input
+                {...controlProps("enq-company", errors.company)}
                 type="text"
+                name="organization"
+                autoComplete="organization"
                 value={form.company}
                 onChange={(e) => update("company", e.target.value)}
-                className={inputClass}
               />
             </Field>
-            <Field label="Designation" optional>
+            <Field label="Designation" id="enq-designation" optional>
               <input
+                {...controlProps("enq-designation")}
                 type="text"
+                name="designation"
+                autoComplete="organization-title"
                 value={form.designation}
                 onChange={(e) => update("designation", e.target.value)}
-                className={inputClass}
               />
             </Field>
-            <Field label="Email" error={errors.email}>
+            <Field label="Email" id="enq-email" error={errors.email}>
               <input
+                {...controlProps("enq-email", errors.email)}
                 type="email"
+                name="email"
+                autoComplete="email"
+                inputMode="email"
                 value={form.email}
                 onChange={(e) => update("email", e.target.value)}
-                className={inputClass}
               />
             </Field>
-            <Field label="Phone" error={errors.phone}>
+            <Field label="Phone" id="enq-phone" error={errors.phone}>
               <input
+                {...controlProps("enq-phone", errors.phone)}
                 type="tel"
+                name="tel"
+                autoComplete="tel"
                 value={form.phone}
                 onChange={(e) => update("phone", e.target.value)}
-                className={inputClass}
               />
             </Field>
           </div>
@@ -249,27 +296,33 @@ export function EnquiryForm({ industries, initialIntent = [] }: { industries: In
         <fieldset>
           <legend className="font-display text-2xl font-semibold mb-6">Project details</legend>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-            <Field label="Project name" optional>
+            <Field label="Project name" id="enq-project-name" optional>
               <input
+                {...controlProps("enq-project-name")}
+                name="projectName"
+                autoComplete="off"
                 type="text"
                 value={form.projectName}
                 onChange={(e) => update("projectName", e.target.value)}
-                className={inputClass}
               />
             </Field>
-            <Field label="Location" optional>
+            <Field label="Location" id="enq-location" optional>
               <input
+                {...controlProps("enq-location")}
+                name="location"
+                autoComplete="off"
                 type="text"
                 value={form.location}
                 onChange={(e) => update("location", e.target.value)}
-                className={inputClass}
               />
             </Field>
-            <Field label="Industry" optional>
+            <Field label="Industry" id="enq-industry" optional>
               <select
+                {...controlProps("enq-industry")}
+                name="industry"
+                autoComplete="off"
                 value={form.industry}
                 onChange={(e) => update("industry", e.target.value)}
-                className={inputClass}
               >
                 <option value="">Select an industry</option>
                 {industries.map((i) => (
@@ -279,11 +332,13 @@ export function EnquiryForm({ industries, initialIntent = [] }: { industries: In
                 ))}
               </select>
             </Field>
-            <Field label="Project stage" optional>
+            <Field label="Project stage" id="enq-stage" optional>
               <select
+                {...controlProps("enq-stage")}
+                name="projectStage"
+                autoComplete="off"
                 value={form.projectStage}
                 onChange={(e) => update("projectStage", e.target.value)}
-                className={inputClass}
               >
                 <option value="">Select a stage</option>
                 {projectStageOptions.map((s) => (
@@ -293,24 +348,28 @@ export function EnquiryForm({ industries, initialIntent = [] }: { industries: In
                 ))}
               </select>
             </Field>
-            <Field label="Budget" optional>
+            <Field label="Budget" id="enq-budget" optional>
               <input
+                {...controlProps("enq-budget")}
+                name="budget"
+                autoComplete="off"
                 type="text"
                 value={form.budget}
                 onChange={(e) => update("budget", e.target.value)}
                 placeholder="Approximate range, if known"
-                className={inputClass}
               />
             </Field>
           </div>
           <div className="mt-5">
-            <Field label="Requirements" optional>
+            <Field label="Requirements" id="enq-message" optional>
               <textarea
+                {...controlProps("enq-message")}
+                name="message"
+                autoComplete="off"
                 rows={4}
                 value={form.message}
                 onChange={(e) => update("message", e.target.value)}
                 placeholder="Scope, timeline, or any specific technical constraints."
-                className={inputClass}
               />
             </Field>
           </div>
@@ -335,6 +394,7 @@ export function EnquiryForm({ industries, initialIntent = [] }: { industries: In
           <input
             ref={fileInputRef}
             type="file"
+            name="attachments"
             multiple
             onChange={(e) => {
               addFiles(e.target.files);
@@ -343,11 +403,7 @@ export function EnquiryForm({ industries, initialIntent = [] }: { industries: In
             className="sr-only"
           />
 
-          {fileError && (
-            <p className="mt-3 text-sm text-(--color-brand-blue)" role="alert">
-              {fileError}
-            </p>
-          )}
+          {fileError && <ErrorMessage className="mt-3">{fileError}</ErrorMessage>}
 
           {files.length > 0 && (
             <ul className="mt-5">
@@ -370,11 +426,7 @@ export function EnquiryForm({ industries, initialIntent = [] }: { industries: In
             </ul>
           )}
 
-          {submitError && (
-            <p className="mt-4 text-sm text-(--color-brand-blue)" role="alert">
-              {submitError}
-            </p>
-          )}
+          {submitError && <ErrorMessage className="mt-4">{submitError}</ErrorMessage>}
           <div className="mt-8 flex gap-4">
             <Button type="button" variant="secondary" onClick={() => goToStep(2)}>
               Back
@@ -410,29 +462,55 @@ function formatBytes(bytes: number): string {
 const inputClass =
   "w-full border border-(--color-line-strong) bg-(--color-paper-raised) px-3.5 py-2.5 text-(--color-ink) focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--color-brand-blue)";
 
+/** id, error state (aria-invalid + red border) and the aria-describedby
+ * link to the field's error message, for one form control. */
+function controlProps(id: string, error?: string) {
+  return {
+    id,
+    "aria-invalid": error ? (true as const) : undefined,
+    "aria-describedby": error ? `${id}-error` : undefined,
+    className: cn(inputClass, error && "border-[#B42318]"),
+  };
+}
+
 function Field({
   label,
+  id,
   optional,
   error,
   children,
 }: {
   label: string;
+  id: string;
   optional?: boolean;
   error?: string;
   children: React.ReactNode;
 }) {
   return (
-    <label className="block">
-      <span className="block font-sans text-label font-medium text-(--color-steel) mb-1.5">
+    <div>
+      <label htmlFor={id} className="block font-sans text-label font-medium text-(--color-steel) mb-1.5">
         {label} {optional && <span className="text-(--color-steel)">(optional)</span>}
-      </span>
+      </label>
       {children}
       {error && (
-        <span className="mt-1.5 block text-sm text-(--color-brand-blue)" role="alert">
+        <ErrorMessage id={`${id}-error`} className="mt-1.5">
           {error}
-        </span>
+        </ErrorMessage>
       )}
-    </label>
+    </div>
+  );
+}
+
+/** Validation / submit error: red (#B42318, 6.5:1 on white) with an icon so
+ * it can't be mistaken for blue help text. */
+function ErrorMessage({ id, className, children }: { id?: string; className?: string; children: React.ReactNode }) {
+  return (
+    <p id={id} role="alert" className={cn("flex items-start gap-1.5 text-sm text-[#B42318]", className)}>
+      <svg aria-hidden="true" viewBox="0 0 16 16" className="mt-[0.2em] h-3.5 w-3.5 shrink-0" fill="currentColor">
+        <path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1Zm-.75 3.5h1.5v4.75h-1.5V4.5Zm.75 7.5a.9.9 0 1 1 0-1.8.9.9 0 0 1 0 1.8Z" />
+      </svg>
+      <span>{children}</span>
+    </p>
   );
 }
 

@@ -77,7 +77,7 @@ export function ValuesShowcase({ values }: { values: Value[] }) {
 
       <div className="relative hidden lg:block">
         <div className="sticky top-28">
-          <div className="relative aspect-[4/5] overflow-hidden rounded-[6px] bg-(--color-blue-deep)">
+          <div className="relative aspect-[4/5] overflow-hidden rounded-[6px] bg-(--color-paper-raised)">
             <AnimatePresence initial={false}>
               <motion.div
                 key={v.image.src}
@@ -90,12 +90,14 @@ export function ValuesShowcase({ values }: { values: Value[] }) {
                 <Image src={v.image.src} alt={v.image.alt} fill sizes="64vw" className="object-cover object-center" />
               </motion.div>
             </AnimatePresence>
-            <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-(--color-blue-deep) via-(--color-blue-deep)/30 to-transparent" />
+            <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[rgba(12,16,20,0.78)] via-[rgba(12,16,20,0.18)] via-45% to-transparent" />
+            {/* 2026-11-19: a small index chip in the corner; the old 7rem
+                faded numeral sat over people's faces. */}
             <span
               aria-hidden="true"
-              className="absolute top-4 right-6 font-display text-[7rem] leading-none font-bold tracking-[-0.06em] text-white/20"
+              className="absolute top-5 left-5 rounded-full bg-white/90 px-3 py-1 font-mono text-[0.75rem] font-medium tracking-[0.14em] text-(--color-brand-blue) tabular-nums"
             >
-              {String(active + 1).padStart(2, "0")}
+              {String(active + 1).padStart(2, "0")} / {String(values.length).padStart(2, "0")}
             </span>
             <AnimatePresence mode="wait" initial={false}>
               <motion.div

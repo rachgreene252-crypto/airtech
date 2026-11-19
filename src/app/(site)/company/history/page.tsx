@@ -63,22 +63,30 @@ export default function HistoryPage() {
         </Container>
       </section>
 
-      <section className="relative isolate overflow-hidden bg-(--color-blue-deep) text-white">
-        <Image
-          src="/images/team/anniversary-team.jpg"
-          alt="The Airtech Industries team gathered for the company's 25th-anniversary, Reliability Matters, celebration"
-          fill
-          sizes="(max-width: 767px) 250vw, 100vw"
-          className="-z-10 object-cover object-[center_65%]"
-        />
-        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-(--color-blue-deep) via-(--color-blue-deep)/50 to-transparent" />
-        <Container className="flex min-h-[30rem] flex-col justify-end py-14 sm:min-h-[36rem] sm:py-16">
-          <p className="font-mono text-[0.75rem] font-medium uppercase tracking-[0.22em] text-(--color-brand-blue-soft)">
-            25 years
-          </p>
-          <h2 className="mt-4 max-w-[20ch] font-display text-display-l font-semibold leading-[1.06] text-balance">
-            One team, a quarter century of reliability.
-          </h2>
+      {/* 2026-11-19: light photo-and-text split (same treatment as the
+          careers card on /company) instead of a navy wash over the photo. */}
+      <section className="pb-20 sm:pb-24">
+        <Container>
+          <div className="grid overflow-hidden rounded-[3px] border border-(--color-line) bg-(--color-paper-raised) lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
+            <div className="relative aspect-[16/10] lg:aspect-auto lg:min-h-[26rem]">
+              <Image
+                src="/images/team/anniversary-team.jpg"
+                alt="The Airtech Industries team gathered for the company's 25th-anniversary, Reliability Matters, celebration"
+                fill
+                sizes="(min-width: 1024px) 56vw, 100vw"
+                className="object-cover object-[center_65%]"
+              />
+            </div>
+            <div className="flex flex-col justify-center p-8 sm:p-12 lg:p-14">
+              <p className="flex items-center gap-3 font-mono text-[0.75rem] font-medium uppercase tracking-[0.22em] text-(--color-brand-blue)">
+                <span aria-hidden="true" className="h-px w-8 bg-(--color-brand-blue-vivid)" />
+                25 years
+              </p>
+              <h2 className="mt-4 max-w-[20ch] font-display text-display-l font-semibold leading-[1.06] text-balance text-(--color-ink)">
+                One team, a quarter century of reliability.
+              </h2>
+            </div>
+          </div>
         </Container>
       </section>
     </>

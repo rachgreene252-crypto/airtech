@@ -179,8 +179,8 @@ export function ProjectRadar() {
                 className={cn(
                   "inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border px-4 text-sm font-medium transition-colors",
                   active
-                    ? "border-(--color-ink) bg-(--color-ink) text-white"
-                    : "border-(--color-line-strong) bg-(--color-paper) text-(--color-ink-soft) hover:border-(--color-ink)"
+                    ? "border-(--color-brand-blue-vivid) bg-(--color-brand-blue-vivid) text-white"
+                    : "border-(--color-line-strong) bg-(--color-paper) text-(--color-ink-soft) hover:border-(--color-brand-blue) hover:text-(--color-brand-blue)"
                 )}
               >
                 {/* No counts beside sector names (client brief, 2026-10-29). */}
@@ -338,8 +338,10 @@ export function ProjectRadar() {
                           fill={dim ? "var(--color-steel-soft)" : "var(--color-ink)"}
                           className={valley ? undefined : "max-sm:hidden"}
                           style={{ paintOrder: "stroke" }}
-                          stroke="var(--color-paper)"
-                          strokeWidth={4}
+                          stroke="#ffffff"
+                          strokeWidth={5}
+                          strokeLinejoin="round"
+                          strokeOpacity={0.95}
                         >
                           {pl.name}
                         </text>

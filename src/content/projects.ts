@@ -231,7 +231,7 @@ const allProjects: Project[] = [
     airtechRole: "HVAC and MEP works.",
     servicesDelivered: ["HVAC", "MEP"],
     serviceSlugsDelivered: ["hvac", "electrical", "plumbing-public-health", "fire-protection"],
-    heroImage: { src: "/images/landmarks/holiday-inn-express.jpg", alt: "Holiday Inn Express, Kathmandu", width: 2400, height: 1400 },
+    heroImage: { src: "/images/landmarks/holiday-inn-express-kathmandu.jpg", alt: "Holiday Inn Express, Kathmandu", width: 2096, height: 1400 },
     gallery: [],
     relatedServiceSlugs: ["hvac", "electrical", "plumbing-public-health", "fire-protection"],
     relatedProjectSlugs: [],
