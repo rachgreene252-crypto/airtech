@@ -44,7 +44,9 @@ export async function generateMetadata({
   const { slug } = await params;
   const project = getProjectBySlug(slug);
   if (!project) return {};
-  const images = project.heroImage?.src ? [{ url: project.heroImage.src }] : undefined;
+  // Projects without a photograph share the site's generated card, so a
+  // shared link never renders without a preview image.
+  const images = [{ url: project.heroImage?.src ?? "/opengraph-image" }];
   return {
     title: project.seo.title,
     description: project.seo.description,

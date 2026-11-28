@@ -108,7 +108,7 @@ export function TheBuilding() {
                         style={
                           active
                             ? { background: textColor, color: "white" }
-                            : { background: `color-mix(in srgb, ${color} 12%, white)`, color: textColor }
+                            : { background: `color-mix(in srgb, ${color} 8%, white)`, color: textColor }
                         }
                       >
                         {String(i + 1).padStart(2, "0")}

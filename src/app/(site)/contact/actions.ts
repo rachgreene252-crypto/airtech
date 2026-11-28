@@ -1,13 +1,20 @@
 "use server";
 
-import { enquirySchema, type EnquiryInput } from "@/lib/enquiry";
+import {
+  enquirySchema,
+  isAllowedAttachment,
+  MAX_ATTACHMENT_BYTES,
+  MAX_ATTACHMENT_FILES,
+  type EnquiryInput,
+} from "@/lib/enquiry";
 
 export interface SubmitEnquiryResult {
   ok: boolean;
   error?: string;
 }
 
-const MAX_ATTACHMENT_BYTES = 12 * 1024 * 1024; // leaves headroom under the 15mb server-action body limit
+const FALLBACK_ERROR =
+  "We couldn't send your enquiry just now. Please email info@airtech.com.np and we'll pick it up from there.";
 
 /**
  * Delivers a qualified enquiry, including any attached drawings/documents.
@@ -33,49 +40,64 @@ export async function submitEnquiry(input: EnquiryInput, files: File[]): Promise
     return { ok: false, error: "Please check the highlighted fields." };
   }
 
+  // Honeypot filled in: a bot. Pretend success, deliver nothing.
+  if (parsed.data.website) return { ok: true };
+  const lead = { ...parsed.data };
+  delete lead.website;
+
   const totalBytes = files.reduce((sum, f) => sum + f.size, 0);
-  if (totalBytes > MAX_ATTACHMENT_BYTES) {
-    return { ok: false, error: "Attachments are too large. Please keep the total under 12MB, or email larger files directly." };
+  if (totalBytes > MAX_ATTACHMENT_BYTES || files.length > MAX_ATTACHMENT_FILES) {
+    return { ok: false, error: "Attachments are too large. Please keep them under 4MB in total (5 files at most), or email larger drawings directly." };
+  }
+  if (!files.every((f) => isAllowedAttachment(f.name))) {
+    return { ok: false, error: "Please attach PDF, CAD (DWG/DXF), image, Office or ZIP files only." };
   }
 
   const webhookUrl = process.env.LEAD_WEBHOOK_URL;
 
-  if (webhookUrl) {
-    try {
-      const attachments = await Promise.all(
-        files.map(async (file) => ({
-          filename: file.name,
-          contentType: file.type || "application/octet-stream",
-          sizeBytes: file.size,
-          contentBase64: Buffer.from(await file.arrayBuffer()).toString("base64"),
-        }))
-      );
-
-      const response = await fetch(webhookUrl, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          ...parsed.data,
-          attachments,
-          submittedAt: new Date().toISOString(),
-          source: "airtech.com.np/contact",
-        }),
-      });
-      if (!response.ok) {
-        console.error("Lead webhook responded with", response.status);
-        return { ok: false, error: "Something went wrong sending your enquiry. Please email us directly." };
-      }
-    } catch (err) {
-      console.error("Lead webhook delivery failed", err);
-      return { ok: false, error: "Something went wrong sending your enquiry. Please email us directly." };
+  // Never tell a visitor their enquiry was received when it went nowhere.
+  // Outside production (local dev, previews) the lead is logged without
+  // personal details so the form can still be exercised.
+  if (!webhookUrl) {
+    if (process.env.VERCEL_ENV === "production") {
+      console.error("[enquiry] LEAD_WEBHOOK_URL is not set in production; enquiry not delivered.");
+      return { ok: false, error: FALLBACK_ERROR };
     }
-  } else {
-    console.info(
-      "[enquiry] LEAD_WEBHOOK_URL not configured — logging enquiry only:",
-      parsed.data,
-      "attachments:",
-      files.map((f) => ({ name: f.name, size: f.size, type: f.type }))
+    console.info("[enquiry] LEAD_WEBHOOK_URL not configured; test enquiry accepted", {
+      intent: lead.intent,
+      attachments: files.length,
+    });
+    return { ok: true };
+  }
+
+  try {
+    const attachments = await Promise.all(
+      files.map(async (file) => ({
+        filename: file.name,
+        contentType: file.type || "application/octet-stream",
+        sizeBytes: file.size,
+        contentBase64: Buffer.from(await file.arrayBuffer()).toString("base64"),
+      }))
     );
+
+    const response = await fetch(webhookUrl, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      signal: AbortSignal.timeout(20_000),
+      body: JSON.stringify({
+        ...lead,
+        attachments,
+        submittedAt: new Date().toISOString(),
+        source: "airtech.com.np/contact",
+      }),
+    });
+    if (!response.ok) {
+      console.error("Lead webhook responded with", response.status);
+      return { ok: false, error: FALLBACK_ERROR };
+    }
+  } catch (err) {
+    console.error("Lead webhook delivery failed", err);
+    return { ok: false, error: FALLBACK_ERROR };
   }
 
   return { ok: true };

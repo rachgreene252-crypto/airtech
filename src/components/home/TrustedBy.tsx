@@ -1,4 +1,5 @@
 import { Container } from "@/components/ui/Container";
+import Image from "@/components/ui/Image";
 
 /**
  * Section 07 — Trusted By. A continuous logo marquee. The supplied marks are
@@ -87,16 +88,18 @@ function Marquee({
             key={`${logo.file}-${i}`}
             className="flex h-24 w-44 shrink-0 items-center justify-center border border-(--color-line) bg-white p-5"
           >
-            {/* Mixed asset set (transparent logos + colour tiles), so a plain
-                contained <img> in a uniform chip — see file note. */}
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={`/images/clients/${logo.file}`}
-              alt={logo.name}
-              loading="lazy"
-              decoding="async"
-              className="max-h-full max-w-full object-contain"
-            />
+            {/* Mixed asset set (transparent logos + colour tiles), contained
+                in a uniform chip — see file note. Optimised to chip size:
+                the source files are up to 480px. */}
+            <span className="relative block h-full w-full">
+              <Image
+                src={`/images/clients/${logo.file}`}
+                alt={logo.name}
+                fill
+                sizes="136px"
+                className="object-contain"
+              />
+            </span>
           </li>
         ))}
       </ul>

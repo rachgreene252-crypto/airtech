@@ -3,6 +3,7 @@ import { ButtonLink } from "@/components/ui/Button";
 import type { Route } from "next";
 import { Reveal } from "@/components/ui/Reveal";
 import { SYSTEM_COLOR } from "@/components/engineering/model";
+import { preload } from "react-dom";
 import { HeroVideo } from "./HeroVideo";
 
 // 2026-10-07 client: the first thing after the video should say what
@@ -43,7 +44,12 @@ const DISCIPLINES = [
  * sit inside the first screen at 1440x900. The video itself only loads on
  * >=768px without Save-Data / reduced motion (see HeroVideo).
  */
+const POSTER = "/images/hero/poster.webp";
+
 export function CinematicHero() {
+  // The poster is the homepage's largest paint on phones, but browsers
+  // don't discover video posters early. Preload it at high priority.
+  preload(POSTER, { as: "image", fetchPriority: "high" });
   return (
     <div className="relative w-full">
       <div
@@ -54,7 +60,7 @@ export function CinematicHero() {
         }}
       >
         <HeroVideo
-          poster="/images/hero/poster.webp"
+          poster={POSTER}
           label="A 3D visualisation of a coordinated MEP installation: ductwork, fire-protection and domestic water pipework, cable tray and a pump skid"
         />
       </div>

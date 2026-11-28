@@ -42,7 +42,7 @@ export function Breadcrumbs({
       <script
         type="application/ld+json"
          
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
       <ol className="flex flex-wrap items-center gap-2">
         {items.map((item, i) => (

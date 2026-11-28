@@ -1276,6 +1276,74 @@ const allProjects: Project[] = [
     status: "source_only",
   },
   {
+    // Added 2026-11-28 (client: "Intercontinental Pokhara Resort").
+    // Scope "Full MEP work" confirmed by the client 2026-11-28. The only
+    // image (Drive file "Intercontinental begnas.avif", 1100x550) is an
+    // architectural rendering, so it is labelled as one and kept off large
+    // tiles (image-quality.ts). Location from the file name (Begnas).
+    slug: "intercontinental-pokhara-resort",
+    name: "InterContinental Pokhara Resort",
+    client: "InterContinental Pokhara Resort",
+    clientDisplayApproved: true,
+    location: "Begnas, Pokhara",
+    industrySlug: "hospitality",
+    projectType: "Hotel",
+    projectStatus: "provisional",
+    airtechRole: "Complete MEP works.",
+    servicesDelivered: ["MEP"],
+    serviceSlugsDelivered: ["hvac", "electrical", "plumbing-public-health", "fire-protection"],
+    heroImage: {
+      src: "/images/projects/intercontinental-pokhara-render.jpg",
+      alt: "Architectural rendering of InterContinental Pokhara Resort: hillside villas above a tiered infinity pool",
+      width: 1100,
+      height: 550,
+      caption: "Architectural rendering",
+    },
+    gallery: [],
+    relatedServiceSlugs: ["hvac", "electrical", "plumbing-public-health", "fire-protection"],
+    relatedProjectSlugs: [],
+    featured: false,
+    seo: {
+      title: "InterContinental Pokhara Resort",
+      description: "InterContinental Pokhara Resort, Begnas, Pokhara: complete MEP works (HVAC, electrical, public health and fire protection) by Airtech Industries.",
+    },
+    status: "client_confirmed",
+  },
+  {
+    // Added 2026-11-28 (client: "Crowne Plaza, Pulchowk"). Not the same property as The Soaltee (Soaltee Crowne Plaza, Tahachal).
+    // Scope "Full MEP work" confirmed by the client 2026-11-28. The only
+    // image (Drive file "Crowne Plaza, Pulchowk.jpeg", 672x456) is an
+    // architectural rendering, so it is labelled as one and kept off large
+    // tiles (image-quality.ts).
+    slug: "crowne-plaza-pulchowk",
+    name: "Crowne Plaza, Pulchowk",
+    client: "Crowne Plaza, Pulchowk",
+    clientDisplayApproved: true,
+    location: "Pulchowk, Lalitpur",
+    industrySlug: "hospitality",
+    projectType: "Hotel",
+    projectStatus: "provisional",
+    airtechRole: "Complete MEP works.",
+    servicesDelivered: ["MEP"],
+    serviceSlugsDelivered: ["hvac", "electrical", "plumbing-public-health", "fire-protection"],
+    heroImage: {
+      src: "/images/projects/crowne-plaza-pulchowk-render.jpg",
+      alt: "Architectural rendering of the Crowne Plaza tower, Pulchowk, at dusk",
+      width: 672,
+      height: 456,
+      caption: "Architectural rendering",
+    },
+    gallery: [],
+    relatedServiceSlugs: ["hvac", "electrical", "plumbing-public-health", "fire-protection"],
+    relatedProjectSlugs: [],
+    featured: false,
+    seo: {
+      title: "Crowne Plaza, Pulchowk",
+      description: "Crowne Plaza, Pulchowk, Pulchowk, Lalitpur: complete MEP works (HVAC, electrical, public health and fire protection) by Airtech Industries.",
+    },
+    status: "client_confirmed",
+  },
+  {
     // Added 2026-10-29 from the client's Drive download (ASSETS/
     // drive-download-20261029T074840Z-1-001.zip). Names as the client's
     // lists give them; nothing beyond the list is claimed.

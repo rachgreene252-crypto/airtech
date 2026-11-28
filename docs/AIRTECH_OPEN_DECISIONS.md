@@ -193,3 +193,10 @@ implemented as stated; these are the points that still need the client's confirm
 - Sitewide rule: project mosaics now show photographed projects only; the rest are listed as
   text, and related projects prefer photographed ones. Framed project heroes no longer upscale
   beyond their native width.
+
+### 2026-11-28 (Drive, "Photos to add")
+- **InterContinental Pokhara Resort** (Begnas, Pokhara) and **Crowne Plaza, Pulchowk** (Lalitpur) added
+  under Hospitality, scope "Full MEP work" (client, 2026-11-28). Both supplied images are architectural
+  renderings (1100x550 and 672x456), labelled as such and kept off large tiles. Crowne Plaza, Pulchowk is a
+  separate property from The Soaltee (Soaltee Crowne Plaza). **To confirm:** are both still under
+  construction (renderings suggest so)? Real photographs once open.

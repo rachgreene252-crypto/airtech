@@ -57,6 +57,8 @@ const groups: ClientGroup[] = [
       c("The Soaltee", "Kathmandu"),
       c("Nepali Ghar Hotel", "Kathmandu"),
       c("Hilton Hotel", "Kathmandu"),
+      c("InterContinental Pokhara Resort", "Pokhara"),
+      c("Crowne Plaza, Pulchowk", "Lalitpur"),
     ],
   },
   {

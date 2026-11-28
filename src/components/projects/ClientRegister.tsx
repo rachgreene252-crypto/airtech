@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "@/components/ui/Image";
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import type { Route } from "next";
@@ -191,15 +192,16 @@ export function ClientRegister({ initialSector = "" }: { initialSector?: string 
                 key={c.logo}
                 className="flex h-20 w-36 items-center justify-center border border-(--color-line) bg-white p-4 transition-colors hover:border-(--color-brand-blue-vivid)"
               >
-                {/* Mixed supplied asset set — same plain contained <img> as TrustedBy. */}
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={`/images/clients/${c.logo}`}
-                  alt={c.name}
-                  loading="lazy"
-                  decoding="async"
-                  className="max-h-full max-w-full object-contain"
-                />
+                {/* Mixed supplied asset set — same contained chip as TrustedBy. */}
+                <span className="relative block h-full w-full">
+                  <Image
+                    src={`/images/clients/${c.logo}`}
+                    alt={c.name}
+                    fill
+                    sizes="112px"
+                    className="object-contain"
+                  />
+                </span>
               </li>
             ))}
           </motion.ul>

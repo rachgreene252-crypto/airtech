@@ -2,7 +2,16 @@
 
 import { useMemo, useRef, useState, useTransition } from "react";
 import { useSearchParams } from "next/navigation";
-import { intentOptions, projectStageOptions, enquirySchema, type EnquiryInput } from "@/lib/enquiry";
+import {
+  ATTACHMENT_EXTENSIONS,
+  enquirySchema,
+  intentOptions,
+  isAllowedAttachment,
+  MAX_ATTACHMENT_BYTES,
+  MAX_ATTACHMENT_FILES,
+  projectStageOptions,
+  type EnquiryInput,
+} from "@/lib/enquiry";
 import { submitEnquiry } from "@/app/(site)/contact/actions";
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/cn";
@@ -13,8 +22,6 @@ import type { Industry } from "@/content/types";
 // one discipline, so a single radio choice was under-representing what
 // visitors actually needed to tell Airtech.
 const STEPS = ["What you need", "Contact", "Project", "Documents", "Done"] as const;
-
-const MAX_TOTAL_BYTES = 12 * 1024 * 1024;
 
 const emptyForm: EnquiryInput = {
   intent: [],
@@ -28,6 +35,7 @@ const emptyForm: EnquiryInput = {
   industry: "",
   projectStage: "",
   budget: "",
+  website: "",
   message: "",
 };
 
@@ -98,9 +106,18 @@ export function EnquiryForm({ industries, initialIntent = [] }: { industries: In
     if (!list || list.length === 0) return;
     const incoming = Array.from(list);
     const combined = [...files, ...incoming];
+    const rejected = incoming.find((f) => !isAllowedAttachment(f.name));
+    if (rejected) {
+      setFileError(`"${rejected.name}" can't be attached. Use PDF, CAD (DWG/DXF), image, Office or ZIP files.`);
+      return;
+    }
+    if (combined.length > MAX_ATTACHMENT_FILES) {
+      setFileError(`Attach up to ${MAX_ATTACHMENT_FILES} files. Email any others directly.`);
+      return;
+    }
     const totalBytes = combined.reduce((sum, f) => sum + f.size, 0);
-    if (totalBytes > MAX_TOTAL_BYTES) {
-      setFileError("Total attachments must stay under 12MB. Remove a file or email larger drawings directly.");
+    if (totalBytes > MAX_ATTACHMENT_BYTES) {
+      setFileError("Total attachments must stay under 4MB. Remove a file or email larger drawings to info@airtech.com.np.");
       return;
     }
     setFileError(null);
@@ -120,17 +137,37 @@ export function EnquiryForm({ industries, initialIntent = [] }: { industries: In
     }
     setSubmitError(null);
     startTransition(async () => {
-      const result = await submitEnquiry(parsed.data, files);
-      if (result.ok) {
-        goToStep(4);
-      } else {
-        setSubmitError(result.error ?? "Something went wrong. Please try again or email us directly.");
+      try {
+        const result = await submitEnquiry(parsed.data, files);
+        if (result.ok) {
+          goToStep(4);
+        } else {
+          setSubmitError(result.error ?? "Something went wrong. Please try again or email us directly.");
+        }
+      } catch {
+        // Network failure or a rejected request: keep what they typed.
+        setSubmitError("We couldn't send your enquiry just now. Please try again, or email info@airtech.com.np.");
       }
     });
   }
 
   return (
     <div ref={formTopRef} className="scroll-mt-28">
+      {/* Honeypot: off-screen and skipped by keyboard and screen readers;
+          bots that fill every field reveal themselves. */}
+      <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+        <label>
+          Leave this field empty
+          <input
+            type="text"
+            name="enq_ref_x7"
+            tabIndex={-1}
+            autoComplete="off"
+            value={form.website ?? ""}
+            onChange={(e) => update("website", e.target.value)}
+          />
+        </label>
+      </div>
       {/* Below md: a compact "Step N of 5" line with a progress bar (the
           five-label row wrapped onto two lines at 390px). md+: full row. */}
       <div className="mb-8 md:hidden">
@@ -381,7 +418,7 @@ export function EnquiryForm({ industries, initialIntent = [] }: { industries: In
         <fieldset>
           <legend className="font-display text-2xl font-semibold mb-6">Documents</legend>
           <p className="text-sm text-(--color-steel)">
-            Drawings, specifications or any reference documents (optional, up to 12MB total).
+            Drawings, specifications or any reference documents (optional, up to 5 files and 4MB in total: PDF, DWG/DXF, images, Office or ZIP).
           </p>
 
           <button
@@ -396,6 +433,7 @@ export function EnquiryForm({ industries, initialIntent = [] }: { industries: In
             type="file"
             name="attachments"
             multiple
+            accept={ATTACHMENT_EXTENSIONS.join(",")}
             onChange={(e) => {
               addFiles(e.target.files);
               e.target.value = "";

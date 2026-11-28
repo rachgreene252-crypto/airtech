@@ -5,7 +5,11 @@ import { Section } from "@/components/ui/Section";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { getCertificationStandards } from "@/content/certifications";
 
-export const metadata: Metadata = { title: "Quality & Certifications" };
+export const metadata: Metadata = {
+  title: "Quality & Certifications",
+  description:
+    "Airtech Industries' quality, environmental and occupational health & safety management certifications, and how they apply to MEP and HVAC project delivery.",
+};
 
 export default function QualityCertificationsPage() {
   const standards = getCertificationStandards();

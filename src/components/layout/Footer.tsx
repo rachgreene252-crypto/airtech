@@ -6,6 +6,7 @@ import { Container } from "@/components/ui/Container";
 import { footerNav } from "@/lib/navigation";
 import { siteSettings } from "@/content/site-settings";
 import { getCertifications } from "@/content/certifications";
+import { getPublishedOffices } from "@/content/offices";
 
 async function getCurrentYear() {
   "use cache";
@@ -25,6 +26,8 @@ export async function Footer() {
   // Only actually-confirmed certifications (a real signed letter supplied)
   // show here — getCertifications() gates on status.
   const standards = getCertifications();
+  // Regional offices (head office is already shown via siteSettings).
+  const regional = getPublishedOffices().filter((o) => o.id !== "kathmandu");
   return (
     <footer className="relative mt-auto border-t border-(--color-line) bg-(--color-paper) text-(--color-ink)">
       <Container className="py-12 lg:py-14">
@@ -60,6 +63,38 @@ export async function Footer() {
                 {siteSettings.careersEmail}
               </a>
             </address>
+            {regional.map((o) => (
+              <address
+                key={o.id}
+                className="mt-4 max-w-xs text-sm not-italic leading-relaxed text-(--color-steel)"
+              >
+                <span className="font-medium text-(--color-ink)">{o.label}</span>
+                <br />
+                {o.address}
+                {o.email && (
+                  <>
+                    <br />
+                    <a
+                      href={`mailto:${o.email}`}
+                      className="mt-1 inline-flex min-h-11 items-center text-(--color-ink) transition-colors hover:text-(--color-brand-blue) lg:min-h-8"
+                    >
+                      {o.email}
+                    </a>
+                  </>
+                )}
+                {o.phone && (
+                  <>
+                    <br />
+                    <a
+                      href={`tel:${o.phone.replace(/\s/g, "")}`}
+                      className="inline-flex min-h-11 items-center text-(--color-ink) transition-colors hover:text-(--color-brand-blue) lg:min-h-8"
+                    >
+                      {o.phone}
+                    </a>
+                  </>
+                )}
+              </address>
+            ))}
           </div>
 
           {footerNav.map((group) => (
@@ -93,7 +128,7 @@ export async function Footer() {
                 {standards.map((c) => c.name).join(" · ")}
               </Link>
             )}
-            <span>Kathmandu, Nepal</span>
+            <span>Kathmandu, Nepal · Kolkata, India</span>
           </div>
         </div>
       </Container>

@@ -39,17 +39,19 @@ export const metadata: Metadata = {
     template: "%s | Airtech Industries",
   },
   description: siteDescription,
+  // Each page's canonical is its own path (query-string variants such as
+  // /projects?industry=… point back to the base page).
+  alternates: { canonical: "./" },
+  // No title/description here: Next fills og:/twitter: title and
+  // description from each page's own metadata. Setting them at the root
+  // made every page share the homepage's social title.
   openGraph: {
-    title: siteTitle,
-    description: siteDescription,
     siteName: "Airtech Industries",
     locale: "en_US",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: siteTitle,
-    description: siteDescription,
   },
 };
 

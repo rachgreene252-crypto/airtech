@@ -27,7 +27,9 @@ export function ProjectJsonLd({ project, industryName }: { project: Project; ind
     creativeWork.about = industryName;
   }
   if (project.clientDisplayApproved && project.client) {
-    creativeWork.creditText = project.client;
+    // The client commissioned the work; schema.org's term for that is
+    // `funder` (creditText would credit them as its creator).
+    creativeWork.funder = { "@type": "Organization", name: project.client };
   }
 
   const breadcrumb = {
@@ -42,8 +44,8 @@ export function ProjectJsonLd({ project, industryName }: { project: Project; ind
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(creativeWork) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(creativeWork).replace(/</g, "\\u003c") }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb).replace(/</g, "\\u003c") }} />
     </>
   );
 }
