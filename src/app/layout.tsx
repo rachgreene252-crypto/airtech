@@ -26,9 +26,9 @@ const monoFont = IBM_Plex_Mono({
   display: "swap",
 });
 
-const siteTitle = "Airtech Industries | Engineering & Integrated MEP Partner, Nepal";
+const siteTitle = "Airtech Industries | MEP & HVAC Engineering in Nepal";
 const siteDescription =
-  "Airtech Industries is Nepal's engineering and integrated MEP partner: HVAC, electrical, PHE, fire protection, ELV and building systems, from design through commissioning and lifecycle support.";
+  "Airtech Industries is Nepal's integrated MEP partner since 2000: HVAC, electrical, PHE, fire protection, ELV and BMS, from design to commissioning and support.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(
@@ -47,7 +47,7 @@ export const metadata: Metadata = {
   // made every page share the homepage's social title.
   openGraph: {
     siteName: "Airtech Industries",
-    locale: "en_US",
+    locale: "en_GB",
     type: "website",
   },
   twitter: {

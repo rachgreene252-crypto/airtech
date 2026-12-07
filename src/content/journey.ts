@@ -71,7 +71,7 @@ export const journeySteps: JourneyStep[] = [
     subLabel: "After-sales, maintenance & AMC",
     description: "Because our relationship doesn't end when the project is handed over.",
     // Master Source of Truth §5, "Service & Technical Support".
-    points: ["After-sales service", "Annual Maintenance Contracts", "Rapid response & spares", "Technical support"],
+    points: ["After-sales service", "Annual maintenance contracts", "Rapid response & spares", "Technical support"],
     visual: "support",
   },
 ];

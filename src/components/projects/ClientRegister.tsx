@@ -4,7 +4,8 @@ import Image from "@/components/ui/Image";
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import type { Route } from "next";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { useReducedMotionSafe } from "@/components/motion/useReducedMotionSafe";
 import { clientGroups, type Client } from "@/content/clients";
 import { projects } from "@/content/projects";
 import { cn } from "@/lib/cn";
@@ -45,7 +46,7 @@ const CASE_STUDY = new Map<string, string>();
  * when the industry explorer's "full client register" link is used.
  */
 export function ClientRegister({ initialSector = "" }: { initialSector?: string }) {
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = useReducedMotionSafe();
   const seed = clientGroups.some((g) => g.industrySlug === initialSector)
     ? initialSector
     : clientGroups[0].industrySlug;

@@ -55,7 +55,7 @@ export const services: Service[] = [
     seo: {
       title: "HVAC Engineering & Installation",
       description:
-        "Airtech's HVAC capability: design, equipment selection, procurement, installation, testing and commissioning across commercial, healthcare, pharmaceutical, hospitality and industrial environments.",
+        "Airtech's HVAC capability: design, equipment selection, procurement, installation, testing and commissioning for hotels, hospitals, pharma and industry.",
     },
     status: "client_confirmed",
   },
@@ -72,7 +72,7 @@ export const services: Service[] = [
       "Airtech's electrical team executes both internal and external electrification works, covering the schematic and working-drawing preparation through to complete installation of panels, transformers, distribution boards and protective systems for hotels, resorts, hospitals, malls, industries and other institutional clients.",
     capabilities: [
       "Execution of HT and LT feeders and cables",
-      "Execution of HT and LT panels, distribution boards",
+      "Execution of HT and LT panels and distribution boards",
       "Cabling and wiring works",
       "Data-centre electrical works, including the Huawei NT data centre",
       "Preparation of schematic and working drawings",
@@ -115,8 +115,8 @@ export const services: Service[] = [
       "Internal and external plumbing/sanitary systems",
       "Domestic water supply systems",
       "Internal and external drainage systems",
-      "Rain water / storm water recharge wells",
-      "Sewerage Treatment Plants (STP), Water Treatment Plants (WTP), Effluent Treatment Plants (ETP)",
+      "Rainwater and stormwater recharge wells",
+      "Sewage treatment plants (STP), water treatment plants (WTP) and effluent treatment plants (ETP)",
       "Pump room equipment (hot and cold water supply)",
       "Modern sanitary fixtures",
       "Rainwater harvesting",
@@ -183,7 +183,7 @@ export const services: Service[] = [
     category: "elv-security",
     disciplineCode: "ELV",
     homeSummary:
-      "Extra-low-voltage systems: data networking and telecommunication, security and surveillance, fire detection and alarm, guest-room management, IPTV and nurse call.",
+      "Extra-low-voltage systems: data networking and telecommunication, security and surveillance, fire detection and alarm, guest room management, IPTV and nurse call.",
     shortDescription:
       "Extra-low-voltage systems: data networking and telecommunication, security and surveillance, intelligent fire detection and alarm, guest room management (GRMS), IPTV and nurse call.",
     detailedDescription:
@@ -216,9 +216,9 @@ export const services: Service[] = [
     relatedIndustrySlugs: ["hospitality", "healthcare", "corporate-commercial", "education-institutional"],
     relatedProjectSlugs: [],
     seo: {
-      title: "Extra Low-Voltage (ELV) Systems: Security & IT",
+      title: "Extra Low-Voltage (ELV) Systems",
       description:
-        "Data networking and telecommunication, security and surveillance, intelligent fire detection and alarm, guest room management (GRMS), IPTV and nurse call systems delivered by a dedicated ELV engineering team.",
+        "Data networking, telecom, CCTV and access control, intelligent fire alarm, guest room management (GRMS), IPTV and nurse call, by a dedicated ELV team.",
     },
     status: "client_confirmed",
   },

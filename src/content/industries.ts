@@ -131,7 +131,7 @@ export const industries: Industry[] = [
     slug: "corporate-commercial",
     name: "Corporate Offices",
     overview:
-      "Airtech is associated with Nepal's leading commercial banks, financial institutions and corporate offices, designing for optimum performance, energy efficiency and the aesthetic expectations of architects and interior designers.",
+      "Airtech works with corporate offices across Nepal, designing for optimum performance, energy efficiency and the aesthetic expectations of architects and interior designers.",
     operationalChallenges: [
       "Air-conditioning systems typically run every working day, so energy efficiency is essential.",
       "Some offices need partial air-conditioning during extended working hours and holidays",
@@ -164,7 +164,7 @@ export const industries: Industry[] = [
     slug: "banking-financial",
     name: "Banks & Financial Institutions",
     overview:
-      "Airtech is associated with Nepal's leading commercial banks and financial institutions, delivering HVAC and electrical systems built for daily operation, customer-facing service areas and site power conditions.",
+      "Airtech works with commercial banks, insurers and financial institutions across Nepal, delivering HVAC and electrical systems built for daily operation, customer-facing service areas and site power conditions.",
     operationalChallenges: [
       "Daily operating hours demand consistently energy-efficient systems",
       "Customer service areas require fast air circulation and stable temperature control",
@@ -190,7 +190,7 @@ export const industries: Industry[] = [
     slug: "telecom-data-centres",
     name: "Telecom & Data Centres",
     overview:
-      "Data centres and server rooms operate 24×7, 365 days a year, and Airtech has provided cost-effective, energy-efficient cooling solutions to leading telecom operators and data centres in Nepal.",
+      "Data centres and server rooms operate 24×7, 365 days a year, and Airtech has provided cost-effective, energy-efficient cooling solutions to telecom operators and data centres across Nepal.",
     operationalChallenges: [
       "Telecom equipment needs cooling year-round and carries a high sensible heat load, unlike comfort air-conditioning",
       "Zero-failure tolerance for continuous operation",

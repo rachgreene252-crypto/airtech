@@ -38,7 +38,7 @@ export const milestones: Milestone[] = [
   {
     year: "Today",
     title: "Integrated engineering contractor",
-    body: "Airtech operates as a comprehensive engineering and MEP contractor, with capabilities spanning HVAC, electrical, PHE, fire protection, ELV, ventilation and water systems.",
+    body: "Airtech operates as a comprehensive engineering and MEP contractor, with capabilities spanning HVAC, electrical, PHE, fire fighting and fire protection, ELV and BMS.",
     disciplines: ["hvac", "electrical", "plumbing-public-health", "fire-protection", "elv-security", "bms-systems-integration"],
   },
 ];

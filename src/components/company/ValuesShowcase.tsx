@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import Image from "@/components/ui/Image";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
+import { useReducedMotionSafe } from "@/components/motion/useReducedMotionSafe";
 import { cn } from "@/lib/cn";
 
 export type Value = { title: string; body: string; image: { src: string; alt: string } };
@@ -15,7 +16,7 @@ export type Value = { title: string; body: string; image: { src: string; alt: st
  */
 export function ValuesShowcase({ values }: { values: Value[] }) {
   const [active, setActive] = useState(0);
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotionSafe();
   const v = values[active];
 
   return (

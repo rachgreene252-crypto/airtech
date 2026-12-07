@@ -188,7 +188,7 @@ export interface SiteSettings {
   headOffice: string;
   primaryEmail: string;
   careersEmail: string;
-  /** Deliberately optional — see docs/OPEN_DECISIONS.md #1 (phone number conflict, unresolved). */
+  /** Head-office number, confirmed 2026-12-07 (docs/AIRTECH_OPEN_DECISIONS.md #1). */
   phone?: string;
   whatsapp?: string;
 }

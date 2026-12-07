@@ -9,7 +9,7 @@ import type { SystemSlug } from "@/components/engineering/model";
 export const metadata: Metadata = {
   title: "Expertise",
   description:
-    "Airtech's engineering disciplines: HVAC, Electrical, Public Health Engineering (PHE), Fire Fighting & Fire Protection, Extra Low-Voltage (ELV), and BMS/Systems Integration, coordinated as one practice.",
+    "Airtech's six engineering disciplines: HVAC, electrical, PHE, fire fighting and fire protection, ELV and BMS, designed and delivered as one practice.",
 };
 
 // Real site photographs, only where one shows the discipline itself.
@@ -22,8 +22,8 @@ const PHOTO: Partial<Record<SystemSlug, AtlasDiscipline["photo"]>> = {
   },
   "fire-protection": {
     src: "/images/process/fire-pump-room.jpg",
-    alt: "A fire-fighting pump room: sprinkler and hydrant pumps, a diesel fire pump, valves and gauges",
-    caption: "Fire-fighting pump room · Airtech site",
+    alt: "A firefighting pump room: sprinkler and hydrant pumps, a diesel fire pump, valves and gauges",
+    caption: "Firefighting pump room · Airtech site",
   },
   electrical: {
     src: "/images/projects/mit-college-4.jpg",

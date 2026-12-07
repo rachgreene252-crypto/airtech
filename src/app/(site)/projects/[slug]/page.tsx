@@ -158,7 +158,7 @@ export default async function ProjectDetailPage({ params }: PageProps<"/projects
       {relatedServices.length > 0 && (
         <div className={compact ? "mt-8 border-t border-(--color-line) pt-6" : "mt-10 border-t border-(--color-line) pt-8"}>
           <p className="font-mono text-[0.75rem] font-medium uppercase tracking-[0.22em] text-(--color-steel-soft)">
-            Systems Airtech delivered
+            {specificRole ? "Systems Airtech delivered" : "Related expertise"}
           </p>
           <div className="mt-4 flex flex-wrap gap-2.5">
             {relatedServices.map((s) => (
@@ -394,7 +394,7 @@ export default async function ProjectDetailPage({ params }: PageProps<"/projects
           Planning a similar project?
         </p>
         <h2 className="mt-5 font-display text-3xl sm:text-4xl font-semibold max-w-2xl mx-auto text-balance text-(--color-ink)">
-          Inquire for services from our engineering team.
+          Talk to our engineering team about your project.
         </h2>
         <div className="mt-8">
           <ButtonLink href="/contact/project-enquiry" size="lg">

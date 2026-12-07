@@ -26,11 +26,11 @@ export function FinalCTA() {
               Let&apos;s engineer your project.
             </h2>
             <p className="mt-6 max-w-lg text-body-l leading-relaxed text-(--color-steel)">
-              Tell us what you&apos;re building and we&apos;ll respond within one business day.
+              Tell us what you&apos;re building and an engineer will get back to you.
             </p>
             <div className="mt-9 flex flex-wrap items-center gap-5">
               <ButtonLink href="/contact/project-enquiry" size="lg">
-                Inquire for Services
+                Enquire
               </ButtonLink>
               <Link
                 href="/contact"

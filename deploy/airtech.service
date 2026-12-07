@@ -1,0 +1,21 @@
+# systemd *user* unit for the website, run by the deploy user (no root).
+# Installed to ~/.config/systemd/user/airtech.service by bootstrap.sh.
+#   systemctl --user status airtech
+#   journalctl --user -u airtech -f
+[Unit]
+Description=Airtech website (Next.js)
+After=network-online.target
+
+[Service]
+WorkingDirectory=/srv/airtech/current
+EnvironmentFile=/srv/airtech/shared/airtech.env
+Environment=NODE_ENV=production
+ExecStart=/usr/bin/node /srv/airtech/current/node_modules/next/dist/bin/next start -H 127.0.0.1 -p 3000
+Restart=always
+RestartSec=3
+# Give in-flight requests a moment on restart.
+TimeoutStopSec=20
+NoNewPrivileges=true
+
+[Install]
+WantedBy=default.target

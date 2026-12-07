@@ -31,7 +31,7 @@ const STAGES = [
     caption: "Project meeting · Airtech",
   },
   {
-    title: "Design & Engineering",
+    title: "Design & engineering",
     photo: { src: "/images/team/team-strategy-meeting.jpg", alt: "Airtech's engineering team reviewing a project schedule on screen" },
     caption: "Engineering review · Airtech",
   },
@@ -50,12 +50,12 @@ const STAGES = [
   {
     // Client-supplied site photograph (Drive "Photos to add", 2026-10-29,
     // filed as "Installation"); the project isn't named, so neither is it here.
-    title: "Testing & Commissioning",
-    photo: { src: "/images/process/fire-pump-room.jpg", alt: "A finished fire-fighting pump room: sprinkler and hydrant pumps, a diesel fire pump, valves and gauges" },
-    caption: "Fire-fighting pump room · Airtech site",
+    title: "Testing & commissioning",
+    photo: { src: "/images/process/fire-pump-room.jpg", alt: "A finished firefighting pump room: sprinkler and hydrant pumps, a diesel fire pump, valves and gauges" },
+    caption: "Firefighting pump room · Airtech site",
   },
   {
-    title: "After-Sales Maintenance",
+    title: "After-sales maintenance",
     photo: { src: "/images/projects/jai-nepal-cinema-2.jpg", alt: "Visitors in the air-conditioned lobby of Jai Nepal Cinema" },
     caption: "In daily operation · Jai Nepal Cinema",
     href: "/projects/jai-nepal-cinema",

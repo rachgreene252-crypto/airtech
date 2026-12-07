@@ -2,7 +2,8 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
+import { useReducedMotionSafe } from "@/components/motion/useReducedMotionSafe";
 import { Container } from "@/components/ui/Container";
 import { ButtonLink } from "@/components/ui/Button";
 import { cn } from "@/lib/cn";
@@ -84,7 +85,7 @@ export function IndustryExplorer({
   pushBack = [],
   initialSector,
 }: ExplorerProps & { initialSector?: string }) {
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotionSafe();
   const deepLinked = Boolean(initialSector && industries.some((i) => i.slug === initialSector));
   const [sector, setSector] = useState<string>(deepLinked ? initialSector! : industries[0].slug);
   const [expanded, setExpanded] = useState(false);
@@ -279,14 +280,14 @@ export function IndustryExplorer({
                   <div className="mt-6 grid gap-8 rounded-[3px] border border-(--color-line) bg-(--color-paper) p-6 sm:p-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]">
                     <div>
                       <p className="text-body-l font-semibold leading-snug text-(--color-ink)">
-                        Case studies for this sector are being prepared for publication.
+                        Airtech has engineered for the organisations listed here.
                       </p>
                       <p className="mt-3 text-body leading-relaxed text-(--color-steel)">
                         Tell us about your project and we&rsquo;ll share references from comparable
                         {" "}{industry.name.toLowerCase()} work.
                       </p>
                       <div className="mt-6">
-                        <ButtonLink href="/contact/project-enquiry">Inquire for Services</ButtonLink>
+                        <ButtonLink href="/contact/project-enquiry">Enquire</ButtonLink>
                       </div>
                     </div>
                     {clients.length > 0 && (

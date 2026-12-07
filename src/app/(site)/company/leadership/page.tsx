@@ -4,11 +4,11 @@ import { PageHero } from "@/components/ui/PageHero";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
 import { ButtonLink } from "@/components/ui/Button";
-import { team } from "@/content/team";
+import { getTeam } from "@/content/team";
 
 export const metadata: Metadata = {
   title: "Leadership",
-  description: "The people behind Airtech Industries' engineering delivery.",
+  description: "Meet the leadership of Airtech Industries, the Kathmandu engineering and integrated MEP partner established in 2000.",
 };
 
 function initials(name: string) {
@@ -25,7 +25,7 @@ function initials(name: string) {
 // monogram instead of a dashed "photo pending" box, and the page closes on
 // the whole team. No bios are invented: none have been supplied.
 export default function LeadershipPage() {
-  const [lead, ...others] = team;
+  const [lead, ...others] = getTeam();
 
   return (
     <>

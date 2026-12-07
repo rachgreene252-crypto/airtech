@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { useReducedMotionSafe } from "@/components/motion/useReducedMotionSafe";
 import {
   BASEMENT_SLAB,
   BUILDING_CENTRE_X,
@@ -79,7 +80,7 @@ export function BuildingModel({
   /** Draw each system in its own colour (The Building); the Method keeps one blue. */
   colorCoded?: boolean;
 }) {
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotionSafe();
   const t = (d = 0.55, delay = 0) => (reduce ? { duration: 0 } : { duration: d, delay, ease: EASE });
 
   const complete = !phase;

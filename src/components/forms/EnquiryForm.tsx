@@ -142,11 +142,11 @@ export function EnquiryForm({ industries, initialIntent = [] }: { industries: In
         if (result.ok) {
           goToStep(4);
         } else {
-          setSubmitError(result.error ?? "Something went wrong. Please try again or email us directly.");
+          setSubmitError(result.error ?? "Something went wrong. Please try again, email info@airtech.com.np or call +977-1-4219999.");
         }
       } catch {
         // Network failure or a rejected request: keep what they typed.
-        setSubmitError("We couldn't send your enquiry just now. Please try again, or email info@airtech.com.np.");
+        setSubmitError("We couldn't send your enquiry just now. Please try again, email info@airtech.com.np or call +977-1-4219999.");
       }
     });
   }
@@ -483,7 +483,7 @@ export function EnquiryForm({ industries, initialIntent = [] }: { industries: In
             Thanks, {form.name.split(" ")[0] || "there"}.
           </h2>
           <p className="mt-3 text-(--color-steel) max-w-md mx-auto">
-            Our engineering team will review your enquiry and respond within one business day.
+            Our engineering team will review your enquiry and get back to you.
           </p>
         </div>
       )}

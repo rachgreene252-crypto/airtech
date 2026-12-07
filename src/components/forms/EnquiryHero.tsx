@@ -7,7 +7,7 @@ import type { Crumb } from "@/components/ui/Breadcrumbs";
 const BREADCRUMBS: Crumb[] = [
   { label: "Home", href: "/" },
   { label: "Contact", href: "/contact" },
-  { label: "Inquire for Services" },
+  { label: "Project enquiry" },
 ];
 
 /** Default (project) header — also the page's static Suspense fallback. */
@@ -16,8 +16,8 @@ export function EnquiryHero() {
     <PageHero
       breadcrumbs={BREADCRUMBS}
       eyebrow="Project enquiry"
-      heading="Inquire for services."
-      description="Tell us what you're building. A member of Airtech's engineering team will respond within one business day."
+      heading="Tell us about your project."
+      description="Share what you're building and the systems involved. A member of Airtech's engineering team will get back to you."
     />
   );
 }
@@ -33,9 +33,9 @@ export function EnquiryHeroFromUrl() {
   return (
     <PageHero
       breadcrumbs={BREADCRUMBS}
-      eyebrow="Service & support"
+      eyebrow="Service & Support"
       heading="Request service or maintenance."
-      description="Tell us about the building and the systems that need attention. A member of Airtech's engineering team will respond within one business day."
+      description="Tell us about the building and the systems that need attention. A member of Airtech's engineering team will get back to you."
     />
   );
 }
