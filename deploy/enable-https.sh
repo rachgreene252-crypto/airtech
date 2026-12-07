@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Runs every 5 minutes (airtech-https.timer) until it succeeds:
-#   1. checks that DOMAIN and www.DOMAIN both resolve to SERVER_IP
+#   1. checks that DOMAIN and www.DOMAIN both point at SERVER_IP
 #   2. gets a Let's Encrypt certificate for both (webroot challenge)
 #   3. switches nginx to the HTTPS config (www canonical) and reloads
 #   4. disables its own timer
@@ -14,13 +14,17 @@ if [ -e /etc/nginx/sites-enabled/airtech-https.conf ]; then
   echo "HTTPS already enabled."; systemctl disable --now airtech-https.timer 2>/dev/null || true; exit 0
 fi
 
-for name in "$DOMAIN" "www.$DOMAIN"; do
-  # Ask public resolvers, not the local cache, what the world sees.
-  got="$(dig +short A "$name" @1.1.1.1 | tail -n1)"
-  got2="$(dig +short A "$name" @8.8.8.8 | tail -n1)"
-  if [ "$got" != "$SERVER_IP" ] || [ "$got2" != "$SERVER_IP" ]; then
-    echo "Waiting for DNS: $name -> ${got:-none}/${got2:-none} (want $SERVER_IP)"; exit 0
-  fi
+# Ask the domain's own nameservers, so this goes ahead within minutes of the
+# DNS change instead of waiting out public resolvers' caches (TTL 1 hour).
+nameservers="$(dig +short NS "$DOMAIN" @1.1.1.1 | sed 's/\.$//')"
+[ -n "$nameservers" ] || { echo "Waiting for DNS: no nameservers found for $DOMAIN"; exit 0; }
+for ns in $nameservers; do
+  for name in "$DOMAIN" "www.$DOMAIN"; do
+    got="$(dig +short A "$name" @"$ns" | tail -n1)"
+    if [ "$got" != "$SERVER_IP" ]; then
+      echo "Waiting for DNS: $name -> ${got:-none} at $ns (want $SERVER_IP)"; exit 0
+    fi
+  done
 done
 
 echo "DNS points here. Requesting certificate."
