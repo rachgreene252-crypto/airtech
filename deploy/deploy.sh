@@ -9,6 +9,8 @@
 # doesn't. Keeps the last 3 versions; old build files stay available so
 # visitors mid-session don't hit missing scripts.
 set -euo pipefail
+# nginx (www-data) serves .next/static and public/ straight from the release.
+umask 022
 
 REF="${1:-main}"
 APP=/srv/airtech

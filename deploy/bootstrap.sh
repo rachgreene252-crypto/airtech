@@ -21,8 +21,9 @@ git -C "$APP/repo" fetch --quiet --prune origin
 
 ENV_FILE="$APP/shared/airtech.env"
 if [ ! -f "$ENV_FILE" ]; then
-  umask 077
-  cat > "$ENV_FILE" <<EOF
+  # Private file, but only this file: a bare `umask 077` here would leak
+  # into deploy.sh and make every release unreadable to nginx.
+  ( umask 077; cat > "$ENV_FILE" ) <<EOF
 # Airtech website settings (read at build and at runtime).
 # After editing: bash $APP/repo/deploy/deploy.sh   (NEXT_PUBLIC_* need a rebuild)
 #               or just: systemctl --user restart airtech   (everything else)
