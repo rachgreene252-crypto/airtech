@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { ReactLenis, type LenisRef } from "lenis/react";
-import { useReducedMotion } from "framer-motion";
+import { useReducedMotionSafe } from "@/components/motion/useReducedMotionSafe";
 
 /**
  * Sitewide smooth scroll. Lenis owns the scroll position and feeds it to
@@ -17,7 +17,7 @@ import { useReducedMotion } from "framer-motion";
  * anchors. ScrollTriggers still work off the native scroll in that case.
  */
 export function SmoothScroll({ children }: { children: React.ReactNode }) {
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = useReducedMotionSafe();
   const lenisRef = useRef<LenisRef>(null);
   const pathname = usePathname();
 

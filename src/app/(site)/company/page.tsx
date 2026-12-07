@@ -19,7 +19,7 @@ import { SYSTEM_COLOR, type SystemSlug } from "@/components/engineering/model";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Airtech Industries is a Nepal-based engineering and MEP company specialising in HVAC, electrical, PHE, fire-protection and ELV solutions, established in 2000.",
+    "Airtech Industries, established in 2000, is a Nepal-based engineering and MEP company: HVAC, electrical, PHE, fire protection, ELV and BMS.",
 };
 
 /*
@@ -77,7 +77,7 @@ const morePages = [
     label: "Quality & Certifications",
     href: "/company/quality-certifications",
     description: "How we hold every installation to standard.",
-    image: { src: "/images/process/fire-pump-room.jpg", alt: "A fire-fighting pump room: sprinkler and hydrant pumps, a diesel fire pump, valves and gauges" },
+    image: { src: "/images/process/fire-pump-room.jpg", alt: "A firefighting pump room: sprinkler and hydrant pumps, a diesel fire pump, valves and gauges" },
   },
 ];
 
@@ -200,7 +200,7 @@ export default function CompanyPage() {
               <h2 className="mt-4 font-display text-display-l font-semibold leading-[1.04] text-balance text-(--color-ink)">Our core values.</h2>
             </div>
             <p className="max-w-md text-body leading-relaxed text-(--color-steel) lg:justify-self-end">
-              Point at a value to see it. These shape how Airtech engineers, installs and supports
+              Select a value to see it. These shape how Airtech engineers, installs and supports
               every building it works on.
             </p>
           </div>

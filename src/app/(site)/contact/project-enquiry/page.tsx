@@ -6,9 +6,9 @@ import { EnquiryHero, EnquiryHeroFromUrl } from "@/components/forms/EnquiryHero"
 import { industries } from "@/content/industries";
 
 export const metadata: Metadata = {
-  title: "Inquire for Services",
+  title: "Project enquiry",
   description:
-    "Tell Airtech about your HVAC, electrical, PHE, fire-protection, ELV or integrated MEP project. Our engineering team responds within one business day.",
+    "Tell Airtech about your HVAC, electrical, PHE, fire protection, ELV or integrated MEP project, and our engineering team will get back to you.",
 };
 
 export default function ProjectEnquiryPage() {

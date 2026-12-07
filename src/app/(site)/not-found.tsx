@@ -4,7 +4,7 @@ import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 
 export const metadata: Metadata = {
-  title: "Page Not Found",
+  title: "Page not found",
   robots: { index: false, follow: true },
 };
 

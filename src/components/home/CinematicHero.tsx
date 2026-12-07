@@ -3,7 +3,7 @@ import { ButtonLink } from "@/components/ui/Button";
 import type { Route } from "next";
 import { Reveal } from "@/components/ui/Reveal";
 import { SYSTEM_COLOR } from "@/components/engineering/model";
-import { preload } from "react-dom";
+import Image from "@/components/ui/Image";
 import { HeroVideo } from "./HeroVideo";
 
 // 2026-10-07 client: the first thing after the video should say what
@@ -13,7 +13,7 @@ const DISCIPLINES = [
   { label: "HVAC", href: "/expertise/hvac", color: SYSTEM_COLOR.hvac },
   { label: "Electrical", href: "/expertise/electrical", color: SYSTEM_COLOR.electrical },
   { label: "PHE", href: "/expertise/plumbing-public-health", color: SYSTEM_COLOR["plumbing-public-health"] },
-  { label: "Fire Protection", href: "/expertise/fire-protection", color: SYSTEM_COLOR["fire-protection"] },
+  { label: "Fire protection", href: "/expertise/fire-protection", color: SYSTEM_COLOR["fire-protection"] },
   { label: "ELV", href: "/expertise/elv-security", color: SYSTEM_COLOR["elv-security"] },
   { label: "BMS", href: "/expertise/bms-systems-integration", color: SYSTEM_COLOR["bms-systems-integration"] },
 ];
@@ -47,9 +47,6 @@ const DISCIPLINES = [
 const POSTER = "/images/hero/poster.webp";
 
 export function CinematicHero() {
-  // The poster is the homepage's largest paint on phones, but browsers
-  // don't discover video posters early. Preload it at high priority.
-  preload(POSTER, { as: "image", fetchPriority: "high" });
   return (
     <div className="relative w-full">
       <div
@@ -59,8 +56,19 @@ export function CinematicHero() {
           WebkitMaskImage: "linear-gradient(to bottom, #000 calc(100% - 120px), transparent)",
         }}
       >
+        {/* The still is the largest paint on every screen, so it is a real,
+            responsive image (AVIF/WebP sized to the device, fetched at high
+            priority) rather than a fixed 1920px video poster. Phones never
+            load the video and keep this; wider screens play the video over it. */}
+        <Image
+          src={POSTER}
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover"
+        />
         <HeroVideo
-          poster={POSTER}
           label="A 3D visualisation of a coordinated MEP installation: ductwork, fire-protection and domestic water pipework, cable tray and a pump skid"
         />
       </div>
@@ -132,7 +140,7 @@ function HeroTextPanel() {
           <div className="mt-14 flex items-center gap-3 text-(--color-steel-soft)">
             <span aria-hidden="true" className="hidden h-1.5 w-1.5 shrink-0 rounded-full bg-(--color-brand-blue) animate-energy-pulse sm:block" />
             <span className="font-mono text-[0.75rem] uppercase tracking-[0.22em] text-balance">
-              Keeping Nepal moving · Reliability matters · Est. 2000
+              Keeping Nepal moving · Reliability Matters
             </span>
           </div>
         </Reveal>

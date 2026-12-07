@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
+import { useReducedMotionSafe } from "@/components/motion/useReducedMotionSafe";
 import Image from "@/components/ui/Image";
 import { cn } from "@/lib/cn";
 
@@ -29,7 +30,7 @@ export function IndustrySelect({
   value: string;
   onChange: (slug: string) => void;
 }) {
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotionSafe();
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(0);
   const id = useId();

@@ -24,7 +24,7 @@ export default function QualityCertificationsPage() {
         ]}
         eyebrow="Quality"
         heading="Quality management and certification."
-        description="Airtech works to documented quality, environmental and occupational health and safety management systems. Certificate letters are published here once confirmed with management."
+        description="Airtech works to documented quality, environmental and occupational health and safety management systems. Certificate letters are available on request."
       />
 
       <Section>
@@ -78,8 +78,7 @@ export default function QualityCertificationsPage() {
                 ))}
               </ul>
               <p className="mt-6 text-small leading-relaxed text-(--color-steel)">
-                Signed certificate letters are issued to clients and consultants on request, and will be
-                linked here directly once cleared for publication.
+                Signed certificate letters are available to clients and consultants on request.
               </p>
             </div>
           </div>

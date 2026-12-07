@@ -4,8 +4,8 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.airtech.com.np"
 
 /**
  * Only verified/client-confirmed fields are encoded — no employee counts,
- * project counts or ratings. The head office has no phone (unresolved, see
- * docs/OPEN_DECISIONS.md #1); the India office's number was supplied by the
+ * project counts or ratings. The head-office phone was confirmed by
+ * management 2026-12-07; the India office's number was supplied by the
  * client. Publishing unverified figures as structured data would index
  * misinformation just as surely as printing it on the page.
  *
@@ -23,6 +23,7 @@ export function OrganizationJsonLd() {
     url: siteUrl,
     logo: `${siteUrl}/images/brand/airtech-logo.png`,
     email: siteSettings.primaryEmail,
+    ...(siteSettings.phone && { telephone: siteSettings.phone }),
     foundingDate: siteSettings.establishedYear,
     slogan: siteSettings.tagline,
     address: {

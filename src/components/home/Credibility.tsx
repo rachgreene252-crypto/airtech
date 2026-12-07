@@ -26,13 +26,13 @@ const REASONS = [
     body: "HVAC, electrical, PHE, fire protection, ELV and BMS designed, installed and commissioned by one accountable team, so nothing falls between contractors.",
   },
   {
-    title: "Trusted by international hotel brands",
+    title: "Trusted by international and Nepali hotel brands",
     body: "Hyatt Regency, Hyatt Centric, Fairfield by Marriott, Hilton, Dusit Princess and The Soaltee.",
     href: "/projects?industry=hospitality#explore",
   },
   {
     title: "Built for buildings that can't stop",
-    body: "Hospitals, the Parliament Building and the British Embassy, where systems run around the clock.",
+    body: "Hospitals, data centres and the British Embassy, where systems run around the clock.",
     href: "/projects?industry=healthcare#explore",
   },
 ];
@@ -67,7 +67,7 @@ export function Credibility() {
                 className="object-cover object-[center_60%]"
               />
               <span className="absolute bottom-0 left-0 bg-white px-4 py-2.5 font-mono text-[0.75rem] uppercase tracking-[0.14em] text-(--color-ink)">
-                The Airtech team · 25 years
+                The Airtech team · 25th anniversary, 2025
               </span>
             </ClipReveal>
           </div>

@@ -71,7 +71,7 @@ export default function HistoryPage() {
             <div className="relative aspect-[16/10] lg:aspect-auto lg:min-h-[26rem]">
               <Image
                 src="/images/team/anniversary-team.jpg"
-                alt="The Airtech Industries team gathered for the company's 25th-anniversary, Reliability Matters, celebration"
+                alt="The Airtech Industries team at the company's 25th-anniversary “Reliability Matters” celebration"
                 fill
                 sizes="(min-width: 1024px) 56vw, 100vw"
                 className="object-cover object-[center_65%]"
@@ -80,7 +80,7 @@ export default function HistoryPage() {
             <div className="flex flex-col justify-center p-8 sm:p-12 lg:p-14">
               <p className="flex items-center gap-3 font-mono text-[0.75rem] font-medium uppercase tracking-[0.22em] text-(--color-brand-blue)">
                 <span aria-hidden="true" className="h-px w-8 bg-(--color-brand-blue-vivid)" />
-                25 years
+                25th anniversary · 2025
               </p>
               <h2 className="mt-4 max-w-[20ch] font-display text-display-l font-semibold leading-[1.06] text-balance text-(--color-ink)">
                 One team, a quarter century of reliability.

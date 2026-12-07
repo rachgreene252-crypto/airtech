@@ -6,12 +6,13 @@ const VIDEO_SRC = "/videos/hero-mep.mp4";
 
 /**
  * The hero render, loaded conditionally. The <video> is server-rendered with
- * the poster only and no src/<source>, so the browser cannot start fetching
- * the 5 MB file before this effect decides. Phones (<768px), Save-Data and
- * prefers-reduced-motion keep the poster; everyone else gets the src
- * attached client-side. The element's box never changes, so no layout shift.
+ * no src/<source> (and no poster: the still underneath it is a responsive
+ * next/image, see CinematicHero), so the browser cannot start fetching the
+ * 5 MB file before this effect decides. Phones (<768px), Save-Data and
+ * prefers-reduced-motion keep the still; everyone else gets the src attached
+ * client-side and the video plays over the still. Same box, no layout shift.
  */
-export function HeroVideo({ poster, label }: { poster: string; label: string }) {
+export function HeroVideo({ label }: { label: string }) {
   const ref = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
@@ -34,7 +35,6 @@ export function HeroVideo({ poster, label }: { poster: string; label: string }) 
       loop
       playsInline
       preload="none"
-      poster={poster}
       className="absolute inset-0 h-full w-full object-cover"
       aria-label={label}
     />

@@ -52,7 +52,7 @@ export function NotableProjects({ projects, industries }: { projects: Project[];
               id="notable-heading"
               className="mt-4 font-display text-display-l font-semibold leading-[1.06] tracking-[-0.018em] text-(--color-ink)"
             >
-              Notable Projects
+              Notable projects
             </h2>
           </div>
 

@@ -9,7 +9,7 @@ import { Offices } from "@/components/layout/Offices";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Airtech's head office, email, careers contact, and how to reach the engineering team for a new project or existing-system service request.",
+    "Contact Airtech's Kathmandu head office (+977-1-4219999) or Kolkata office for a new project, an AMC or a service request, or to apply for a job.",
 };
 
 const EMAILS = [
@@ -25,10 +25,9 @@ const EMAILS = [
   },
 ];
 
-// Minimal per brief §14 — office info, email, project-enquiry CTA. No phone
-// number (still unresolved between conflicting source documents, see
-// docs/AIRTECH_OPEN_DECISIONS.md #1) and no WhatsApp (unconfirmed, #7) —
-// neither is published until confirmed. Directions link to a map search
+// Minimal per brief §14 — office info (including the head-office phone,
+// confirmed 2026-12-07), email, project-enquiry CTA. No WhatsApp
+// (unconfirmed, docs/AIRTECH_OPEN_DECISIONS.md #7) until confirmed. Directions link to a map search
 // for the published address; no coordinates are claimed.
 export default function ContactPage() {
   return (
@@ -66,8 +65,8 @@ export default function ContactPage() {
             </ul>
 
             <div>
-              <h2 className="font-sans text-label font-medium text-(--color-steel)">Response time</h2>
-              <p className="mt-2 text-lg text-(--color-ink)">Within one business day for qualified enquiries.</p>
+              <h2 className="font-sans text-label font-medium text-(--color-steel)">Who replies</h2>
+              <p className="mt-2 text-lg text-(--color-ink)">Every enquiry is answered by the engineering team.</p>
             </div>
           </div>
 
@@ -79,7 +78,7 @@ export default function ContactPage() {
             </p>
             <div className="mt-6">
               <ButtonLink href="/contact/project-enquiry" size="lg">
-                Inquire for Services
+                Enquire
               </ButtonLink>
             </div>
 

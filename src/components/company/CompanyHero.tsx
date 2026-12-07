@@ -83,7 +83,7 @@ export function CompanyHero({ stats, careersHref }: { stats: HeroStat[]; careers
 
         <div data-intro aria-hidden="true" className="pointer-events-none absolute inset-0 hidden flex-col items-center justify-between py-10 md:motion-safe:flex">
           <p className="font-mono text-[0.75rem] font-medium uppercase tracking-[0.3em] text-(--color-brand-blue)">
-            Airtech Industries · 2000 — 2025
+            Airtech Industries · 25th anniversary, 2025
           </p>
           <div className="flex flex-col items-center gap-3">
             <p className="font-display text-[1.75rem] font-semibold tracking-[-0.015em] text-(--color-ink)">

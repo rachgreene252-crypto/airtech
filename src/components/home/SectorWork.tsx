@@ -3,7 +3,8 @@
 import { useState } from "react";
 import Link from "next/link";
 import type { Route } from "next";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
+import { useReducedMotionSafe } from "@/components/motion/useReducedMotionSafe";
 import Image from "@/components/ui/Image";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
@@ -28,7 +29,7 @@ export interface SectorPreview {
  */
 export function SectorWork({ sectors }: { sectors: SectorPreview[] }) {
   const [active, setActive] = useState(sectors[0]?.slug);
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotionSafe();
   const current = sectors.find((s) => s.slug === active) ?? sectors[0];
   if (!current) return null;
 

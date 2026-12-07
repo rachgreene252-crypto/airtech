@@ -36,7 +36,7 @@ export const offices: Office[] = [
     city: "Kathmandu",
     address: siteSettings.headOffice,
     email: siteSettings.primaryEmail,
-    // Phone deliberately omitted — docs/AIRTECH_OPEN_DECISIONS.md #1.
+    phone: siteSettings.phone,
     mapUrl: "https://www.google.com/maps/search/?api=1&query=Sharada+Complex+Panchyan+Marg+Thapathali+Kathmandu",
     regionNote: "Engineering, project delivery and service for projects across Nepal.",
     published: true,

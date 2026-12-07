@@ -4,7 +4,8 @@ import { useMemo, useState } from "react";
 import Image from "@/components/ui/Image";
 import Link from "next/link";
 import type { Route } from "next";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
+import { useReducedMotionSafe } from "@/components/motion/useReducedMotionSafe";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
 import { BluePlaceholder } from "@/components/ui/BluePlaceholder";
@@ -49,7 +50,7 @@ const SHORT: Record<string, string> = {
 const STATUS: Record<Project["projectStatus"], string> = {
   completed: "Completed",
   ongoing: "Ongoing",
-  provisional: "Case study in progress",
+  provisional: "In portfolio",
 };
 
 const GENERIC_ROLE = "Featured in Airtech's project portfolio.";
@@ -71,7 +72,7 @@ const norm = (x: string) => x.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 type View = { kind: "overview" } | { kind: "place"; id: string } | { kind: "project"; slug: string; placeId: string };
 
 export function ProjectRadar() {
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotionSafe();
   const [sector, setSector] = useState<string>("");
   const [view, setView] = useState<View>({ kind: "overview" });
   const [hover, setHover] = useState<string | null>(null);
@@ -558,7 +559,10 @@ function PlacePanel({
 }
 
 function ProjectPanel({ project: p, placeName, onBack }: { project: Project; placeName: string; onBack: () => void }) {
-  const systems = p.serviceSlugsDelivered.map((s) => getServiceBySlug(s)?.name).filter(Boolean);
+  // Portfolio-only records have no sourced scope, so no systems are claimed for them.
+  const systems = /featured in airtech/i.test(p.airtechRole)
+    ? []
+    : p.serviceSlugsDelivered.map((s) => getServiceBySlug(s)?.name).filter(Boolean);
   const industry = industries.find((i) => i.slug === p.industrySlug)?.name;
   return (
     <div>
@@ -571,7 +575,7 @@ function ProjectPanel({ project: p, placeName, onBack }: { project: Project; pla
         {p.heroImage?.src ? (
           <Image src={p.heroImage.src} alt={p.heroImage.alt} fill sizes="(min-width: 1024px) 23rem, 100vw" className="object-cover object-center" />
         ) : (
-          <BluePlaceholder label="Photography to follow" />
+          <BluePlaceholder />
         )}
       </div>
       <div className="px-5 py-4">
@@ -601,7 +605,7 @@ function ProjectPanel({ project: p, placeName, onBack }: { project: Project; pla
           href={`/projects/${p.slug}` as Route}
           className="mt-4 inline-flex items-center gap-2 rounded-full bg-(--color-brand-blue-vivid) px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-(--color-brand-blue-hover)"
         >
-          Open case study <span aria-hidden="true">&rarr;</span>
+          View project <span aria-hidden="true">&rarr;</span>
         </Link>
       </div>
     </div>

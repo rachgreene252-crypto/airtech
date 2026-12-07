@@ -7,6 +7,7 @@ import {
   MAX_ATTACHMENT_FILES,
   type EnquiryInput,
 } from "@/lib/enquiry";
+import { deliverEnquiry } from "@/lib/enquiry-delivery";
 
 export interface SubmitEnquiryResult {
   ok: boolean;
@@ -14,25 +15,16 @@ export interface SubmitEnquiryResult {
 }
 
 const FALLBACK_ERROR =
-  "We couldn't send your enquiry just now. Please email info@airtech.com.np and we'll pick it up from there.";
+  "We couldn't send your enquiry just now. Please email info@airtech.com.np or call +977-1-4219999 and we'll pick it up from there.";
 
 /**
- * Delivers a qualified enquiry, including any attached drawings/documents.
- * No CRM/email provider has been confirmed by Airtech yet (see
- * docs/OPEN_DECISIONS.md #7) — rather than hardcode a specific vendor SDK,
- * this posts to a generic LEAD_WEBHOOK_URL if one is configured (works with
- * Zapier/Make/a custom endpoint/email-via-webhook services alike), with
- * attachments forwarded as base64 in the same JSON payload — the
- * interoperable shape for a generic inbound webhook. Until LEAD_WEBHOOK_URL
- * is set, submissions (and attachment metadata only, not file bytes, to
- * keep server logs small) are logged server-side.
+ * Validates a project enquiry and hands it to src/lib/enquiry-delivery.ts,
+ * which saves it on the server and/or emails it and/or posts it to a
+ * webhook, depending on which of those are configured.
  *
- * This does not persist files anywhere — there is no storage backend yet
- * (Supabase Storage is the planned destination, see
- * architecture-supabase-migration in project memory, still gated on the
- * client decision form). Once that lands, this should write to a
- * `enquiry-attachments` bucket instead of/as well as forwarding to the
- * webhook.
+ * "Live" means a production build that is not a Vercel preview: there, an
+ * enquiry that reached no channel is reported as failed so the visitor is
+ * told to email instead of being shown a false "received".
  */
 export async function submitEnquiry(input: EnquiryInput, files: File[]): Promise<SubmitEnquiryResult> {
   const parsed = enquirySchema.safeParse(input);
@@ -53,52 +45,31 @@ export async function submitEnquiry(input: EnquiryInput, files: File[]): Promise
     return { ok: false, error: "Please attach PDF, CAD (DWG/DXF), image, Office or ZIP files only." };
   }
 
-  const webhookUrl = process.env.LEAD_WEBHOOK_URL;
-
-  // Never tell a visitor their enquiry was received when it went nowhere.
-  // Outside production (local dev, previews) the lead is logged without
-  // personal details so the form can still be exercised.
-  if (!webhookUrl) {
-    if (process.env.VERCEL_ENV === "production") {
-      console.error("[enquiry] LEAD_WEBHOOK_URL is not set in production; enquiry not delivered.");
-      return { ok: false, error: FALLBACK_ERROR };
-    }
-    console.info("[enquiry] LEAD_WEBHOOK_URL not configured; test enquiry accepted", {
-      intent: lead.intent,
-      attachments: files.length,
-    });
-    return { ok: true };
-  }
+  const attachments = await Promise.all(
+    files.map(async (file) => ({
+      filename: file.name,
+      contentType: file.type || "application/octet-stream",
+      bytes: Buffer.from(await file.arrayBuffer()),
+    }))
+  );
 
   try {
-    const attachments = await Promise.all(
-      files.map(async (file) => ({
-        filename: file.name,
-        contentType: file.type || "application/octet-stream",
-        sizeBytes: file.size,
-        contentBase64: Buffer.from(await file.arrayBuffer()).toString("base64"),
-      }))
-    );
+    const result = await deliverEnquiry(lead, attachments);
+    if (result.delivered) return { ok: true };
 
-    const response = await fetch(webhookUrl, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      signal: AbortSignal.timeout(20_000),
-      body: JSON.stringify({
-        ...lead,
-        attachments,
-        submittedAt: new Date().toISOString(),
-        source: "airtech.com.np/contact",
-      }),
-    });
-    if (!response.ok) {
-      console.error("Lead webhook responded with", response.status);
-      return { ok: false, error: FALLBACK_ERROR };
+    const isLive = process.env.NODE_ENV === "production" && process.env.VERCEL_ENV !== "preview";
+    if (result.unconfigured && !isLive) {
+      // Local development or a preview deployment: accept as a test.
+      console.info("[enquiry] no delivery channel configured; test enquiry accepted", {
+        intent: lead.intent,
+        attachments: files.length,
+      });
+      return { ok: true };
     }
+    if (result.unconfigured) console.error("[enquiry] no delivery channel configured on the live site; enquiry not delivered.");
+    return { ok: false, error: FALLBACK_ERROR };
   } catch (err) {
-    console.error("Lead webhook delivery failed", err);
+    console.error("[enquiry] delivery failed", err);
     return { ok: false, error: FALLBACK_ERROR };
   }
-
-  return { ok: true };
 }

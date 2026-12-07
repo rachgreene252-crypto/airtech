@@ -3,7 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import type { Route } from "next";
-import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion, useInView } from "framer-motion";
+import { useReducedMotionSafe } from "@/components/motion/useReducedMotionSafe";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
 import { BuildingModel, SYSTEM_SHORT } from "@/components/engineering/BuildingModel";
@@ -28,7 +29,7 @@ export function TheBuilding() {
   const [selected, setSelected] = useState<SystemSlug | null>(null);
   const [preview, setPreview] = useState<SystemSlug | null>(null);
   const [exploded, setExploded] = useState(false);
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotionSafe();
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { amount: 0.35 });
 

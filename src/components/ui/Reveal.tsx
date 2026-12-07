@@ -1,17 +1,15 @@
 "use client";
 
-import type { ReactNode } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { useRef, type ReactNode } from "react";
+import { motion } from "framer-motion";
+import { useRevealPhase } from "@/components/motion/useRevealPhase";
 
 /**
- * Re-enabled 2026-09-10 — a prior session disabled this into a no-op
- * passthrough ("restrained motion... a fade on every section read as
- * noise"), which the client has now explicitly reversed: more animation,
- * more life, GSAP/motion "adds character." The ~12+ call sites across the
- * site (BuildingFor, FeaturedProjects, ProofBar, etc.) already pass
- * `delay` expecting a real reveal — this makes that real again: a single
- * fade-up, triggered once when scrolled into view, respecting
- * prefers-reduced-motion.
+ * A single fade-up, once, when the content scrolls into view (client
+ * request 2026-09-10: more animation, more life). Content already on screen
+ * when the page loads is left exactly as the server painted it, so the
+ * first screen never waits for JavaScript to become visible; see
+ * useRevealPhase. Respects prefers-reduced-motion.
  */
 export function Reveal({
   children,
@@ -22,17 +20,15 @@ export function Reveal({
   delay?: number;
   className?: string;
 }) {
-  const reduceMotion = useReducedMotion();
+  const ref = useRef<HTMLDivElement>(null);
+  const { phase } = useRevealPhase(ref);
   return (
     <motion.div
+      ref={ref}
       className={className}
-      // Same initial state on server and client (branching it on the motion
-      // preference caused a hydration mismatch); reduced motion just makes
-      // the reveal instant.
-      initial={{ opacity: 0, y: 18 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-80px" }}
-      transition={reduceMotion ? { duration: 0 } : { duration: 0.55, delay, ease: [0.22, 1, 0.36, 1] }}
+      initial={false}
+      animate={phase === "armed" ? { opacity: 0, y: 18 } : { opacity: 1, y: 0 }}
+      transition={phase === "shown" ? { duration: 0.55, delay, ease: [0.22, 1, 0.36, 1] } : { duration: 0 }}
     >
       {children}
     </motion.div>

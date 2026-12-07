@@ -9,7 +9,7 @@ import { siteSettings } from "@/content/site-settings";
 export const metadata: Metadata = {
   title: "Careers",
   description:
-    "Careers at Airtech Industries: engineers and technicians working on hospitals, pharmaceutical facilities, hotels, telecom infrastructure and industrial sites across Nepal.",
+    "Careers at Airtech Industries: engineers and technicians on hospitals, pharmaceutical plants, hotels, telecom and industrial sites across Nepal.",
 };
 
 // Architecturally separate from the engineering story (spec §10), no
@@ -33,7 +33,7 @@ const WHY_AIRTECH = [
     body: "Engineering, procurement, execution, testing, commissioning and after-sales support under one roof, not a single narrow trade.",
   },
   {
-    title: "Team work",
+    title: "Teamwork",
     body: "Open exchange of information and resources across disciplines and with clients.",
   },
 ] as const;
@@ -98,7 +98,7 @@ export default function CareersPage() {
               <h2 className="mt-4 font-display text-display-m font-semibold leading-[1.1] text-balance text-(--color-ink)">Send us your CV.</h2>
               <p className="mt-4 max-w-lg text-body leading-relaxed text-(--color-steel)">
                 Email your CV and the discipline you&apos;d like to work in (HVAC, electrical, PHE,
-                fire, ELV or BMS) to{" "}
+                fire fighting, ELV or BMS) to{" "}
                 <a href={`mailto:${siteSettings.careersEmail}`} className="font-semibold text-(--color-brand-blue) underline underline-offset-4">
                   {siteSettings.careersEmail}
                 </a>

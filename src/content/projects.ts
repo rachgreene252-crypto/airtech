@@ -44,7 +44,7 @@ const allProjects: Project[] = [
     featured: true,
     seo: {
       title: "Hotel Yak & Yeti, Kathmandu",
-      description: "Hotel Yak & Yeti, Kathmandu. Featured in Airtech's project portfolio.",
+      description: "Hotel Yak & Yeti, Kathmandu: HVAC and MEP works by Airtech Industries, integrated MEP and HVAC engineers in Nepal.",
     },
     status: "source_only",
   },
@@ -71,7 +71,7 @@ const allProjects: Project[] = [
     featured: true,
     seo: {
       title: "Hotel Barahi Kathmandu",
-      description: "Hotel Barahi Kathmandu. Featured in Airtech's project portfolio.",
+      description: "Hotel Barahi Kathmandu: HVAC and MEP works by Airtech Industries, integrated MEP and HVAC engineers in Nepal.",
     },
     status: "source_only",
   },
@@ -87,18 +87,19 @@ const allProjects: Project[] = [
     location: "Kathmandu",
     industrySlug: "hospitality",
     projectType: "Hotel",
-    projectStatus: "provisional",
-    airtechRole: "Featured in Airtech's project portfolio.",
-    servicesDelivered: [],
-    serviceSlugsDelivered: ["hvac"],
+    projectStatus: "completed",
+    // Scope: client works list 2026-10-12, "HOSPITALITY (HVAC and MEP)": "Hyatt centric".
+    airtechRole: "HVAC and MEP works.",
+    servicesDelivered: ["HVAC", "MEP"],
+    serviceSlugsDelivered: ["hvac", "electrical", "plumbing-public-health", "fire-protection"],
     heroImage: { src: "/images/projects/hyatt-centric-sunset.jpg", alt: "Hyatt Centric, Kathmandu, at sunset with the hills behind", width: 1194, height: 670 },
     gallery: [],
-    relatedServiceSlugs: ["hvac"],
+    relatedServiceSlugs: ["hvac", "electrical", "plumbing-public-health", "fire-protection"],
     relatedProjectSlugs: ["dusit-princess", "tiger-palace-resort", "hotel-barahi-kathmandu", "hyatt-regency-kathmandu"],
     featured: true,
     seo: {
       title: "Hyatt Centric, Kathmandu",
-      description: "Hyatt Centric, Kathmandu. Featured in Airtech's project portfolio.",
+      description: "Hyatt Centric, Kathmandu: HVAC and MEP works by Airtech Industries, integrated MEP and HVAC engineers in Nepal.",
     },
     status: "source_only",
   },
@@ -126,7 +127,7 @@ const allProjects: Project[] = [
     featured: true,
     seo: {
       title: "Hyatt Regency Kathmandu",
-      description: "Hyatt Regency Kathmandu. Featured in Airtech's project portfolio.",
+      description: "Hyatt Regency Kathmandu: HVAC and MEP works by Airtech Industries, integrated MEP and HVAC engineers in Nepal.",
     },
     status: "source_only",
   },
@@ -170,7 +171,7 @@ const allProjects: Project[] = [
     name: "Shinta Mani Mustang",
     client: "Shinta Mani Mustang",
     clientDisplayApproved: true,
-    location: "Mustang, Nepal",
+    location: "Mustang",
     industrySlug: "hospitality",
     projectType: "Resort",
     projectStatus: "provisional",
@@ -192,14 +193,14 @@ const allProjects: Project[] = [
     featured: false,
     seo: {
       title: "Shinta Mani Mustang",
-      description: "Shinta Mani Mustang. Featured in Airtech's project portfolio.",
+      description: "Shinta Mani Mustang, part of the project portfolio of Airtech Industries, integrated MEP and HVAC engineers in Nepal.",
     },
     status: "source_only",
   },
   {
     slug: "radisson-hotel-kathmandu",
     name: "Radisson Hotel Kathmandu",
-    client: "Hotel Radisson",
+    client: "Radisson Hotel Kathmandu",
     clientDisplayApproved: true,
     location: "Kathmandu",
     industrySlug: "hospitality",
@@ -215,7 +216,7 @@ const allProjects: Project[] = [
     featured: true,
     seo: {
       title: "Radisson Hotel Kathmandu",
-      description: "Radisson Hotel, Kathmandu. Featured in Airtech's project portfolio.",
+      description: "Radisson Hotel Kathmandu, part of the project portfolio of Airtech Industries, integrated MEP and HVAC engineers in Nepal.",
     },
     status: "source_only",
   },
@@ -238,7 +239,7 @@ const allProjects: Project[] = [
     featured: true,
     seo: {
       title: "Holiday Inn Express, Kathmandu",
-      description: "Holiday Inn Express, Kathmandu. Featured in Airtech's project portfolio.",
+      description: "Holiday Inn Express, Kathmandu: HVAC and MEP works by Airtech Industries, integrated MEP and HVAC engineers in Nepal.",
     },
     status: "source_only",
   },
@@ -266,7 +267,7 @@ const allProjects: Project[] = [
     featured: true,
     seo: {
       title: "The Terraces Resort & Spa, Lalitpur",
-      description: "The Terraces Resort & Spa, Lalitpur. Featured in Airtech's project portfolio.",
+      description: "The Terraces Resort & Spa, Lalitpur, part of the project portfolio of Airtech Industries, integrated MEP and HVAC engineers in Nepal.",
     },
     status: "source_only",
   },
@@ -279,7 +280,7 @@ const allProjects: Project[] = [
     name: "Tiger Palace Resort",
     client: "Tiger Palace Resort & Casino",
     clientDisplayApproved: true,
-    location: "Bhairahawa, Nepal",
+    location: "Bhairahawa",
     industrySlug: "hospitality",
     projectType: "Resort & casino",
     projectStatus: "completed",
@@ -293,7 +294,7 @@ const allProjects: Project[] = [
     featured: true,
     seo: {
       title: "Tiger Palace Resort",
-      description: "Tiger Palace Resort, Bhairahawa. Featured in Airtech's project portfolio.",
+      description: "Tiger Palace Resort, Bhairahawa: HVAC and MEP works by Airtech Industries, integrated MEP and HVAC engineers in Nepal.",
     },
     status: "source_only",
   },
@@ -316,7 +317,7 @@ const allProjects: Project[] = [
     featured: true,
     seo: {
       title: "Chandragiri Hills Resort",
-      description: "Chandragiri Hills Resort, Kathmandu. Featured in Airtech's project portfolio.",
+      description: "Chandragiri Hills Resort, Kathmandu: HVAC and MEP works by Airtech Industries, integrated MEP and HVAC engineers in Nepal.",
     },
     status: "source_only",
   },
@@ -339,14 +340,14 @@ const allProjects: Project[] = [
     featured: true,
     seo: {
       title: "Dusit Princess, Kathmandu",
-      description: "Dusit Princess, Kathmandu. Featured in Airtech's project portfolio.",
+      description: "Dusit Princess, Kathmandu, part of the project portfolio of Airtech Industries, integrated MEP and HVAC engineers in Nepal.",
     },
     status: "source_only",
   },
   {
     slug: "fairfield-by-marriott-thamel",
     name: "Fairfield by Marriott, Thamel",
-    client: "Nepal Hospitality & Hotel (P) Ltd.",
+    client: "Nepal Hospitality & Hotel Pvt. Ltd.",
     clientDisplayApproved: true,
     location: "Thamel, Kathmandu",
     industrySlug: "hospitality",
@@ -367,7 +368,7 @@ const allProjects: Project[] = [
     featured: false,
     seo: {
       title: "Fairfield by Marriott, Thamel: Full MEP",
-      description: "Full MEP works delivered at Fairfield by Marriott, Thamel, Kathmandu.",
+      description: "Fairfield by Marriott, Thamel, Kathmandu: full MEP works by Airtech Industries, integrated MEP and HVAC engineers in Nepal.",
     },
     status: "source_only",
   },
@@ -390,7 +391,7 @@ const allProjects: Project[] = [
     featured: false,
     seo: {
       title: "The Soaltee, Kathmandu",
-      description: "The Soaltee, Kathmandu. Featured in Airtech's project portfolio.",
+      description: "The Soaltee, Kathmandu: HVAC and MEP works by Airtech Industries, integrated MEP and HVAC engineers in Nepal.",
     },
     status: "source_only",
   },
@@ -413,7 +414,7 @@ const allProjects: Project[] = [
     featured: false,
     seo: {
       title: "Hotel Hilton, Naxal",
-      description: "Hotel Hilton, Naxal, Kathmandu. Featured in Airtech's project portfolio.",
+      description: "Hotel Hilton, Naxal, Kathmandu: HVAC and MEP works by Airtech Industries, integrated MEP and HVAC engineers in Nepal.",
     },
     status: "source_only",
   },
@@ -436,7 +437,7 @@ const allProjects: Project[] = [
     featured: false,
     seo: {
       title: "Nepali Ghar Hotel, Kathmandu",
-      description: "Nepali Ghar Hotel, Kathmandu. Featured in Airtech's project portfolio.",
+      description: "Nepali Ghar Hotel, Kathmandu: HVAC and MEP works by Airtech Industries, integrated MEP and HVAC engineers in Nepal.",
     },
     status: "source_only",
   },
@@ -463,7 +464,7 @@ const allProjects: Project[] = [
     featured: true,
     seo: {
       title: "MetLife in The Plaza, Kathmandu",
-      description: "MetLife's offices in The Plaza, Kathmandu. Featured in Airtech's project portfolio.",
+      description: "MetLife in The Plaza, Kathmandu, part of the project portfolio of Airtech Industries, integrated MEP and HVAC engineers in Nepal.",
     },
     status: "source_only",
   },
@@ -510,7 +511,7 @@ const allProjects: Project[] = [
     relatedProjectSlugs: ["ncell-corporate-office"],
     featured: true,
     seo: {
-      title: "Sipradi Trading Corporate Office: Complete MEP",
+      title: "Sipradi Trading Office: Complete MEP",
       description: "Complete MEP and HVAC works delivered for the Sipradi Trading office building in Gairidhara, Kathmandu.",
     },
     status: "source_only",
@@ -531,7 +532,7 @@ const allProjects: Project[] = [
     relatedProjectSlugs: [],
     featured: false,
     seo: {
-      title: "New Airport Commercial Office & Parking: MEP",
+      title: "New Airport Commercial Office & Parking",
       description: "MEP works for the new airport commercial office and parking lot facility in Kathmandu.",
     },
     status: "needs_verification",
@@ -553,17 +554,17 @@ const allProjects: Project[] = [
     relatedProjectSlugs: ["nepal-mediciti"],
     featured: true,
     seo: {
-      title: "Nobel College of Health and Education Foundation: MEP",
+      title: "Nobel College, Baneshwor: MEP Works",
       description: "MEP works including supply, delivery, installation, testing and commissioning at Nobel College, Baneshwor, Kathmandu.",
     },
     status: "source_only",
   },
   {
     slug: "nepal-mediciti",
-    name: "Nepal Mediciti / Ashwin's Medical College & Hospital",
-    client: "Nepal Mediciti / Ashwin's Medical College & Hospital",
+    name: "Nepal Mediciti Hospital",
+    client: "Nepal Mediciti Hospital",
     clientDisplayApproved: true,
-    location: "Lalitpur, Nepal",
+    location: "Lalitpur",
     industrySlug: "healthcare",
     projectType: "Hospital",
     projectStatus: "completed",
@@ -577,13 +578,14 @@ const allProjects: Project[] = [
     featured: true,
     seo: {
       title: "Nepal Mediciti Hospital: HVAC & MEP",
-      description: "HVAC/MEP engineering and execution at Nepal Mediciti / Ashwin's Medical College & Hospital.",
+      description: "HVAC and MEP engineering and execution at Nepal Mediciti Hospital, Lalitpur, by Airtech Industries.",
     },
     status: "needs_verification",
   },
   // Lighter portfolio entries — brochure "Our Landmark Projects" photo captions only.
   // No scope narrative supplied, so challenge/approach/outcome fields are omitted.
   {
+    // Scope: client works list 2026-10-12 (source-material/CLIENT_WORKS_LIST_2026-10-12.md), Hospitals: "Norvic International Hospital, Kathmandu - HVAC".
     slug: "norvic-international-hospital",
     name: "Norvic International Hospital",
     client: "Norvic International Hospital",
@@ -592,8 +594,8 @@ const allProjects: Project[] = [
     industrySlug: "healthcare",
     projectType: "Hospital",
     projectStatus: "provisional",
-    airtechRole: "Featured in Airtech's project portfolio.",
-    servicesDelivered: [],
+    airtechRole: "HVAC works.",
+    servicesDelivered: ["HVAC"],
     serviceSlugsDelivered: ["hvac"],
     heroImage: { src: "/images/projects/norvic-international-hospital.jpg", alt: "Norvic International Hospital, Kathmandu", width: 2400, height: 1655 },
     gallery: [
@@ -604,11 +606,12 @@ const allProjects: Project[] = [
     featured: false,
     seo: {
       title: "Norvic International Hospital",
-      description: "Norvic International Hospital, Kathmandu. Featured in Airtech's project portfolio.",
+      description: "Norvic International Hospital, Kathmandu: HVAC works by Airtech Industries, integrated MEP and HVAC engineers in Nepal.",
     },
     status: "source_only",
   },
   {
+    // Scope: client works list 2026-10-12 (source-material/CLIENT_WORKS_LIST_2026-10-12.md), Hospitals: "Grande International Hospital, Kathmandu - HVAC".
     slug: "grande-international-hospital",
     name: "Grande International Hospital",
     client: "Grande International Hospital",
@@ -617,8 +620,8 @@ const allProjects: Project[] = [
     industrySlug: "healthcare",
     projectType: "Hospital",
     projectStatus: "provisional",
-    airtechRole: "Featured in Airtech's project portfolio.",
-    servicesDelivered: [],
+    airtechRole: "HVAC works.",
+    servicesDelivered: ["HVAC"],
     serviceSlugsDelivered: ["hvac"],
     heroImage: {
       src: "/images/projects/grande-international-hospital.jpg",
@@ -632,7 +635,7 @@ const allProjects: Project[] = [
     featured: false,
     seo: {
       title: "Grande International Hospital",
-      description: "Grande International Hospital, Kathmandu. Featured in Airtech's project portfolio.",
+      description: "Grande International Hospital, Kathmandu: HVAC works by Airtech Industries, integrated MEP and HVAC engineers in Nepal.",
     },
     status: "source_only",
   },
@@ -660,11 +663,12 @@ const allProjects: Project[] = [
     featured: false,
     seo: {
       title: "Frontline Hospital",
-      description: "Frontline Hospital, Kathmandu. Featured in Airtech's project portfolio.",
+      description: "Frontline Hospital, Kathmandu, part of the project portfolio of Airtech Industries, integrated MEP and HVAC engineers in Nepal.",
     },
     status: "source_only",
   },
   {
+    // Scope: client works list 2026-10-12 (source-material/CLIENT_WORKS_LIST_2026-10-12.md), Hospitals: "Universal College of Medical Sciences, Bhairahawa - HVAC".
     slug: "universal-college-medical-sciences",
     name: "Universal College of Medical Sciences",
     client: "Universal College of Medical Sciences",
@@ -673,8 +677,8 @@ const allProjects: Project[] = [
     industrySlug: "education-institutional",
     projectType: "Educational / medical college",
     projectStatus: "provisional",
-    airtechRole: "Featured in Airtech's project portfolio.",
-    servicesDelivered: [],
+    airtechRole: "HVAC works.",
+    servicesDelivered: ["HVAC"],
     serviceSlugsDelivered: ["hvac"],
     heroImage: {
       src: "/images/projects/universal-college-medical-sciences.jpg",
@@ -685,11 +689,12 @@ const allProjects: Project[] = [
     featured: true,
     seo: {
       title: "Universal College of Medical Sciences",
-      description: "Universal College of Medical Sciences, Bhairahawa. Featured in Airtech's project portfolio.",
+      description: "Universal College of Medical Sciences, Bhairahawa: HVAC works by Airtech Industries, integrated MEP and HVAC engineers in Nepal.",
     },
     status: "source_only",
   },
   {
+    // Scope: client works list 2026-10-12 (source-material/CLIENT_WORKS_LIST_2026-10-12.md), Hospitals: "Chitwan Medical College, Narayanagarh - HVAC".
     slug: "chitwan-medical-college",
     name: "Chitwan Medical College",
     client: "Chitwan Medical College Teaching Hospital",
@@ -698,8 +703,8 @@ const allProjects: Project[] = [
     industrySlug: "education-institutional",
     projectType: "Educational / medical college & teaching hospital",
     projectStatus: "provisional",
-    airtechRole: "Featured in Airtech's project portfolio.",
-    servicesDelivered: [],
+    airtechRole: "HVAC works.",
+    servicesDelivered: ["HVAC"],
     serviceSlugsDelivered: ["hvac"],
     heroImage: { src: "/images/projects/chitwan-medical-college.jpg", alt: "Chitwan Medical College Teaching Hospital, Bharatpur", width: 2400, height: 1391 },
     gallery: [
@@ -710,11 +715,12 @@ const allProjects: Project[] = [
     featured: false,
     seo: {
       title: "Chitwan Medical College",
-      description: "Chitwan Medical College Teaching Hospital, Bharatpur. Featured in Airtech's project portfolio.",
+      description: "Chitwan Medical College, Bharatpur: HVAC works by Airtech Industries, integrated MEP and HVAC engineers in Nepal.",
     },
     status: "source_only",
   },
   {
+    // Scope: client works list 2026-10-12 (source-material/CLIENT_WORKS_LIST_2026-10-12.md), Banks & corporate: "Global College - HVAC".
     slug: "global-college",
     name: "Global College International",
     client: "Global College International",
@@ -723,8 +729,8 @@ const allProjects: Project[] = [
     industrySlug: "education-institutional",
     projectType: "Educational institution",
     projectStatus: "provisional",
-    airtechRole: "Featured in Airtech's project portfolio.",
-    servicesDelivered: [],
+    airtechRole: "HVAC works.",
+    servicesDelivered: ["HVAC"],
     serviceSlugsDelivered: ["hvac"],
     heroImage: {
       src: "/images/projects/global-college.jpg",
@@ -740,7 +746,7 @@ const allProjects: Project[] = [
     featured: false,
     seo: {
       title: "Global College International",
-      description: "Global College International, Kathmandu. Featured in Airtech's project portfolio.",
+      description: "Global College International, Kathmandu: HVAC works by Airtech Industries, integrated MEP and HVAC engineers in Nepal.",
     },
     status: "source_only",
   },
@@ -807,7 +813,7 @@ const allProjects: Project[] = [
     featured: false,
     seo: {
       title: "Shanker Group Corporate Office",
-      description: "Shanker Group Corporate Office, Kathmandu. Featured in Airtech's project portfolio.",
+      description: "Shanker Group Corporate Office, Kathmandu, part of the project portfolio of Airtech Industries, integrated MEP and HVAC engineers in Nepal.",
     },
     status: "source_only",
   },
@@ -830,24 +836,25 @@ const allProjects: Project[] = [
     relatedProjectSlugs: ["new-airport-commercial-office-parking"],
     featured: true,
     seo: {
-      title: "Civil Aviation Authority of Nepal (CAAN)",
-      description: "Civil Aviation Authority of Nepal (CAAN), Kathmandu. Featured in Airtech's project portfolio.",
+      title: "CAAN Office Building, Kathmandu",
+      description: "CAAN Office Building, Kathmandu, part of the project portfolio of Airtech Industries, integrated MEP and HVAC engineers in Nepal.",
     },
     status: "source_only",
   },
   {
+    // Scope: client works list 2026-10-12 (source-material/CLIENT_WORKS_LIST_2026-10-12.md), "Industries (HVAC)": "Laxmi Motor Corporation, Parasi".
     slug: "laxmi-motor-corporation",
     // 2026-10-29 (client brief): the client's name is Laxmi Hyundai Motor
     // Corporation; slug kept so existing links keep working.
     name: "Laxmi Hyundai KD Plant",
     client: "Laxmi Hyundai Motor Corporation",
     clientDisplayApproved: true,
-    location: "Parasi, Nepal",
+    location: "Parasi",
     industrySlug: "industrial",
     projectType: "Industrial facility",
     projectStatus: "provisional",
-    airtechRole: "Featured in Airtech's project portfolio.",
-    servicesDelivered: [],
+    airtechRole: "HVAC works.",
+    servicesDelivered: ["HVAC"],
     serviceSlugsDelivered: ["hvac"],
     // AIPL PROFILE - 2026.pptx, slide 8 — "Laxmi Motors KD Plant, Parasi"; reconciled with the
     // existing "Laxmi Motor Corporation" client record per docs/AIRTECH_CONTENT_AUDIT.md §2d.
@@ -858,7 +865,7 @@ const allProjects: Project[] = [
     featured: true,
     seo: {
       title: "Laxmi Hyundai KD Plant, Parasi",
-      description: "Laxmi Hyundai Motor Corporation's KD plant, Parasi. Featured in Airtech's project portfolio.",
+      description: "Laxmi Hyundai KD Plant, Parasi: HVAC works by Airtech Industries, integrated MEP and HVAC engineers in Nepal.",
     },
     status: "source_only",
   },
@@ -867,7 +874,7 @@ const allProjects: Project[] = [
     name: "Skyline Mall",
     client: "Skyline Mall",
     clientDisplayApproved: true,
-    location: "Birgunj, Nepal",
+    location: "Birgunj",
     industrySlug: "commercial-buildings",
     projectType: "Retail / commercial",
     projectStatus: "provisional",
@@ -887,7 +894,7 @@ const allProjects: Project[] = [
     featured: false,
     seo: {
       title: "Skyline Mall, Birgunj",
-      description: "Skyline Mall, Birgunj. Featured in Airtech's project portfolio.",
+      description: "Skyline Mall, Birgunj, part of the project portfolio of Airtech Industries, integrated MEP and HVAC engineers in Nepal.",
     },
     status: "source_only",
   },
@@ -909,13 +916,17 @@ const allProjects: Project[] = [
     featured: false,
     seo: {
       title: "HGI Corporate Office, Kathmandu",
-      description: "HGI Corporate Office, Kathmandu. Featured in Airtech's project portfolio.",
+      description: "HGI Corporate Office, Kathmandu, part of the project portfolio of Airtech Industries, integrated MEP and HVAC engineers in Nepal.",
     },
     status: "source_only",
   },
   {
     // Explicitly marked "(Ongoing)" in the source — never present as a
     // completed case study. See docs/AIRTECH_CONTENT_AUDIT.md §2d.
+    // 2026-12-07: hero photo removed. It showed the International Convention
+    // Centre (New Baneshwor), a finished building, but AIPL PROFILE - 2026.pptx
+    // slide 11 pairs "Parliament Building, Kathmandu (Ongoing)" with a rendering
+    // of a different, red-roofed multi-block complex (ppt/media/image28.jpg).
     slug: "parliament-building",
     name: "Parliament Building",
     clientDisplayApproved: false,
@@ -926,13 +937,12 @@ const allProjects: Project[] = [
     airtechRole: "Ongoing project featured in Airtech's project portfolio.",
     servicesDelivered: [],
     serviceSlugsDelivered: ["hvac"],
-    heroImage: { src: "/images/projects/parliament-building.jpg", alt: "Federal Parliament building (International Convention Centre), New Baneshwor, Kathmandu", width: 2400, height: 1349, credit: "Photo: Bijay Chaurasia / CC BY-SA 4.0, via Wikimedia Commons" },
     gallery: [],
     relatedServiceSlugs: ["hvac"],
     relatedProjectSlugs: [],
     featured: false,
     seo: {
-      title: "Parliament Building, Kathmandu (Ongoing)",
+      title: "Parliament Building (Ongoing)",
       description: "Parliament Building, Kathmandu: an ongoing project in Airtech's portfolio.",
     },
     status: "source_only",
@@ -961,7 +971,7 @@ const allProjects: Project[] = [
     relatedProjectSlugs: ["grande-international-hospital"],
     featured: false,
     seo: {
-      title: "Nepal Cancer Hospital & Research Center: Full MEP",
+      title: "Nepal Cancer Hospital: Full MEP",
       description: "Full MEP: supply, delivery, installation, testing and commissioning at Nepal Cancer Hospital & Research Center, Lalitpur.",
     },
     status: "source_only",
@@ -1042,7 +1052,7 @@ const allProjects: Project[] = [
     featured: true,
     seo: {
       title: "MIT College",
-      description: "MIT College. Featured in Airtech's project portfolio.",
+      description: "MIT College, part of the project portfolio of Airtech Industries, integrated MEP and HVAC engineers in Nepal.",
     },
     status: "source_only",
   },
@@ -1069,7 +1079,7 @@ const allProjects: Project[] = [
     featured: true,
     seo: {
       title: "Golyan Tower",
-      description: "Golyan Tower. Featured in Airtech's project portfolio.",
+      description: "Golyan Tower, part of the project portfolio of Airtech Industries, integrated MEP and HVAC engineers in Nepal.",
     },
     status: "source_only",
   },
@@ -1097,7 +1107,7 @@ const allProjects: Project[] = [
     featured: true,
     seo: {
       title: "Jai Nepal Cinema (QFX), Kathmandu",
-      description: "Jai Nepal Cinema (QFX). Featured in Airtech's project portfolio.",
+      description: "Jai Nepal Cinema (QFX), Kathmandu, part of the project portfolio of Airtech Industries, integrated MEP and HVAC engineers in Nepal.",
     },
     status: "source_only",
   },
@@ -1126,7 +1136,7 @@ const allProjects: Project[] = [
     featured: false,
     seo: {
       title: "Club NOVA",
-      description: "Club NOVA. Featured in Airtech's project portfolio.",
+      description: "Club NOVA, part of the project portfolio of Airtech Industries, integrated MEP and HVAC engineers in Nepal.",
     },
     status: "source_only",
   },
@@ -1148,7 +1158,7 @@ const allProjects: Project[] = [
     featured: false,
     seo: {
       title: "Kavya Resort",
-      description: "Kavya Resort. Featured in Airtech's project portfolio.",
+      description: "Kavya Resort, part of the project portfolio of Airtech Industries, integrated MEP and HVAC engineers in Nepal.",
     },
     status: "source_only",
   },
@@ -1174,7 +1184,7 @@ const allProjects: Project[] = [
     featured: false,
     seo: {
       title: "Cedar Gate",
-      description: "Cedar Gate. Featured in Airtech's project portfolio.",
+      description: "Cedar Gate: MEP works by Airtech Industries, integrated MEP and HVAC engineers in Nepal.",
     },
     status: "source_only",
   },
@@ -1196,7 +1206,7 @@ const allProjects: Project[] = [
     featured: false,
     seo: {
       title: "Central Business Park",
-      description: "Central Business Park. Featured in Airtech's project portfolio.",
+      description: "Central Business Park: HVAC works by Airtech Industries, integrated MEP and HVAC engineers in Nepal.",
     },
     status: "source_only",
   },
@@ -1223,7 +1233,7 @@ const allProjects: Project[] = [
     featured: false,
     seo: {
       title: "Chhaya Center, Thamel",
-      description: "Chhaya Center, Thamel, Kathmandu. Featured in Airtech's project portfolio.",
+      description: "Chhaya Center, Thamel, Kathmandu, part of the project portfolio of Airtech Industries, integrated MEP and HVAC engineers in Nepal.",
     },
     status: "source_only",
   },
@@ -1232,7 +1242,7 @@ const allProjects: Project[] = [
     name: "Jagdamba Steels",
     client: "Jagdamba Steels Pvt. Ltd.",
     clientDisplayApproved: true,
-    location: "Birgunj, Nepal",
+    location: "Birgunj",
     industrySlug: "industrial",
     projectType: "Steel plant",
     projectStatus: "provisional",
@@ -1246,7 +1256,7 @@ const allProjects: Project[] = [
     featured: false,
     seo: {
       title: "Jagdamba Steels",
-      description: "Jagdamba Steels. Featured in Airtech's project portfolio.",
+      description: "Jagdamba Steels, Birgunj: HVAC works by Airtech Industries, integrated MEP and HVAC engineers in Nepal.",
     },
     status: "source_only",
   },
@@ -1271,7 +1281,7 @@ const allProjects: Project[] = [
     featured: false,
     seo: {
       title: "Ramada Hotel",
-      description: "Ramada Hotel. Featured in Airtech's project portfolio.",
+      description: "Ramada Hotel, Thamel, Kathmandu: complete MEP works by Airtech Industries, integrated MEP and HVAC engineers in Nepal.",
     },
     status: "source_only",
   },
@@ -1339,7 +1349,7 @@ const allProjects: Project[] = [
     featured: false,
     seo: {
       title: "Crowne Plaza, Pulchowk",
-      description: "Crowne Plaza, Pulchowk, Pulchowk, Lalitpur: complete MEP works (HVAC, electrical, public health and fire protection) by Airtech Industries.",
+      description: "Crowne Plaza, Pulchowk, Lalitpur: complete MEP works (HVAC, electrical, public health and fire protection) by Airtech Industries.",
     },
     status: "client_confirmed",
   },
@@ -1347,6 +1357,7 @@ const allProjects: Project[] = [
     // Added 2026-10-29 from the client's Drive download (ASSETS/
     // drive-download-20261029T074840Z-1-001.zip). Names as the client's
     // lists give them; nothing beyond the list is claimed.
+    // Scope: client works list 2026-10-12 (source-material/CLIENT_WORKS_LIST_2026-10-12.md), "Auditorium Hall and Theatre Studios (HVAC)": "QFX- Civil Mall".
     slug: "qfx-civil-mall",
     name: "QFX Civil Mall",
     client: "QFX Cinemas",
@@ -1354,8 +1365,8 @@ const allProjects: Project[] = [
     industrySlug: "auditoriums-studios",
     projectType: "Cinema",
     projectStatus: "provisional",
-    airtechRole: "Featured in Airtech's project portfolio.",
-    servicesDelivered: [],
+    airtechRole: "HVAC works.",
+    servicesDelivered: ["HVAC"],
     serviceSlugsDelivered: ["hvac"],
     heroImage: { src: "/images/projects/qfx-civil-mall.jpg", alt: "The QFX cinema lobby at Civil Mall, ticket counter and concessions", width: 800, height: 450 },
     gallery: [],
@@ -1364,7 +1375,7 @@ const allProjects: Project[] = [
     featured: false,
     seo: {
       title: "QFX Civil Mall",
-      description: "QFX Civil Mall. Featured in Airtech's project portfolio.",
+      description: "QFX Civil Mall: HVAC works by Airtech Industries, integrated MEP and HVAC engineers in Nepal.",
     },
     status: "source_only",
   },
@@ -1390,7 +1401,7 @@ const allProjects: Project[] = [
     featured: false,
     seo: {
       title: "Agro Thai Foods",
-      description: "Agro Thai Foods. Featured in Airtech's project portfolio.",
+      description: "Agro Thai Foods, Kathmandu: HVAC works by Airtech Industries, integrated MEP and HVAC engineers in Nepal.",
     },
     status: "source_only",
   },
@@ -1398,6 +1409,7 @@ const allProjects: Project[] = [
     // Named in the client's lists and in Electrical ("Huawei NT data
     // centre"); the client supplied this photo on 2026-10-29, which lifts
     // the earlier no-photo rule for Huawei. No scope beyond that is claimed.
+    // Scope: client works list 2026-10-12 (source-material/CLIENT_WORKS_LIST_2026-10-12.md), "Telecom (HVAC)": "HUAWEI". Electrical stays as related expertise (services.ts, Huawei NT data centre).
     slug: "huawei-technologies-nepal",
     name: "Huawei Technologies Nepal",
     client: "Huawei Technologies Nepal Pvt. Ltd.",
@@ -1405,17 +1417,17 @@ const allProjects: Project[] = [
     industrySlug: "telecom-data-centres",
     projectType: "Corporate office and data centre",
     projectStatus: "provisional",
-    airtechRole: "Featured in Airtech's project portfolio.",
-    servicesDelivered: [],
-    serviceSlugsDelivered: ["electrical"],
+    airtechRole: "HVAC works.",
+    servicesDelivered: ["HVAC"],
+    serviceSlugsDelivered: ["hvac"],
     heroImage: { src: "/images/projects/huawei-nepal.jpg", alt: "The Huawei Technologies Nepal building, glazed facade", width: 681, height: 391 },
     gallery: [],
-    relatedServiceSlugs: ["electrical"],
+    relatedServiceSlugs: ["hvac", "electrical"],
     relatedProjectSlugs: [],
     featured: false,
     seo: {
       title: "Huawei Technologies Nepal",
-      description: "Huawei Technologies Nepal. Featured in Airtech's project portfolio.",
+      description: "Huawei Technologies Nepal: HVAC works by Airtech Industries, integrated MEP and HVAC engineers in Nepal.",
     },
     status: "source_only",
   },
@@ -1439,7 +1451,7 @@ const allProjects: Project[] = [
     featured: false,
     seo: {
       title: "Moxy by Marriott",
-      description: "Moxy by Marriott. Featured in Airtech's project portfolio.",
+      description: "Moxy by Marriott, part of the project portfolio of Airtech Industries, integrated MEP and HVAC engineers in Nepal.",
     },
     status: "source_only",
   },
@@ -1468,8 +1480,13 @@ export function getProjectsByIndustry(industrySlug: string) {
   return projects.filter((p) => p.industrySlug === industrySlug);
 }
 
+/** Projects with a documented scope that includes this discipline. Portfolio-only
+ *  records ("Featured in Airtech's project portfolio") have no sourced scope, so
+ *  they are not presented as delivered work on an expertise page. */
 export function getProjectsByService(serviceSlug: string) {
-  return projects.filter((p) => p.serviceSlugsDelivered.includes(serviceSlug));
+  return projects.filter(
+    (p) => p.serviceSlugsDelivered.includes(serviceSlug) && !/featured in airtech/i.test(p.airtechRole),
+  );
 }
 
 export function getRelatedProjects(project: Project, limit = 3) {

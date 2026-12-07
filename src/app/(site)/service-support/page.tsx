@@ -29,7 +29,7 @@ const SERVICE_ENQUIRY = "/contact/project-enquiry?need=amc-service" as Route;
 const LINES = [
   {
     no: "01",
-    title: "Annual Maintenance Contracts",
+    title: "Annual maintenance contracts",
     lead: "Scheduled maintenance of the systems in your building, under one annual contract with the team that knows them.",
     includes: [
       "HVAC service and maintenance",
@@ -64,7 +64,7 @@ const SYSTEMS = [
 ];
 
 const PLANT = [
-  { src: "/images/projects/golyan-tower-5.jpg", alt: "Rooftop outdoor units and fire-fighting pipework at Golyan Tower", caption: "Rooftop plant · Golyan Tower", cls: "col-span-2 row-span-2" },
+  { src: "/images/projects/golyan-tower-5.jpg", alt: "Rooftop outdoor units and firefighting pipework at Golyan Tower", caption: "Rooftop plant · Golyan Tower", cls: "col-span-2 row-span-2" },
   { src: "/images/projects/mit-college-2.jpg", alt: "VRF outdoor units on the roof of MIT College", caption: "Outdoor units · MIT College", cls: "" },
   { src: "/images/projects/mit-college-4.jpg", alt: "A ceiling cassette unit and cable tray at MIT College", caption: "Indoor units · MIT College", cls: "" },
 ];
@@ -112,13 +112,21 @@ export default function ServiceSupportPage() {
                 >
                   Email about an AMC
                 </a>
+                {siteSettings.phone && (
+                  <a
+                    href={`tel:${siteSettings.phone.replace(/[^+\d]/g, "")}`}
+                    className="inline-flex min-h-11 items-center rounded-full border border-(--color-line-strong) px-7 py-3.5 text-base font-medium text-(--color-ink) transition-colors hover:border-(--color-brand-blue) hover:text-(--color-brand-blue)"
+                  >
+                    Call {siteSettings.phone}
+                  </a>
+                )}
               </div>
             </div>
             <figure className="lg:col-span-6">
               <div className="relative aspect-[4/3] overflow-hidden rounded-[3px]">
                 <Image
                   src="/images/process/fire-pump-room.jpg"
-                  alt="A fire-fighting pump room: sprinkler and hydrant pumps, a diesel fire pump, valves and gauges"
+                  alt="A firefighting pump room: sprinkler and hydrant pumps, a diesel fire pump, valves and gauges"
                   fill
                   priority
                   sizes="(min-width: 1024px) 48vw, 100vw"
@@ -126,7 +134,7 @@ export default function ServiceSupportPage() {
                 />
               </div>
               <figcaption className="mt-2.5 font-mono text-[0.75rem] uppercase tracking-[0.12em] text-(--color-steel)">
-                A fire-fighting pump room · Airtech site
+                A firefighting pump room · Airtech site
               </figcaption>
             </figure>
           </div>
@@ -251,7 +259,17 @@ export default function ServiceSupportPage() {
               Request an AMC or raise a service call.
             </h2>
             <p className="mt-5 text-body-l leading-relaxed text-(--color-steel)">
-              The service form opens with &ldquo;AMC / Service &amp; Support&rdquo; already selected.
+              {siteSettings.phone ? (
+                <>
+                  Call{" "}
+                  <a href={`tel:${siteSettings.phone.replace(/[^+\d]/g, "")}`} className="font-medium text-(--color-brand-blue) hover:underline">
+                    {siteSettings.phone}
+                  </a>
+                  , or use the service form: it opens with &ldquo;AMC / Service &amp; Support&rdquo; already selected.
+                </>
+              ) : (
+                <>The service form opens with &ldquo;AMC / Service &amp; Support&rdquo; already selected.</>
+              )}
             </p>
             <div className="mt-8">
               <ButtonLink href={SERVICE_ENQUIRY} size="lg">

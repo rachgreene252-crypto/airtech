@@ -2,7 +2,8 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "@/components/ui/Image";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
+import { useReducedMotionSafe } from "@/components/motion/useReducedMotionSafe";
 import type { SanityImageRef } from "@/content/types";
 import { cn } from "@/lib/cn";
 
@@ -61,7 +62,7 @@ aspectRatio?: number;
 
 export function ProjectGallery({ images, projectName }: { images: SanityImageRef[]; projectName: string }) {
   const [open, setOpen] = useState<number | null>(null);
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = useReducedMotionSafe();
   const closeRef = useRef<HTMLButtonElement>(null);
   const lastTrigger = useRef<HTMLButtonElement | null>(null);
   const touchX = useRef<number | null>(null);

@@ -15,9 +15,12 @@ export const team: Person[] = [
     photo: { src: "/images/team/founder-manoj-bhansali.jpg", alt: "Manoj Bhansali, Managing Director of Airtech Industries" },
     status: "client_confirmed",
   },
-  { id: "ashok-ji", name: "Ashok Ji", role: "Senior Management", status: "client_confirmed" },
+  // Awaiting full name and job title from the client ("Ji" is an honorific, not
+  // a surname). Kept as a record but held back from the site until confirmed.
+  { id: "ashok-ji", name: "Ashok Ji", role: "Senior Management", status: "needs_verification" },
 ];
 
+/** People cleared for publication: only verified or client-confirmed records render. */
 export function getTeam() {
-  return team;
+  return team.filter((p) => p.status === "verified" || p.status === "client_confirmed");
 }

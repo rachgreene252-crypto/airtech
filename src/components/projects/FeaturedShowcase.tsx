@@ -57,7 +57,7 @@ export function FeaturedShowcase({ priority = false }: { priority?: boolean }) {
             </div>
             <div className="lg:col-span-5">
               <p className="max-w-md text-body-l leading-relaxed text-(--color-steel)">
-                HVAC, electrical, PHE and fire fighting delivered as one scope for Nepal&rsquo;s leading
+                HVAC, electrical, PHE and firefighting delivered as one scope for international and Nepali
                 hotel brands, from heritage palaces to new-build towers.
               </p>
               <Link

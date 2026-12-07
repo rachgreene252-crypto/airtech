@@ -20,7 +20,7 @@ const SIGNATURE_HOTELS = ["hyatt-regency-kathmandu", "fairfield-by-marriott-tham
 const PHOTO: Partial<Record<SystemSlug, { src: string; alt: string; caption: string }>> = {
   hvac: { src: "/images/projects/mit-college-2.jpg", alt: "VRF outdoor units installed on the roof of MIT College", caption: "VRF outdoor units · MIT College" },
   electrical: { src: "/images/projects/mit-college-4.jpg", alt: "A cable tray run beside a ceiling cassette unit at MIT College", caption: "Cable tray and services coordination · MIT College" },
-  "fire-protection": { src: "/images/process/fire-pump-room.jpg", alt: "A fire-fighting pump room: sprinkler and hydrant pumps, a diesel fire pump, valves and gauges", caption: "Fire-fighting pump room · Airtech site" },
+  "fire-protection": { src: "/images/process/fire-pump-room.jpg", alt: "A firefighting pump room: sprinkler and hydrant pumps, a diesel fire pump, valves and gauges", caption: "Firefighting pump room · Airtech site" },
 };
 
 export function generateStaticParams() {
@@ -83,7 +83,7 @@ export default async function ServiceDetailPage({ params }: PageProps<"/expertis
             <p className="mt-5 text-body-l leading-relaxed text-(--color-steel)">{service.detailedDescription}</p>
             <div className="mt-8 flex flex-wrap items-center gap-5">
               <ButtonLink href="/contact/project-enquiry" size="lg">
-                Inquire for Services
+                Enquire
               </ButtonLink>
               <a href="#delivered" className="inline-flex min-h-11 items-center text-sm font-semibold text-(--color-brand-blue) hover:underline">
                 Where it&rsquo;s been delivered <span aria-hidden="true" className="ml-1">&darr;</span>
@@ -196,7 +196,7 @@ export default async function ServiceDetailPage({ params }: PageProps<"/expertis
               ))}
             </ul>
           ) : (
-            <p className="mt-6 text-body text-(--color-steel)">Project documentation for this discipline is being confirmed for publication.</p>
+            <p className="mt-6 text-body text-(--color-steel)">Delivered within Airtech&rsquo;s integrated MEP projects. Ask our engineering team for references from comparable buildings.</p>
           )}
           {named.length > 0 && (
             <p className="mt-8 text-body leading-relaxed text-(--color-steel)">

@@ -47,7 +47,7 @@ export function TechnicalFrame({
             className="object-cover object-center"
           />
         ) : (
-          <BluePlaceholder label={label ? `${label}: photography to follow` : undefined} />
+          <BluePlaceholder />
         )}
       </div>
       {showCaption && (image?.caption || (label && image?.src)) && (

@@ -24,7 +24,7 @@ const text = (max: number) => z.string().trim().max(max, `Keep this under ${max}
 export const enquirySchema = z.object({
   intent: z
     .array(z.enum(intentOptions.map((o) => o.value) as [string, ...string[]]))
-    .min(1, "Choose at least one option.")
+    .min(1, "Choose at least one option")
     .max(intentOptions.length),
   name: text(120).min(2, "Enter your name"),
   company: text(160).min(1, "Enter your company or organisation"),

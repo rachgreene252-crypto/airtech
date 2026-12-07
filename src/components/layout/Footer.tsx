@@ -38,8 +38,8 @@ export async function Footer() {
             <Image
               src="/images/brand/airtech-logo.png"
               alt={siteSettings.companyName}
-              width={164}
-              height={28}
+              width={640}
+              height={109}
               className="h-7 w-auto"
             />
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-(--color-steel)">
@@ -54,6 +54,17 @@ export async function Footer() {
               >
                 {siteSettings.primaryEmail}
               </a>
+              {siteSettings.phone && (
+                <>
+                  <br />
+                  <a
+                    href={`tel:${siteSettings.phone.replace(/[^+\d]/g, "")}`}
+                    className="inline-flex min-h-11 items-center text-(--color-ink) transition-colors hover:text-(--color-brand-blue) lg:min-h-8"
+                  >
+                    {siteSettings.phone}
+                  </a>
+                </>
+              )}
               <br />
               <span>Careers: </span>
               <a
@@ -86,7 +97,7 @@ export async function Footer() {
                   <>
                     <br />
                     <a
-                      href={`tel:${o.phone.replace(/\s/g, "")}`}
+                      href={`tel:${o.phone.replace(/[^+\d]/g, "")}`}
                       className="inline-flex min-h-11 items-center text-(--color-ink) transition-colors hover:text-(--color-brand-blue) lg:min-h-8"
                     >
                       {o.phone}

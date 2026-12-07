@@ -14,7 +14,7 @@ import { clientGroups } from "@/content/clients";
 export const metadata: Metadata = {
   title: "Projects",
   description:
-    "Airtech's project portfolio, led by hotel and resort work, across healthcare, banking, aviation, industrial and institutional environments.",
+    "Airtech's project portfolio: hotels and resorts, hospitals, offices, factories, colleges and embassies across Nepal, delivered by one integrated MEP team.",
 };
 
 /**

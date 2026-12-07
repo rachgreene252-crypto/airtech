@@ -25,8 +25,9 @@ export default function GlobalError({ reset }: { error: Error & { digest?: strin
         <p style={{ margin: 0, fontSize: "0.8125rem", fontWeight: 500, color: "#045c80" }}>Error</p>
         <h1 style={{ margin: "20px 0 0", fontSize: "2.25rem", fontWeight: 700 }}>Something went wrong.</h1>
         <p style={{ margin: "16px 0 0", maxWidth: "28rem", color: "#454c55", lineHeight: 1.6 }}>
-          Please try again, or email us at <a href="mailto:info@airtech.com.np" style={{ color: "#045c80" }}>info@airtech.com.np</a> if
-          the problem continues.
+          Please try again. If the problem continues, email{" "}
+          <a href="mailto:info@airtech.com.np" style={{ color: "#045c80" }}>info@airtech.com.np</a> or call{" "}
+          <a href="tel:+97714219999" style={{ color: "#045c80" }}>+977-1-4219999</a>.
         </p>
         <button
           type="button"
