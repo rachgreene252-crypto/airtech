@@ -34,7 +34,7 @@ export function SectorWork({ sectors }: { sectors: SectorPreview[] }) {
   if (!current) return null;
 
   return (
-    <section aria-labelledby="work-heading" className="border-t border-(--color-line) bg-(--color-paper) py-20 sm:py-24 lg:py-28">
+    <section aria-labelledby="work-heading" className="border-t border-(--color-line) bg-(--color-paper) py-14 sm:py-24 lg:py-28">
       <Container>
         <Reveal>
           <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
@@ -56,7 +56,28 @@ export function SectorWork({ sectors }: { sectors: SectorPreview[] }) {
           </div>
         </Reveal>
 
-        <div className="mt-12 grid gap-10 lg:mt-16 lg:grid-cols-12 lg:gap-12">
+        {/* Phones: every sector as a photo tile, two across (the list's
+            thumbnails were only on some rows, and it ran ~2 screens). */}
+        <ul className="mt-8 grid grid-cols-2 gap-2.5 sm:hidden">
+          {sectors.map((s) => (
+            <li key={s.slug}>
+              <Link
+                href={`/projects?industry=${s.slug}#explore` as Route}
+                className="relative flex aspect-[4/3.4] flex-col justify-end overflow-hidden rounded-[4px] bg-gradient-to-br from-(--color-blue-deep) to-(--color-brand-blue) p-3 text-white"
+              >
+                {s.project && (
+                  <>
+                    <Image src={s.project.image.src} alt="" fill sizes="50vw" className="object-cover" />
+                    <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
+                  </>
+                )}
+                <span className="relative font-display text-[0.9375rem] font-semibold leading-snug text-balance">{s.name}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+
+        <div className="mt-12 grid gap-10 max-sm:hidden lg:mt-16 lg:grid-cols-12 lg:gap-12">
           <ul className="lg:col-span-5">
             {sectors.map((s, i) => {
               const on = s.slug === current.slug;
@@ -159,7 +180,7 @@ export function SectorWork({ sectors }: { sectors: SectorPreview[] }) {
           </div>
         </div>
 
-        <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-3">
+        <div className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-1 sm:mt-10 sm:gap-y-3">
           <Link
             href="/projects"
             className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-(--color-brand-blue) hover:underline"

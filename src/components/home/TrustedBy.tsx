@@ -77,14 +77,14 @@ function Marquee({
   return (
     <div className="group relative overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_5%,black_95%,transparent)]">
       <ul
-        className={`flex w-max items-stretch gap-4 animate-marquee ${
+        className={`flex w-max items-stretch gap-3 sm:gap-4 animate-marquee ${
           reverse ? "[animation-direction:reverse]" : ""
         } group-hover:[animation-play-state:paused]`}
       >
         {track.map((logo, i) => (
           <li
             key={`${logo.file}-${i}`}
-            className="flex h-24 w-44 shrink-0 items-center justify-center border border-(--color-line) bg-white p-5"
+            className="flex h-[4.5rem] w-32 shrink-0 items-center justify-center border border-(--color-line) bg-white p-3.5 sm:h-24 sm:w-44 sm:p-5"
           >
             {/* Mixed asset set (transparent logos + colour tiles), contained
                 in a uniform chip — see file note. Optimised to chip size:
@@ -111,13 +111,13 @@ export function TrustedBy({ compact = false }: { compact?: boolean }) {
   // second headline.
   if (compact) {
     return (
-      <section aria-label="Organisations that rely on Airtech" className="border-b border-(--color-line) bg-white pb-16 sm:pb-20">
+      <section aria-label="Organisations that rely on Airtech" className="border-b border-(--color-line) bg-white pb-12 sm:pb-20">
         <Container>
           <p className="font-mono text-[0.75rem] font-medium uppercase tracking-[0.2em] text-(--color-steel)">
             Banks, telecoms, pharmaceutical plants, embassies and schools that rely on Airtech
           </p>
         </Container>
-        <div className="mt-6 flex flex-col gap-4">
+        <div className="mt-6 flex flex-col gap-3 sm:gap-4">
           <Marquee items={ROW_A} />
           <Marquee items={ROW_B} reverse />
         </div>

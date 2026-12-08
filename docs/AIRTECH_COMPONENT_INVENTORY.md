@@ -43,7 +43,7 @@ not yet built.
 | `FilterSheet` | §16 — mobile bottom-sheet filter pattern for Projects | Generalize so Resources can reuse it later once it has enough content to need filtering (§14 of page specs) |
 | `FilterChip` | Removable applied-filter chip, mobile + desktop | Small, shared across Projects/Resources filtering |
 | `Timeline` | §8/§10 of page specs — Company/History milestone list | Real ordered list in the DOM (accessibility requirement, §18); sequenced reveal-on-scroll |
-| `StickyEnquiryBar` | §3 — persistent mobile CTA on Projects/Industries/Service & Support only | Not global — must be easy to scope per-route, not a site-wide fixture |
+| ~~`StickyEnquiryBar`~~ | Removed 2026-12-08: on phones it covered content ("a lot of things are hidden"). Phones and tablets now have a compact Enquire button in the header on every page (`HeaderShell`). | — |
 
 ## Explicitly not building (kill-list, see `AIRTECH_FINAL_EXPERIENCE_SPEC.md` §20)
 

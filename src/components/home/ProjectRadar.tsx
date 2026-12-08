@@ -167,7 +167,8 @@ export function ProjectRadar() {
         <div
           role="group"
           aria-label="Filter the map by sector"
-          className="-mx-5 mt-8 flex gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0"
+          // Wraps on phones too: a sideways-scrolling row hid most sectors off screen.
+          className="mt-8 flex flex-wrap gap-2 pb-1"
         >
           {[{ slug: "" }, ...sectors].map((s) => {
             const active = sector === s.slug;

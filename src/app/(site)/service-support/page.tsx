@@ -6,7 +6,6 @@ import { Container } from "@/components/ui/Container";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { ButtonLink } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
-import { StickyEnquiryBar } from "@/components/ui/StickyEnquiryBar";
 import { Offices } from "@/components/layout/Offices";
 import { SYSTEM_COLOR, SYSTEM_TEXT_COLOR } from "@/components/engineering/model";
 import { siteSettings } from "@/content/site-settings";
@@ -102,20 +101,20 @@ export default function ServiceSupportPage() {
                 A trained technical team supports the systems Airtech installs through Annual Maintenance
                 Contracts, scheduled service and rapid response.
               </p>
-              <div className="mt-9 flex flex-wrap items-center gap-4">
+              <div className="mt-8 grid gap-2.5 sm:mt-9 sm:flex sm:flex-wrap sm:items-center sm:gap-4">
                 <ButtonLink href={SERVICE_ENQUIRY} size="lg">
                   Request a service visit
                 </ButtonLink>
                 <a
                   href={`mailto:${siteSettings.primaryEmail}?subject=${encodeURIComponent("AMC enquiry")}`}
-                  className="inline-flex min-h-11 items-center rounded-full border border-(--color-line-strong) px-7 py-3.5 text-base font-medium text-(--color-ink) transition-colors hover:border-(--color-brand-blue) hover:text-(--color-brand-blue)"
+                  className="inline-flex min-h-11 items-center justify-center rounded-full border border-(--color-line-strong) px-7 py-3.5 text-base font-medium text-(--color-ink) transition-colors hover:border-(--color-brand-blue) hover:text-(--color-brand-blue)"
                 >
                   Email about an AMC
                 </a>
                 {siteSettings.phone && (
                   <a
                     href={`tel:${siteSettings.phone.replace(/[^+\d]/g, "")}`}
-                    className="inline-flex min-h-11 items-center rounded-full border border-(--color-line-strong) px-7 py-3.5 text-base font-medium text-(--color-ink) transition-colors hover:border-(--color-brand-blue) hover:text-(--color-brand-blue)"
+                    className="inline-flex min-h-11 items-center justify-center rounded-full border border-(--color-line-strong) px-7 py-3.5 text-base font-medium text-(--color-ink) transition-colors hover:border-(--color-brand-blue) hover:text-(--color-brand-blue)"
                   >
                     Call {siteSettings.phone}
                   </a>
@@ -284,7 +283,6 @@ export default function ServiceSupportPage() {
       </section>
 
       <div className="lg:hidden h-[68px]" aria-hidden="true" />
-      <StickyEnquiryBar />
     </>
   );
 }

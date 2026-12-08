@@ -319,7 +319,7 @@ new surfaces introduced this pass:
 | Project filters | Inline filter bar | Filter sheet (bottom sheet pattern), applied filters shown as removable chips above the grid |
 | Turnover chart | Full 7-point line, hover tooltip | Same chart, tap-to-reveal instead of hover, slightly larger tap targets on points |
 | Document viewer | Centered modal, click-outside to close | Full-screen takeover (a small modal on a phone screen for a document image is unreadable) |
-| Sticky "Discuss Your Project" CTA | Header button, always present | Fixed bottom bar, only on Projects/Industries/Service & Support (§3) |
+| Sticky "Discuss Your Project" CTA | Header button, always present | Compact Enquire button in the header, every page (fixed bottom bar removed 2026-12-08: it covered content) |
 | Header nav | Dropdowns | Full-screen portal nav (existing pattern, keep) |
 
 ## 17. Performance

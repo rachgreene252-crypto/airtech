@@ -32,27 +32,28 @@ export function ValuesShowcase({ values }: { values: Value[] }) {
                 onFocus={() => setActive(i)}
                 onClick={() => setActive(i)}
                 aria-pressed={on}
-                className="group relative flex w-full items-baseline gap-5 overflow-hidden py-5 text-left sm:gap-8 sm:py-6"
+                className="group relative flex w-full items-baseline gap-5 overflow-hidden py-5 text-left max-sm:pb-2 sm:gap-8 sm:py-6"
               >
                 <span
                   aria-hidden="true"
                   className={cn(
-                    "absolute inset-0 origin-left bg-(--color-brand-blue) transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
+                    // Phones list every value open, so no "selected" fill there.
+                    "absolute inset-0 origin-left bg-(--color-brand-blue) transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] max-sm:hidden",
                     on ? "scale-x-100" : "scale-x-0"
                   )}
                 />
                 <span
                   className={cn(
                     "relative w-8 shrink-0 pl-1 font-mono text-[0.75rem] tracking-[0.14em] transition-colors duration-300 sm:pl-3",
-                    on ? "text-white" : "text-(--color-brand-blue)"
+                    on ? "text-white max-sm:text-(--color-brand-blue)" : "text-(--color-brand-blue)"
                   )}
                 >
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <span
                   className={cn(
-                    "relative font-display text-[1.75rem] leading-[1.05] font-semibold tracking-[-0.025em] transition-all duration-500 sm:text-[2.5rem] lg:text-[3.25rem]",
-                    on ? "translate-x-2 text-white" : "text-(--color-ink) group-hover:text-(--color-brand-blue)"
+                    "relative font-display text-[1.5rem] leading-[1.05] font-semibold tracking-[-0.025em] transition-all duration-500 sm:text-[2.5rem] lg:text-[3.25rem]",
+                    on ? "translate-x-2 text-white max-sm:translate-x-0 max-sm:text-(--color-ink)" : "text-(--color-ink) group-hover:text-(--color-brand-blue)"
                   )}
                 >
                   {value.title}
@@ -60,15 +61,16 @@ export function ValuesShowcase({ values }: { values: Value[] }) {
                 <span
                   aria-hidden="true"
                   className={cn(
-                    "relative ml-auto pr-4 text-2xl transition-all duration-500",
+                    "relative ml-auto pr-4 text-2xl transition-all duration-500 max-sm:hidden",
                     on ? "translate-x-0 text-white opacity-100" : "-translate-x-3 opacity-0"
                   )}
                 >
                   &rarr;
                 </span>
               </button>
-              {/* Phones: the line sits under its row. */}
-              <p className={cn("pb-5 pl-14 text-small leading-relaxed text-(--color-steel) lg:hidden", on ? "block" : "hidden")}>
+              {/* Phones: every value's line is shown under its row (one at a
+                  time hid five of six); tablets: the selected one. */}
+              <p className={cn("pb-5 pl-14 text-small leading-relaxed text-(--color-steel) lg:hidden", on ? "block" : "hidden max-sm:block")}>
                 {value.body}
               </p>
             </li>

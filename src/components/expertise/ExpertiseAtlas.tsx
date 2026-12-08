@@ -9,6 +9,11 @@ import { BuildingModel } from "@/components/engineering/BuildingModel";
 import { SYSTEM_COLOR, SYSTEM_TEXT_COLOR, SYSTEM_SHORT, type SystemSlug } from "@/components/engineering/model";
 import { cn } from "@/lib/cn";
 
+
+/** A list row from sm up; a chip on phones. */
+const CHIP_DD =
+  "border-b border-(--color-line) py-2.5 text-body text-(--color-ink-soft) max-sm:rounded-full max-sm:border max-sm:bg-(--color-paper-raised) max-sm:px-3 max-sm:py-1 max-sm:text-sm";
+
 export interface AtlasDiscipline {
   slug: SystemSlug;
   name: string;
@@ -55,10 +60,12 @@ export function ExpertiseAtlas({ disciplines }: { disciplines: AtlasDiscipline[]
       {/* Discipline bar: navigation + progress */}
       <nav
         aria-label="Disciplines on this page"
-        className="sticky top-[4.5rem] z-20 border-y border-(--color-line) bg-(--color-paper)/95 backdrop-blur-sm"
+        // Phones: all six visible as a grid, not pinned (a sideways strip cut
+        // off "Fire protection" and covered the content while scrolling).
+        className="z-20 border-y border-(--color-line) bg-(--color-paper)/95 max-sm:static sm:sticky sm:top-[4.5rem] sm:backdrop-blur-sm"
       >
         <Container>
-          <ol className="-mx-5 flex overflow-x-auto px-5 [scrollbar-width:none] sm:-mx-8 sm:px-8 lg:mx-0 lg:grid lg:grid-cols-6 lg:px-0">
+          <ol className="grid grid-cols-3 sm:-mx-8 sm:flex sm:overflow-x-auto sm:px-8 sm:[scrollbar-width:none] lg:mx-0 lg:grid lg:grid-cols-6 lg:px-0">
             {disciplines.map((d, i) => {
               const on = i === active;
               return (
@@ -66,17 +73,18 @@ export function ExpertiseAtlas({ disciplines }: { disciplines: AtlasDiscipline[]
                   <a
                     href={`#${d.slug}`}
                     aria-current={on ? "true" : undefined}
-                    className="group relative flex min-h-14 items-center gap-2.5 px-3 text-sm font-medium lg:px-0"
+                    className="group relative flex min-h-12 items-center gap-2 px-1 text-sm font-medium sm:min-h-14 sm:gap-2.5 sm:px-3 lg:px-0"
                   >
                     <span
                       aria-hidden="true"
                       className="absolute inset-x-3 bottom-0 h-[3px] origin-left transition-transform duration-500 lg:inset-x-0 lg:right-4"
                       style={{ background: SYSTEM_COLOR[d.slug], transform: on ? "scaleX(1)" : "scaleX(0)" }}
                     />
-                    <span className="font-mono text-[0.75rem] font-semibold tracking-[0.08em]" style={{ color: SYSTEM_TEXT_COLOR[d.slug] }}>
+                    <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full sm:hidden" style={{ background: SYSTEM_COLOR[d.slug] }} />
+                    <span className="font-mono text-[0.75rem] font-semibold tracking-[0.08em] max-sm:hidden" style={{ color: SYSTEM_TEXT_COLOR[d.slug] }}>
                       {d.code}
                     </span>
-                    <span className={cn("whitespace-nowrap transition-colors", on ? "text-(--color-ink)" : "text-(--color-steel) group-hover:text-(--color-ink)")}>
+                    <span className={cn("leading-tight transition-colors sm:whitespace-nowrap", on ? "text-(--color-ink)" : "text-(--color-steel) group-hover:text-(--color-ink)")}>
                       {SYSTEM_SHORT[d.slug]}
                     </span>
                   </a>
@@ -99,7 +107,7 @@ export function ExpertiseAtlas({ disciplines }: { disciplines: AtlasDiscipline[]
                   refs.current[i] = el;
                 }}
                 aria-labelledby={`${d.slug}-title`}
-                className="scroll-mt-36 border-t border-(--color-line-strong) py-12 first:border-t-0 first:pt-0 sm:py-16"
+                className="scroll-mt-20 border-t sm:scroll-mt-36 border-(--color-line-strong) py-12 first:border-t-0 first:pt-0 sm:py-16"
               >
                 <div className="flex items-baseline gap-4">
                   <span
@@ -130,23 +138,24 @@ export function ExpertiseAtlas({ disciplines }: { disciplines: AtlasDiscipline[]
                   </figure>
                 )}
 
-                <dl className="mt-8 grid gap-8 sm:grid-cols-2">
-                  <div>
-                    <dt className="border-b-2 pb-2 font-mono text-[0.75rem] font-medium uppercase tracking-[0.16em] text-(--color-ink)" style={{ borderColor: SYSTEM_COLOR[d.slug] }}>
+                {/* Phones: both lists as wrapping chips (as rows they ran ~2 screens per discipline). */}
+                <dl className="mt-8 grid gap-6 sm:grid-cols-2 sm:gap-8">
+                  <div className="max-sm:flex max-sm:flex-wrap max-sm:gap-2">
+                    <dt className="border-b-2 pb-2 max-sm:mb-1 max-sm:w-full font-mono text-[0.75rem] font-medium uppercase tracking-[0.16em] text-(--color-ink)" style={{ borderColor: SYSTEM_COLOR[d.slug] }}>
                       Systems
                     </dt>
                     {d.systems.map((s) => (
-                      <dd key={s} className="border-b border-(--color-line) py-2.5 text-body text-(--color-ink-soft)">
+                      <dd key={s} className={CHIP_DD}>
                         {s}
                       </dd>
                     ))}
                   </div>
-                  <div>
-                    <dt className="border-b-2 border-(--color-line-strong) pb-2 font-mono text-[0.75rem] font-medium uppercase tracking-[0.16em] text-(--color-ink)">
+                  <div className="max-sm:flex max-sm:flex-wrap max-sm:gap-2">
+                    <dt className="border-b-2 border-(--color-line-strong) pb-2 max-sm:mb-1 max-sm:w-full font-mono text-[0.75rem] font-medium uppercase tracking-[0.16em] text-(--color-ink)">
                       Typical applications
                     </dt>
                     {d.applications.map((a) => (
-                      <dd key={a} className="border-b border-(--color-line) py-2.5 text-body text-(--color-ink-soft)">
+                      <dd key={a} className={CHIP_DD}>
                         {a}
                       </dd>
                     ))}

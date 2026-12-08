@@ -41,7 +41,7 @@ export function AnniversaryParallax() {
       <p
         data-line
         aria-hidden="true"
-        className="pointer-events-none whitespace-nowrap font-display text-[16vw] leading-none font-bold tracking-[-0.05em] text-transparent [-webkit-text-stroke:1.5px_rgba(0,142,209,0.28)]"
+        className="pointer-events-none whitespace-nowrap font-display text-[16vw] leading-none font-bold max-md:hidden tracking-[-0.05em] text-transparent [-webkit-text-stroke:1.5px_rgba(0,142,209,0.28)]"
       >
         Reliability Matters · Reliability Matters
       </p>

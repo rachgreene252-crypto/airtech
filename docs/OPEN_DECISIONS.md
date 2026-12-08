@@ -12,9 +12,7 @@ Business/content decisions that cannot be invented and require Airtech managemen
 
 **Conflict:** Client questionnaire (10 Aug 2026) states `+977-1-4219999 / 4101605`. The 2025 brochure footer states `977 1 5319999 / 5322776 / 5352599`.
 
-**Status:** Unresolved. Do not publish either number as the primary listed contact.
-
-**Interim approach:** The site surfaces email (`info@airtech.com.np`) and the progressive enquiry form as primary contact paths. A phone field exists in Site Settings (CMS) as an empty/draft field so it can be filled the moment management confirms — no code change required.
+**Status:** Resolved 2026-12-08. The client confirmed **+977-1-5319999** (the brochure number) as the published head-office number. It is set once in `src/content/site-settings.ts` and used sitewide (header, footer, contact page, structured data, error messages).
 
 ---
 

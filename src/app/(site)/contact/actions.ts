@@ -15,7 +15,7 @@ export interface SubmitEnquiryResult {
 }
 
 const FALLBACK_ERROR =
-  "We couldn't send your enquiry just now. Please email info@airtech.com.np or call +977-1-4219999 and we'll pick it up from there.";
+  "We couldn't send your enquiry just now. Please email info@airtech.com.np or call +977-1-5319999 and we'll pick it up from there.";
 
 /**
  * Validates a project enquiry and hands it to src/lib/enquiry-delivery.ts,

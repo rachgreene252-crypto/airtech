@@ -25,6 +25,10 @@ export type HeroStat = { value: string; label: string };
  *
  * Phones and reduced-motion visitors get the finished state directly (the
  * motion-safe / md variants below), with no pinned scroll.
+ *
+ * 2026-12-08 phone redesign: on phones the photo is a band at the top and the
+ * headline, buttons and numbers sit below it on paper, in ink. Laid over a
+ * crowd of blue shirts, the white/blue headline was hard to read.
  */
 export function CompanyHero({ stats, careersHref }: { stats: HeroStat[]; careersHref: Route }) {
   const ref = useRef<HTMLElement>(null);
@@ -49,21 +53,21 @@ export function CompanyHero({ stats, careersHref }: { stats: HeroStat[]; careers
 
   return (
     <section ref={ref} className="relative bg-(--color-paper) md:motion-safe:h-[250vh]">
-      <div className="relative flex min-h-[calc(100svh-4.5rem)] flex-col overflow-hidden md:h-[calc(100svh-4.5rem)] md:min-h-[600px] md:motion-safe:sticky md:motion-safe:top-18">
-        <div data-photo className="absolute inset-0 will-change-transform">
+      <div className="relative flex flex-col overflow-hidden md:h-[calc(100svh-4.5rem)] md:min-h-[600px] md:motion-safe:sticky md:motion-safe:top-18">
+        <div data-photo className="relative aspect-[4/3] will-change-transform md:absolute md:inset-0 md:aspect-auto">
           <Image
             src="/images/team/anniversary-team.jpg"
             alt="The Airtech team gathered for the company's 25th anniversary"
             fill
             priority
-            sizes="(max-width: 767px) 250vw, 100vw"
+            sizes="100vw"
             className="object-cover object-[center_60%]"
           />
         </div>
         <div
           data-shade
           aria-hidden="true"
-          className="absolute inset-0 bg-[linear-gradient(180deg,rgba(12,16,20,0.05)_0%,rgba(12,16,20,0.3)_35%,rgba(12,16,20,0.62)_70%,rgba(12,16,20,0.5)_100%)] md:bg-[linear-gradient(180deg,rgba(12,16,20,0)_35%,rgba(12,16,20,0.4)_100%),linear-gradient(90deg,rgba(12,16,20,0.55)_0%,rgba(12,16,20,0.25)_45%,rgba(12,16,20,0)_72%)] md:motion-safe:opacity-0"
+          className="absolute inset-0 max-md:hidden md:bg-[linear-gradient(180deg,rgba(12,16,20,0)_35%,rgba(12,16,20,0.4)_100%),linear-gradient(90deg,rgba(12,16,20,0.55)_0%,rgba(12,16,20,0.25)_45%,rgba(12,16,20,0)_72%)] md:motion-safe:opacity-0"
         />
 
         {/* The paper sheet with the "25" window (desktop, motion only). */}
@@ -97,27 +101,28 @@ export function CompanyHero({ stats, careersHref }: { stats: HeroStat[]; careers
         </div>
 
         <div data-content className="relative flex flex-1 flex-col md:motion-safe:opacity-0">
-        <Container className="flex flex-1 flex-col justify-end pt-48 pb-10 sm:pb-14 md:pt-0">
-          <p className="flex items-center gap-3 font-mono text-[0.75rem] font-medium uppercase tracking-[0.22em] text-white/85">
-            <span aria-hidden="true" className="h-px w-8 bg-(--color-brand-blue-soft)" />
+        <Container className="flex flex-1 flex-col justify-end pt-7 pb-10 sm:pb-14 md:pt-0">
+          <p className="flex items-center gap-3 font-mono text-[0.75rem] font-medium uppercase tracking-[0.22em] text-(--color-brand-blue) md:text-white/85">
+            <span aria-hidden="true" className="h-px w-8 bg-(--color-brand-blue-vivid) md:bg-(--color-brand-blue-soft)" />
             About Airtech · Est. 2000
           </p>
-          <h1 className="mt-5 max-w-[18ch] font-display text-[2.5rem] leading-[1.02] font-semibold tracking-[-0.03em] text-balance text-white [text-shadow:0_2px_28px_rgba(0,0,0,0.3)] sm:text-[3.5rem] lg:text-[4.5rem]">
-            Built around one idea: <span className="text-(--color-brand-blue-soft)">reliability matters.</span>
+          <h1 className="mt-4 max-w-[18ch] font-display text-[2.25rem] leading-[1.04] font-semibold tracking-[-0.03em] text-balance text-(--color-ink) sm:text-[3.5rem] md:mt-5 md:text-white md:[text-shadow:0_2px_28px_rgba(0,0,0,0.3)] lg:text-[4.5rem]">
+            Built around one idea: <span className="text-(--color-brand-blue) md:text-(--color-brand-blue-soft)">reliability matters.</span>
           </h1>
-          <div className="mt-7 flex flex-wrap items-center gap-4">
-            <ButtonLink href={"#story" as Route} size="lg">
+          <div className="mt-6 grid grid-cols-2 gap-2.5 sm:mt-7 sm:flex sm:flex-wrap sm:items-center sm:gap-4">
+            <ButtonLink href={"#story" as Route} size="lg" className="max-sm:px-4">
               Our story
             </ButtonLink>
             <Link
               href={careersHref}
-              className="inline-flex items-center gap-2 rounded-full border border-white/45 px-7 py-3.5 text-base font-medium text-white transition-all duration-200 hover:-translate-y-0.5 hover:border-white hover:bg-white hover:text-(--color-ink)"
+              className="inline-flex items-center justify-center gap-2 rounded-full border border-(--color-line-strong) px-4 py-3.5 text-base font-medium text-(--color-ink) transition-all duration-200 hover:-translate-y-0.5 sm:px-7 md:border-white/45 md:text-white md:hover:border-white md:hover:bg-white md:hover:text-(--color-ink)"
             >
-              Careers at Airtech <span aria-hidden="true">&rarr;</span>
+              <span className="sm:hidden">Careers</span>
+              <span className="max-sm:hidden">Careers at Airtech</span> <span aria-hidden="true">&rarr;</span>
             </Link>
           </div>
           {/* 2026-11-19: the numbers sit on a light paper band, not navy (client: no dark blue blocks). */}
-          <dl className="mt-10 grid grid-cols-2 gap-x-5 gap-y-6 rounded-[4px] border border-white/60 bg-(--color-paper)/95 px-5 py-6 shadow-[0_18px_40px_-24px_rgba(12,16,20,0.45)] backdrop-blur-sm sm:grid-cols-4 sm:px-8">
+          <dl className="mt-8 grid grid-cols-2 gap-x-5 gap-y-6 rounded-[4px] border border-(--color-line) bg-(--color-paper)/95 px-5 py-6 sm:grid-cols-4 sm:px-8 md:mt-10 md:border-white/60 md:shadow-[0_18px_40px_-24px_rgba(12,16,20,0.45)] md:backdrop-blur-sm">
             {stats.map((s) => (
               <div key={s.label} data-stat className="flex flex-col-reverse justify-end border-l-2 border-(--color-brand-blue-vivid) pl-4">
                 <dt className="mt-2 font-mono text-[0.75rem] uppercase tracking-[0.16em] text-(--color-brand-blue)">{s.label}</dt>

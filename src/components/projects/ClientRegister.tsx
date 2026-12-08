@@ -114,7 +114,7 @@ export function ClientRegister({ initialSector = "" }: { initialSector?: string 
         <div
           role="group"
           aria-label="Client sectors"
-          className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0"
+          className="flex flex-wrap gap-2 pb-1"
         >
           {clientGroups.map((g) => {
             const active = !results && g.industrySlug === sector;

@@ -88,11 +88,11 @@ export default function CompanyPage() {
       <CompanyHero stats={stats} careersHref={"/company/careers" as Route} />
 
       {/* 2 — Who we are: a statement that lights up as it scrolls. */}
-      <section id="story" className="scroll-mt-24 py-24 sm:py-28 lg:py-36">
+      <section id="story" className="scroll-mt-24 py-14 sm:py-28 lg:py-36">
         <Container>
           <p className="font-mono text-[0.75rem] font-medium uppercase tracking-[0.22em] text-(--color-brand-blue)">Who we are</p>
           <ScrollWords
-            className="mt-6 max-w-[30ch] font-display text-[2rem] leading-[1.12] font-semibold tracking-[-0.025em] text-(--color-ink) sm:text-[2.75rem] lg:text-[3.75rem]"
+            className="mt-5 max-w-[30ch] font-display text-[1.625rem] leading-[1.18] font-semibold sm:mt-6 sm:leading-[1.12] tracking-[-0.025em] text-(--color-ink) sm:text-[2.75rem] lg:text-[3.75rem]"
             parts={[
               "Since 2000, Airtech has grown from an",
               { text: "HVAC specialist", className: "text-(--color-brand-blue)" },
@@ -200,8 +200,8 @@ export default function CompanyPage() {
               <h2 className="mt-4 font-display text-display-l font-semibold leading-[1.04] text-balance text-(--color-ink)">Our core values.</h2>
             </div>
             <p className="max-w-md text-body leading-relaxed text-(--color-steel) lg:justify-self-end">
-              Select a value to see it. These shape how Airtech engineers, installs and supports
-              every building it works on.
+              <span className="max-sm:hidden">Select a value to see it. </span>These shape how Airtech
+              engineers, installs and supports every building it works on.
             </p>
           </div>
           <ValuesShowcase values={coreValues} />

@@ -170,8 +170,9 @@ export function IndustryExplorer({
         </div>
 
         {/* Control bar: the industry dropdown plus previous / next, pinned
-            under the header while the visitor scrolls the results. */}
-        <div className="sticky top-[4.5rem] z-20 -mx-5 mt-10 border-y border-(--color-line-strong) bg-(--color-paper-raised)/95 px-5 py-4 backdrop-blur-sm sm:-mx-8 sm:px-8 lg:mx-0 lg:mt-14 lg:px-0">
+            under the header while the visitor scrolls the results. Not
+            pinned on phones: there it covered the project titles below. */}
+        <div className="z-20 -mx-5 mt-8 border-y max-sm:static sm:sticky sm:top-[4.5rem] sm:mt-10 border-(--color-line-strong) bg-(--color-paper-raised)/95 px-5 py-4 backdrop-blur-sm sm:-mx-8 sm:px-8 lg:mx-0 lg:mt-14 lg:px-0">
           <div className="flex items-end justify-between gap-4">
             <IndustrySelect options={options} value={sector} onChange={choose} />
             <div className="flex shrink-0 gap-2 pb-1">
@@ -197,7 +198,7 @@ export function IndustryExplorer({
 
         <div className="mt-8">
           {/* Selected sector */}
-          <div ref={panelRef} id="explore-panel" aria-live="polite" className="min-w-0 scroll-mt-48">
+          <div ref={panelRef} id="explore-panel" aria-live="polite" className="min-w-0 scroll-mt-20 sm:scroll-mt-48">
             <AnimatePresence mode="wait" initial={false}>
               <motion.div
                 key={sector}

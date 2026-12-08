@@ -5,6 +5,7 @@ import Link from "next/link";
 import type { Route } from "next";
 import { AnimatePresence, motion, useInView } from "framer-motion";
 import { useReducedMotionSafe } from "@/components/motion/useReducedMotionSafe";
+import { usePhone } from "@/components/motion/usePhone";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
 import { BuildingModel, SYSTEM_SHORT } from "@/components/engineering/BuildingModel";
@@ -32,8 +33,12 @@ export function TheBuilding() {
   const reduce = useReducedMotionSafe();
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { amount: 0.35 });
+  const phone = usePhone();
 
-  const cycling = !reduce && inView && !selected && !preview && !exploded;
+  // Not on phones: there the list sits under the drawing, so each step
+  // opened and closed rows (changing the page height) while the visitor
+  // was scrolling past. HVAC stays open; tap any system to open it.
+  const cycling = !reduce && !phone && inView && !selected && !preview && !exploded;
   const focus = preview ?? selected ?? (reduce || exploded ? null : auto);
   const service = focus ? getServiceBySlug(focus) : null;
 
@@ -51,7 +56,7 @@ export function TheBuilding() {
   };
 
   return (
-    <section id="what-we-engineer" className="relative bg-site-texture py-16 sm:py-20 lg:py-24">
+    <section id="what-we-engineer" className="relative bg-site-texture py-14 sm:py-20 lg:py-24">
       <Container>
         <Reveal>
           <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-end">
@@ -72,7 +77,7 @@ export function TheBuilding() {
 
         <div
           ref={ref}
-          className="mt-10 overflow-hidden rounded-[6px] border border-(--color-line-strong) bg-(--color-paper) shadow-[0_30px_60px_-40px_rgba(0,60,100,0.35)]"
+          className="mt-8 overflow-hidden rounded-[6px] border sm:mt-10 border-(--color-line-strong) bg-(--color-paper) shadow-[0_30px_60px_-40px_rgba(0,60,100,0.35)]"
         >
           <div className="grid lg:grid-cols-[minmax(0,23rem)_minmax(0,1fr)]">
             {/* System index */}
@@ -183,7 +188,7 @@ export function TheBuilding() {
                 transition: "background 600ms ease",
               }}
             >
-              <div className="relative h-[21rem] px-3 pt-4 sm:h-[30rem] lg:h-[36rem] lg:px-6 lg:pt-6">
+              <div className="relative h-[19rem] px-3 pt-4 sm:h-[30rem] lg:h-[36rem] lg:px-6 lg:pt-6">
                 <BuildingModel
                   className="h-full w-full"
                   title="Axonometric drawing of a typical building showing where Airtech's six systems run, each in its own colour: HVAC, electrical, public health engineering (PHE), fire protection, ELV and BMS"
@@ -231,7 +236,8 @@ export function TheBuilding() {
               </div>
 
               {/* Legend doubles as a second way to pick a system. */}
-              <div className="mt-auto flex flex-wrap items-center gap-x-4 border-t border-(--color-line) px-5 py-1">
+              {/* Phones: hidden, the system list right below does the same job. */}
+              <div className="mt-auto flex flex-wrap items-center gap-x-4 border-t border-(--color-line) px-5 py-1 max-md:hidden">
                 {SYSTEM_ORDER.map((slug) => (
                   <button
                     key={slug}

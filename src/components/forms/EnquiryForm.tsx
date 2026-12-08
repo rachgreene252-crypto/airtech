@@ -142,11 +142,11 @@ export function EnquiryForm({ industries, initialIntent = [] }: { industries: In
         if (result.ok) {
           goToStep(4);
         } else {
-          setSubmitError(result.error ?? "Something went wrong. Please try again, email info@airtech.com.np or call +977-1-4219999.");
+          setSubmitError(result.error ?? "Something went wrong. Please try again, email info@airtech.com.np or call +977-1-5319999.");
         }
       } catch {
         // Network failure or a rejected request: keep what they typed.
-        setSubmitError("We couldn't send your enquiry just now. Please try again, email info@airtech.com.np or call +977-1-4219999.");
+        setSubmitError("We couldn't send your enquiry just now. Please try again, email info@airtech.com.np or call +977-1-5319999.");
       }
     });
   }
