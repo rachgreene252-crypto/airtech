@@ -15,15 +15,33 @@ the `airtech` user as a systemd **user** service. No root is needed to deploy.
 
 ## Deploy a new version
 
-From your computer:
+**Automatic:** merge or push to `main` on GitHub. The server checks GitHub
+every 2 minutes (`airtech-autodeploy.timer`) and deploys any new commit, so
+it is live about 5 minutes after the push. GitHub holds no key or password
+for the server: the server only pulls from the public repository. A commit
+that fails to build is skipped (the live version stays up) until a newer
+commit lands on `main`.
+
+```bash
+ssh airtech-vps 'journalctl --user -u airtech-autodeploy -n 50 --no-pager'  # what it did
+ssh airtech-vps 'cat /srv/airtech/current/REVISION'                         # live commit
+ssh airtech-vps 'systemctl --user stop airtech-autodeploy.timer'            # pause
+ssh airtech-vps 'systemctl --user start airtech-autodeploy.timer'           # resume
+```
+
+**By hand** (for example to try a branch: pause the timer first, or it puts
+`main` back within minutes):
 
 ```bash
 ssh airtech-vps 'bash /srv/airtech/repo/deploy/deploy.sh'          # latest main
 ssh airtech-vps 'bash /srv/airtech/repo/deploy/deploy.sh <branch>' # anything else
 ```
 
-It builds next to the live version, switches over, checks the site answers
-and rolls back on its own if it doesn't. Takes about 2–3 minutes.
+Either way it builds next to the live version, switches over, checks the
+site answers and rolls back on its own if it doesn't. Only one deploy runs
+at a time. Takes about 3–5 minutes.
+
+Pushing to `main` also deploys the Vercel copy (airtech-three.vercel.app).
 
 ## Change settings (email for enquiries, etc.)
 
@@ -54,6 +72,7 @@ ssh airtech-vps 'sudo tail -f /var/log/nginx/error.log'
 3. As root: `ssh -t airtech-vps 'sudo bash ~/airtech-deploy/server-setup.sh'`
    (nginx, Node.js, firewall, fail2ban, swap, HTTPS timer)
 4. As the deploy user: `ssh airtech-vps 'bash ~/airtech-deploy/bootstrap.sh'`
+   (first deploy, the website service and the auto-deploy timer)
 
 ## Domain and HTTPS
 

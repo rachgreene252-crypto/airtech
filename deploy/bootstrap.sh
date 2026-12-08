@@ -47,8 +47,9 @@ EOF
 fi
 
 mkdir -p ~/.config/systemd/user
-cp "$APP/repo/deploy/airtech.service" ~/.config/systemd/user/airtech.service 2>/dev/null \
-  || git -C "$APP/repo" show "origin/$REF:deploy/airtech.service" > ~/.config/systemd/user/airtech.service
+for unit in airtech.service airtech-autodeploy.service airtech-autodeploy.timer; do
+  git -C "$APP/repo" show "origin/$REF:deploy/$unit" > ~/.config/systemd/user/$unit
+done
 systemctl --user daemon-reload
 systemctl --user enable airtech >/dev/null
 
@@ -56,3 +57,7 @@ systemctl --user enable airtech >/dev/null
 # deploy files are on main.
 git -C "$APP/repo" show "$(git -C "$APP/repo" rev-parse --verify "origin/$REF^{commit}" 2>/dev/null || echo "$REF"):deploy/deploy.sh" > "$APP/shared/deploy.sh"
 bash "$APP/shared/deploy.sh" "$REF"
+
+# From now on, every new commit on main deploys itself within a few minutes.
+systemctl --user enable --now airtech-autodeploy.timer >/dev/null
+echo "Auto-deploy on: new commits on main go live within a few minutes."
