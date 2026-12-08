@@ -8,8 +8,13 @@ type Part = string | { text: string; className?: string };
 
 /**
  * A statement that lights up word by word as it scrolls through the
- * viewport. Words start dim (`dimClass`) and brighten in reading order,
- * scrubbed to scroll. Without motion they are simply at full strength.
+ * viewport. Words start dim and brighten in reading order, scrubbed to
+ * scroll. Without motion they are simply at full strength.
+ *
+ * The dimming is only set up once the visitor starts scrolling, and only
+ * while the statement is still below the fold, so the dim state is never
+ * seen appearing. A visitor who doesn't scroll (or a screen reader, or an
+ * automated contrast check) gets the text at full strength.
  */
 export function ScrollWords({
   parts,
@@ -27,17 +32,32 @@ export function ScrollWords({
   const ref = useRef<HTMLElement>(null);
 
   useScrollGsap(ref, (gsap) => {
-    const words = gsap.utils.toArray<HTMLElement>(ref.current!.querySelectorAll("[data-w]"));
-    gsap.fromTo(
-      words,
-      { opacity: dimOpacity },
-      {
-        opacity: 1,
-        ease: "none",
-        stagger: 0.08,
-        scrollTrigger: { trigger: ref.current, start: "top 82%", end: "bottom 42%", scrub: 0.4 },
-      }
-    );
+    const el = ref.current!;
+    const words = gsap.utils.toArray<HTMLElement>(el.querySelectorAll("[data-w]"));
+    let tween: ReturnType<typeof gsap.fromTo> | undefined;
+    const arm = () => {
+      window.removeEventListener("scroll", arm);
+      // Already in view when scrolling starts: leave it lit.
+      if (el.getBoundingClientRect().top < window.innerHeight) return;
+      tween = gsap.fromTo(
+        words,
+        { opacity: dimOpacity },
+        {
+          opacity: 1,
+          ease: "none",
+          stagger: 0.08,
+          scrollTrigger: { trigger: el, start: "top 82%", end: "bottom 42%", scrub: 0.4 },
+        }
+      );
+    };
+    window.addEventListener("scroll", arm, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", arm);
+      // Created outside the matchMedia context, so undone here.
+      tween?.scrollTrigger?.kill();
+      tween?.kill();
+      gsap.set(words, { clearProps: "opacity" });
+    };
   }, 0);
 
   let i = 0;

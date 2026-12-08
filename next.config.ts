@@ -7,6 +7,8 @@ import type { NextConfig } from "next";
  */
 const LEGACY_REDIRECTS: Array<[string, string]> = [
   ["/index.php", "/"],
+  ["/index.html", "/"],
+  ["/index-2.html", "/"],
   ["/about.php", "/company"],
   ["/careers.php", "/company/careers"],
   ["/contact_us.php", "/contact"],

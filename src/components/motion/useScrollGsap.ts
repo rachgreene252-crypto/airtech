@@ -4,7 +4,8 @@ import { useEffect, type RefObject } from "react";
 import type { gsap as GsapType } from "gsap";
 import type { ScrollTrigger as ScrollTriggerType } from "gsap/ScrollTrigger";
 
-type Setup = (gsap: typeof GsapType, ScrollTrigger: typeof ScrollTriggerType) => void;
+/** May return a cleanup, run when the effect is reverted (unmount, or the media query stops matching). */
+type Setup = (gsap: typeof GsapType, ScrollTrigger: typeof ScrollTriggerType) => void | (() => void);
 
 /**
  * Lazy-loads GSAP + ScrollTrigger and runs `setup` inside a matchMedia scope
@@ -23,9 +24,9 @@ export function useScrollGsap(scope: RefObject<HTMLElement | null>, setup: Setup
       if (cancelled || !scope.current) return;
       gsap.registerPlugin(ScrollTrigger);
       const mm = gsap.matchMedia(scope.current);
-      mm.add(`(min-width: ${minWidth}px) and (prefers-reduced-motion: no-preference)`, () => {
-        setup(gsap, ScrollTrigger);
-      });
+      mm.add(`(min-width: ${minWidth}px) and (prefers-reduced-motion: no-preference)`, () =>
+        setup(gsap, ScrollTrigger)
+      );
       revert = () => mm.revert();
       ScrollTrigger.refresh();
     })();
