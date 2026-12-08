@@ -16,11 +16,12 @@ fi
 
 # Ask the domain's own nameservers, so this goes ahead within minutes of the
 # DNS change instead of waiting out public resolvers' caches (TTL 1 hour).
-nameservers="$(dig +short NS "$DOMAIN" @1.1.1.1 | sed 's/\.$//')"
+# (The system resolver: this host can't reach public resolvers like 1.1.1.1.)
+nameservers="$(dig +short NS "$DOMAIN" 2>/dev/null | sed 's/\.$//' || true)"
 [ -n "$nameservers" ] || { echo "Waiting for DNS: no nameservers found for $DOMAIN"; exit 0; }
 for ns in $nameservers; do
   for name in "$DOMAIN" "www.$DOMAIN"; do
-    got="$(dig +short A "$name" @"$ns" | tail -n1)"
+    got="$(dig +short A "$name" @"$ns" 2>/dev/null | tail -n1 || true)"
     if [ "$got" != "$SERVER_IP" ]; then
       echo "Waiting for DNS: $name -> ${got:-none} at $ns (want $SERVER_IP)"; exit 0
     fi
