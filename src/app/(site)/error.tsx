@@ -14,7 +14,7 @@ export default function SiteError({ reset }: { error: Error & { digest?: string 
           Please try again. If the problem continues, email{" "}
           <a href="mailto:info@airtech.com.np" className="text-(--color-brand-blue) underline-offset-2 hover:underline">info@airtech.com.np</a>{" "}
           or call{" "}
-          <a href="tel:+97714219999" className="text-(--color-brand-blue) underline-offset-2 hover:underline">+977-1-4219999</a>.
+          <a href="tel:+97715319999" className="text-(--color-brand-blue) underline-offset-2 hover:underline">+977-1-5319999</a>.
         </p>
         <div className="mt-9">
           <Button onClick={() => reset()}>Try again</Button>

@@ -58,7 +58,7 @@ export function ScrollWords({
       tween?.kill();
       gsap.set(words, { clearProps: "opacity" });
     };
-  }, 0);
+  }, 768); // phones: always full strength (faded words read as "hidden")
 
   let i = 0;
   const words = parts.flatMap((p, pi) => {

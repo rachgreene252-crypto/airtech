@@ -9,7 +9,7 @@ import { Offices } from "@/components/layout/Offices";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Contact Airtech's Kathmandu head office (+977-1-4219999) or Kolkata office for a new project, an AMC or a service request, or to apply for a job.",
+    "Contact Airtech's Kathmandu head office (+977-1-5319999) or Kolkata office for a new project, an AMC or a service request, or to apply for a job.",
 };
 
 const EMAILS = [

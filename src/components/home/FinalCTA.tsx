@@ -12,7 +12,7 @@ import { Offices } from "@/components/layout/Offices";
  */
 export function FinalCTA() {
   return (
-    <section aria-labelledby="cta-heading" className="relative bg-site-texture py-20 sm:py-28">
+    <section aria-labelledby="cta-heading" className="relative bg-site-texture py-14 sm:py-28">
       <Container>
         <div className="grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
           <Reveal className="lg:col-span-6">
@@ -25,22 +25,23 @@ export function FinalCTA() {
             >
               Let&apos;s engineer your project.
             </h2>
-            <p className="mt-6 max-w-lg text-body-l leading-relaxed text-(--color-steel)">
+            <p className="mt-4 max-w-lg text-body leading-relaxed text-(--color-steel) sm:mt-6 sm:text-body-l">
               Tell us what you&apos;re building and an engineer will get back to you.
             </p>
-            <div className="mt-9 flex flex-wrap items-center gap-5">
+            <div className="mt-7 grid grid-cols-2 gap-3 sm:mt-9 sm:flex sm:flex-wrap sm:items-center sm:gap-5">
               <ButtonLink href="/contact/project-enquiry" size="lg">
                 Enquire
               </ButtonLink>
               <Link
                 href="/contact"
-                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-(--color-line-strong) px-7 py-3.5 text-base font-medium text-(--color-ink) transition-all duration-200 hover:-translate-y-0.5 hover:border-(--color-brand-blue) hover:text-(--color-brand-blue)"
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-(--color-line-strong) px-5 py-3.5 text-base font-medium sm:px-7 text-(--color-ink) transition-all duration-200 hover:-translate-y-0.5 hover:border-(--color-brand-blue) hover:text-(--color-brand-blue)"
               >
                 Contact us
               </Link>
             </div>
           </Reveal>
-          <Reveal delay={0.1} className="lg:col-span-6">
+          {/* Phones: the footer right below lists the same offices, numbers and emails. */}
+          <Reveal delay={0.1} className="max-sm:hidden lg:col-span-6">
             <Offices />
           </Reveal>
         </div>

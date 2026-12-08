@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Container } from "@/components/ui/Container";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
-import { StickyEnquiryBar } from "@/components/ui/StickyEnquiryBar";
 import { FeaturedShowcase, FEATURED_SLUGS } from "@/components/projects/FeaturedShowcase";
 import { Suspense } from "react";
 import { IndustryExplorer, IndustryExplorerFromUrl } from "@/components/projects/IndustryExplorer";
@@ -66,7 +65,6 @@ export default function ProjectsPage() {
       </Container>
 
       <div className="lg:hidden h-[68px]" aria-hidden="true" />
-      <StickyEnquiryBar />
     </>
   );
 }

@@ -24,10 +24,11 @@ export function HeaderShell({ transparent }: { transparent: boolean }) {
         "sticky top-0 z-40 border-b transition-colors duration-300",
         transparent
           ? "border-transparent bg-gradient-to-b from-white/85 via-white/45 to-transparent"
-          : "border-(--color-line) bg-(--color-paper)/90 backdrop-blur supports-backdrop-blur:bg-(--color-paper)/75"
+          : // Phones: solid, no backdrop blur (costly to repaint on every scroll frame there).
+            "border-(--color-line) bg-(--color-paper) md:bg-(--color-paper)/90 md:backdrop-blur md:supports-backdrop-blur:bg-(--color-paper)/75"
       )}
     >
-      <Container className="flex h-18 items-center justify-between gap-4 py-3 xl:gap-6">
+      <Container className="flex h-16 items-center justify-between gap-4 py-3 sm:h-18 xl:gap-6">
         <Link href="/" className="flex items-center gap-3 shrink-0">
           <Image
             src="/images/brand/airtech-logo.png"
@@ -45,6 +46,13 @@ export function HeaderShell({ transparent }: { transparent: boolean }) {
           </span>
         </Link>
 
+        <div className="ml-auto flex items-center gap-1 lg:hidden">
+          {/* Phones and tablets: the one action, always one tap away (replaces
+              the fixed bottom bar some pages had, which covered content). */}
+          <ButtonLink href="/contact/project-enquiry" size="md" className="px-4 py-2">
+            Enquire
+          </ButtonLink>
+        </div>
         <HeaderNav items={primaryNav} />
 
         <div className="hidden lg:flex shrink-0 items-center gap-2.5">

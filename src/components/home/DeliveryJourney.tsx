@@ -95,7 +95,7 @@ export function DeliveryJourney({
       aria-labelledby="delivery-heading"
       className="relative border-t border-(--color-line) bg-white text-(--color-ink)"
     >
-      <Container className="pt-20 sm:pt-24 lg:pt-28">
+      <Container className="pt-14 sm:pt-24 lg:pt-28">
         <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
             <p className="font-mono text-[0.75rem] font-medium uppercase tracking-[0.2em] text-(--color-brand-blue)">
@@ -143,8 +143,8 @@ export function DeliveryJourney({
         </ol>
       </Container>
 
-      <Container className="pb-20 sm:pb-24 lg:pb-16">
-        <div className="mt-12 grid gap-14 lg:mt-6 lg:grid-cols-12 lg:gap-12">
+      <Container className="pb-14 sm:pb-24 lg:pb-16">
+        <div className="mt-10 grid gap-14 sm:mt-12 lg:mt-6 lg:grid-cols-12 lg:gap-12">
           {/* Pinned photograph (lg+) */}
           <div className="hidden lg:col-span-7 lg:block">
             <div className="sticky top-24 h-[calc(100svh-8rem)] max-h-[46rem] py-6">
@@ -187,29 +187,43 @@ export function DeliveryJourney({
                     refs.current[i] = el;
                   }}
                   data-stage={i}
-                  className="scroll-mt-28 border-t border-(--color-line) py-10 first:border-t-0 lg:flex lg:min-h-[64svh] lg:flex-col lg:justify-center lg:border-t-0 lg:py-0"
+                  className="relative scroll-mt-28 border-t border-(--color-line) py-10 first:border-t-0 max-sm:border-t-0 max-sm:py-0 max-sm:pb-8 max-sm:pl-12 max-sm:last:pb-2 lg:flex lg:min-h-[64svh] lg:flex-col lg:justify-center lg:border-t-0 lg:py-0"
                 >
+                  {/* Phones: a numbered timeline (the six full-width photos
+                      made this section ~7 screens long there). */}
+                  <span
+                    aria-hidden="true"
+                    className="absolute top-0 left-0 flex h-8 w-8 items-center justify-center rounded-full bg-(--color-brand-blue) font-mono text-[0.75rem] font-semibold text-white tabular-nums sm:hidden"
+                  >
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  {i < STAGES.length - 1 && (
+                    <span aria-hidden="true" className="absolute top-9 bottom-1 left-[15px] w-px bg-(--color-line-strong) sm:hidden" />
+                  )}
                   <div className={cn("transition-opacity duration-500 lg:opacity-55", on && "lg:opacity-100")}>
-                    <figure className="relative mb-6 aspect-[4/3] overflow-hidden rounded-[3px] lg:hidden">
+                    <figure className="relative mb-6 aspect-[4/3] overflow-hidden rounded-[3px] max-sm:hidden lg:hidden">
                       <Image src={s.photo.src} alt={s.photo.alt} fill sizes="(min-width: 640px) 90vw, 100vw" className="object-cover" />
                       <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent px-4 pb-3 pt-10 font-mono text-[0.75rem] uppercase tracking-[0.12em] text-white/90">
                         {s.caption}
                       </figcaption>
                     </figure>
-                    <p className="font-mono text-[0.75rem] uppercase tracking-[0.18em] text-(--color-brand-blue)">
+                    <p className="font-mono text-[0.75rem] uppercase tracking-[0.18em] text-(--color-brand-blue) max-sm:hidden">
                       Stage {String(i + 1).padStart(2, "0")}
                     </p>
-                    <h3 className="mt-3 font-display text-display-m font-semibold leading-[1.1] tracking-[-0.012em]">
+                    <h3 className="font-display text-[1.375rem] font-semibold leading-[1.15] tracking-[-0.012em] max-sm:pt-0.5 sm:mt-3 sm:text-display-m sm:leading-[1.1]">
                       {s.title}
                     </h3>
                     {step && (
                       <>
-                        <p className="mt-4 text-body-l leading-relaxed text-(--color-steel)">
+                        <p className="mt-2 text-body leading-relaxed text-(--color-steel) sm:mt-4 sm:text-body-l">
                           {step.sentence} {step.description}
                         </p>
-                        <ul className="mt-6 border-t border-(--color-line)">
+                        <ul className="mt-4 flex flex-wrap gap-2 sm:mt-6 sm:block sm:border-t sm:border-(--color-line)">
                           {step.points.map((pt) => (
-                            <li key={pt} className="flex items-center gap-3 border-b border-(--color-line) py-2.5 text-body text-(--color-ink-soft)">
+                            <li
+                              key={pt}
+                              className="flex items-center gap-2 rounded-full border border-(--color-line) bg-(--color-paper) px-3 py-1 text-sm text-(--color-ink-soft) sm:gap-3 sm:rounded-none sm:border-0 sm:border-b sm:bg-transparent sm:px-0 sm:py-2.5 sm:text-body"
+                            >
                               <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-(--color-brand-blue-vivid)" />
                               {pt}
                             </li>
@@ -220,7 +234,7 @@ export function DeliveryJourney({
                     {"href" in s && (
                       <Link
                         href={s.href}
-                        className="mt-5 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-(--color-brand-blue) hover:underline"
+                        className="mt-2 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-(--color-brand-blue) hover:underline sm:mt-5"
                       >
                         See the project <span aria-hidden="true">&rarr;</span>
                       </Link>

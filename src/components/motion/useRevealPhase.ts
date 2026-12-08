@@ -12,9 +12,16 @@ import { useReducedMotionSafe } from "./useReducedMotionSafe";
  *           into view (it is off screen, so hiding it is never seen).
  * "shown":  scrolled into view: animate in, once.
  *
- * Without JavaScript, or with reduced motion, everything simply stays visible.
+ * Without JavaScript, with reduced motion, or on a phone, everything simply
+ * stays visible. Phones (2026-12-08, "a lot of things are hidden and it is
+ * not smooth"): a quick flick scrolls content in faster than it can fade
+ * up, so it read as blank space, then a late pop-in. There, content is
+ * simply there.
  */
 export type RevealPhase = "static" | "armed" | "shown";
+
+/** Below Tailwind's `md` breakpoint. */
+const PHONE = "(max-width: 767.98px)";
 
 export function useRevealPhase(ref: RefObject<HTMLElement | null>, rootMargin = "0px 0px -80px 0px") {
   const reduce = useReducedMotionSafe();
@@ -23,6 +30,7 @@ export function useRevealPhase(ref: RefObject<HTMLElement | null>, rootMargin = 
   useEffect(() => {
     const el = ref.current;
     if (!el || reduce || typeof IntersectionObserver === "undefined") return;
+    if (window.matchMedia(PHONE).matches) return;
     let classified = false;
     const io = new IntersectionObserver(
       (entries) => {
