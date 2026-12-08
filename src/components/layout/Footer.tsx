@@ -40,6 +40,7 @@ export async function Footer() {
               alt={siteSettings.companyName}
               width={640}
               height={109}
+              sizes="165px"
               className="h-7 w-auto"
             />
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-(--color-steel)">
