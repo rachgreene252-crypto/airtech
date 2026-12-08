@@ -34,7 +34,10 @@ export function HeaderShell({ transparent }: { transparent: boolean }) {
             alt={siteSettings.companyName}
             width={640}
             height={109}
-            priority
+            // Shown 28-32px tall (165-188px wide): fetch that, not 1920px.
+            // Eager, but normal priority, so the hero photo gets the bandwidth first.
+            sizes="188px"
+            loading="eager"
             className="h-7 w-auto sm:h-8"
           />
           <span className="hidden sm:inline lg:hidden xl:inline font-mono text-[0.75rem] uppercase tracking-[0.14em] text-(--color-steel)">
