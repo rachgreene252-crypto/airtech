@@ -1,0 +1,11 @@
+# Checks GitHub every 2 minutes. Pause auto-deploys with:
+#   systemctl --user stop airtech-autodeploy.timer
+[Unit]
+Description=Airtech: check GitHub for a new version every 2 minutes
+
+[Timer]
+OnBootSec=3min
+OnUnitInactiveSec=2min
+
+[Install]
+WantedBy=timers.target
