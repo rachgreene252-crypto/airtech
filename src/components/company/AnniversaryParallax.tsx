@@ -9,10 +9,10 @@ import { useScrollGsap } from "@/components/motion/useScrollGsap";
 // photo inside its fixed frame instead of moving the frames out of line.
 const FRAME = "relative col-span-12 aspect-[4/3] overflow-hidden rounded-[4px] sm:aspect-[16/10] lg:aspect-auto lg:h-[420px]";
 const PHOTOS = [
-  { src: "/images/team/anniversary-stage.jpg", alt: "Airtech's leadership on stage under the '25 years of legacy, built together' backdrop", cls: `${FRAME} lg:col-span-8`, pos: "object-center", speed: -5 },
-  { src: "/images/team/anniversary-md-address.jpg", alt: "The Managing Director addressing the team at the anniversary", cls: `${FRAME} sm:col-span-6 lg:col-span-4`, pos: "object-[78%_center]", speed: 5 },
-  { src: "/images/team/anniversary-cake.jpg", alt: "Cutting the 25th-anniversary cake", cls: `${FRAME} sm:col-span-6 lg:col-span-4`, pos: "object-center", speed: 5 },
-  { src: "/images/team/anniversary-hall.jpg", alt: "The anniversary celebration hall", cls: `${FRAME} lg:col-span-8`, pos: "object-center", speed: -5 },
+  { src: "/images/team/anniversary-stage-original.jpg", alt: "Airtech's leadership on stage under the '25 years of legacy, built together' backdrop", cls: `${FRAME} lg:col-span-8`, pos: "object-center", speed: -5 },
+  { src: "/images/team/anniversary-md-address-original.jpg", alt: "The Managing Director addressing the team at the anniversary", cls: `${FRAME} sm:col-span-6 lg:col-span-4`, pos: "object-[78%_center]", speed: 5 },
+  { src: "/images/team/anniversary-cake-original.jpg", alt: "Cutting the 25th-anniversary cake", cls: `${FRAME} sm:col-span-6 lg:col-span-4`, pos: "object-center", speed: 5 },
+  { src: "/images/team/anniversary-hall-original.jpg", alt: "The anniversary celebration hall", cls: `${FRAME} lg:col-span-8`, pos: "object-center", speed: -5 },
 ];
 
 /**

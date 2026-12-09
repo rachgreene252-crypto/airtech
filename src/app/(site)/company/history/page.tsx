@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 
 const MILESTONE_PHOTOS: Record<string, { src: string; alt: string }> = {
-  "2025": { src: "/images/team/anniversary-stage.jpg", alt: "Airtech's leadership on stage at the 25th-anniversary celebration" },
+  "2025": { src: "/images/team/anniversary-stage-original.jpg", alt: "Airtech's leadership on stage at the 25th-anniversary celebration" },
   Today: { src: "/images/team/team-strategy-meeting.jpg", alt: "The Airtech leadership team in a strategy meeting" },
 };
 
@@ -70,7 +70,7 @@ export default function HistoryPage() {
           <div className="grid overflow-hidden rounded-[3px] border border-(--color-line) bg-(--color-paper-raised) lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
             <div className="relative aspect-[16/10] lg:aspect-auto lg:min-h-[26rem]">
               <Image
-                src="/images/team/anniversary-team.jpg"
+                src="/images/team/anniversary-team-original.jpg"
                 alt="The Airtech Industries team at the company's 25th-anniversary “Reliability Matters” celebration"
                 fill
                 sizes="(min-width: 1024px) 56vw, 100vw"

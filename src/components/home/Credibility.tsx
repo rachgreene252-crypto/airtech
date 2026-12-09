@@ -60,7 +60,7 @@ export function Credibility() {
           <div className="lg:col-span-6">
             <ClipReveal className="relative aspect-[4/3] overflow-hidden rounded-[3px] lg:aspect-auto lg:h-full lg:min-h-[28rem]">
               <Image
-                src="/images/team/anniversary-team.jpg"
+                src="/images/team/anniversary-team-original.jpg"
                 alt="The Airtech team gathered for the company's 25th anniversary"
                 fill
                 sizes="(min-width: 1024px) 48vw, 100vw"
