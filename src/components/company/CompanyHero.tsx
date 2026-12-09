@@ -56,7 +56,7 @@ export function CompanyHero({ stats, careersHref }: { stats: HeroStat[]; careers
       <div className="relative flex flex-col overflow-hidden md:h-[calc(100svh-4.5rem)] md:min-h-[600px] md:motion-safe:sticky md:motion-safe:top-18">
         <div data-photo className="relative aspect-[4/3] will-change-transform md:absolute md:inset-0 md:aspect-auto">
           <Image
-            src="/images/team/anniversary-team.jpg"
+            src="/images/team/anniversary-team-original.jpg"
             alt="The Airtech team gathered for the company's 25th anniversary"
             fill
             priority

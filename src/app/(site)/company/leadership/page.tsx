@@ -107,7 +107,7 @@ export default function LeadershipPage() {
       {/* The wider team */}
       <section className="relative isolate overflow-hidden bg-(--color-blue-deep) text-white">
         <Image
-          src="/images/team/anniversary-team.jpg"
+          src="/images/team/anniversary-team-original.jpg"
           alt="The Airtech team at the company's 25th anniversary"
           fill
           sizes="(max-width: 767px) 250vw, 100vw"
