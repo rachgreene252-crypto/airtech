@@ -18,7 +18,9 @@ import { useEffect, useRef } from "react";
  *   finished still.
  * - The finished still (next/image, rendered by CinematicHero) stays the
  *   fallback for reduced motion, Save-Data, 2G, no JavaScript, autoplay
- *   refused (e.g. iOS Low Power Mode) or a failed download. CSS in
+ *   refused (e.g. iOS Low Power Mode), a failed download, or a slow
+ *   connection (page took over 2.5 s to arrive, video not started within
+ *   4 s, or stalled for 2.5 s). CSS in
  *   globals.css swaps the two on the box's data-video attribute.
  * - Inline scripts don't run on client-side navigations, so the effect runs
  *   the same function when the visitor comes back to the homepage via a link.
@@ -27,33 +29,68 @@ const SOURCES = { phone: "/videos/hero-mep-phone.mp4", wide: "/videos/hero-mep-d
 const FIRST_FRAME = "/images/hero/first-frame.webp";
 
 // Self-contained, plain JavaScript: it is also serialised into the inline script.
-function startHeroVideo(box: HTMLElement | null, sources: { phone: string; wide: string }, firstFrame: string) {
+function startHeroVideo(
+  box: HTMLElement | null,
+  sources: { phone: string; wide: string },
+  firstFrame: string,
+  pageLoad: boolean
+) {
   if (!box) return;
+  // The page itself took over 2.5 s to arrive: the connection is too slow
+  // for the video to start cleanly, so keep the still from the outset
+  // rather than swap to the empty first frame and back.
+  if (pageLoad && performance.now() > 2500) return;
   const video = box.querySelector("video");
   if (!video || video.getAttribute("src")) return;
   const conn = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (reduced || (conn && (conn.saveData || /2g$/.test(conn.effectiveType || "")))) return;
+  let timer = 0;
+  let started = false;
+  // Back to the finished still, and stop downloading.
   const fallBack = () => {
+    window.clearTimeout(timer);
+    if (box.getAttribute("data-video") !== "on") return;
     box.removeAttribute("data-video");
     video.pause();
+    video.removeAttribute("poster");
+    video.removeAttribute("src");
+    video.load();
+  };
+  // A slow connection would leave the empty first frame up, or freeze the
+  // assembly half-built: give it 4 s to start and 2.5 s per stall, then show
+  // the finished still instead. A background tab waits until it is shown.
+  const deadline = (ms: number) => {
+    window.clearTimeout(timer);
+    timer = window.setTimeout(function check() {
+      if (document.hidden) timer = window.setTimeout(check, 1000);
+      else fallBack();
+    }, ms);
   };
   video.muted = true;
   video.poster = firstFrame;
   video.src = window.matchMedia("(max-width: 767px)").matches ? sources.phone : sources.wide;
   box.setAttribute("data-video", "on");
   video.addEventListener("error", fallBack);
+  video.addEventListener("playing", () => {
+    started = true;
+    window.clearTimeout(timer);
+  });
+  video.addEventListener("waiting", () => {
+    if (started) deadline(2500);
+  });
+  deadline(4000);
   const playing = video.play();
   if (playing && playing.catch) playing.catch(fallBack);
 }
 
-const INLINE = `(${startHeroVideo.toString()})(document.currentScript&&document.currentScript.parentNode,${JSON.stringify(SOURCES)},${JSON.stringify(FIRST_FRAME)})`;
+const INLINE = `(${startHeroVideo.toString()})(document.currentScript&&document.currentScript.parentNode,${JSON.stringify(SOURCES)},${JSON.stringify(FIRST_FRAME)},true)`;
 
 export function HeroVideo({ label }: { label: string }) {
   const ref = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
-    startHeroVideo(ref.current?.parentElement ?? null, SOURCES, FIRST_FRAME);
+    startHeroVideo(ref.current?.parentElement ?? null, SOURCES, FIRST_FRAME, false);
   }, []);
 
   return (
