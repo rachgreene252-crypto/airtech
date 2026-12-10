@@ -210,6 +210,20 @@
   animation: service-ring 2.4s ease-out infinite;
 }
 
+/* Homepage hero render (CinematicHero + HeroVideo). The finished still
+   shows until HeroVideo's inline script turns the video on (before first
+   paint); then the video, opening on its own first frame, replaces it. If
+   the video can't play, the attribute is removed and the still returns. */
+[data-hero-media] > video {
+  visibility: hidden;
+}
+[data-hero-media][data-video="on"] > video {
+  visibility: visible;
+}
+[data-hero-media][data-video="on"] > img {
+  opacity: 0;
+}
+
 html {
   /* No scroll-behavior here: Lenis owns smooth scroll. The reduced-motion
      block above restores native smooth scrolling when Lenis is off. */

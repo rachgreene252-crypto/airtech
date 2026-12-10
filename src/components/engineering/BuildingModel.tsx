@@ -283,8 +283,8 @@ function SystemLayer({
       initial={false}
       animate={{ opacity, x: offset }}
       transition={t(0.75, exploded ? index * 0.06 : (5 - index) * 0.04)}
-      onPointerEnter={onHover ? () => onHover(sys.slug) : undefined}
-      onPointerLeave={onHover ? () => onHover(null) : undefined}
+      onPointerEnter={onHover ? (e) => e.pointerType === "mouse" && onHover(sys.slug) : undefined}
+      onPointerLeave={onHover ? (e) => e.pointerType === "mouse" && onHover(null) : undefined}
       onClick={onSelect && exploded ? () => onSelect(sys.slug) : undefined}
       style={{ cursor: onSelect && exploded ? "pointer" : undefined }}
     >

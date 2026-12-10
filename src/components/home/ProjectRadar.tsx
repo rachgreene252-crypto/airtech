@@ -294,8 +294,8 @@ export function ProjectRadar() {
                           openPlace(pl.id);
                         }
                       }}
-                      onPointerEnter={() => setHover(pl.id)}
-                      onPointerLeave={() => setHover(null)}
+                      onPointerEnter={(e) => e.pointerType === "mouse" && setHover(pl.id)}
+                      onPointerLeave={(e) => e.pointerType === "mouse" && setHover(null)}
                       className="cursor-pointer outline-none [&:focus-visible>circle.node]:stroke-(--color-ink)"
                       initial={reduce ? false : { opacity: 0, scale: 0.4 }}
                       whileInView={{ opacity: 1, scale: 1 }}
@@ -450,13 +450,13 @@ function Overview({
   return (
     <div className="flex h-full flex-col">
       <PanelHeader kicker="On the map" title={`${shown} clients & projects · ${places.length} ${places.length === 1 ? "city" : "cities"}`} />
-      <ul onPointerLeave={() => onHover(null)} className="max-h-[27rem] overflow-y-auto">
+      <ul onPointerLeave={(e) => e.pointerType === "mouse" && onHover(null)} className="max-h-[27rem] overflow-y-auto">
         {places.map((pl) => (
           <li key={pl.id} className="border-b border-(--color-line)">
             <button
               type="button"
               onClick={() => onOpen(pl.id)}
-              onPointerEnter={() => onHover(pl.id)}
+              onPointerEnter={(e) => e.pointerType === "mouse" && onHover(pl.id)}
               onFocus={() => onHover(pl.id)}
               onBlur={() => onHover(null)}
               className="flex w-full items-center gap-3 px-5 py-2.5 text-left transition-colors hover:bg-(--color-paper-raised)"

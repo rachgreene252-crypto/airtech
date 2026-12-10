@@ -35,6 +35,10 @@ export function TheBuilding() {
   const inView = useInView(ref, { amount: 0.35 });
   const phone = usePhone();
 
+  // Hover previews are mouse-only (pointerType check below): on a phone,
+  // pointerenter also fires when a finger lands on a row to start a swipe,
+  // which opened rows under the finger and made the page jump mid-scroll.
+  //
   // Not on phones: there the list sits under the drawing, so each step
   // opened and closed rows (changing the page height) while the visitor
   // was scrolling past. HVAC stays open; tap any system to open it.
@@ -83,7 +87,7 @@ export function TheBuilding() {
             {/* System index */}
             <ol
               className="order-2 border-t border-(--color-line) lg:order-1 lg:border-t-0 lg:border-r"
-              onPointerLeave={() => setPreview(null)}
+              onPointerLeave={(e) => e.pointerType === "mouse" && setPreview(null)}
             >
               {SYSTEM_ORDER.map((slug, i) => {
                 const s = getServiceBySlug(slug);
@@ -104,7 +108,7 @@ export function TheBuilding() {
                       aria-pressed={pinned}
                       aria-expanded={active}
                       onClick={() => select(slug)}
-                      onPointerEnter={() => setPreview(slug)}
+                      onPointerEnter={(e) => e.pointerType === "mouse" && setPreview(slug)}
                       onFocus={() => setPreview(slug)}
                       onBlur={() => setPreview(null)}
                       className="group flex w-full items-center gap-4 py-4 pr-5 pl-6 text-left"

@@ -41,8 +41,11 @@ const DISCIPLINES = [
  * 120px, so the render (on its --color-paper stage) feathers into whatever
  * the page canvas shows. On desktop the block's height is tied to the
  * viewport (100svh - 540px, 320px min) so eyebrow, headline and Enquire
- * sit inside the first screen at 1440x900. The video itself only loads on
- * >=768px without Save-Data / reduced motion (see HeroVideo).
+ * sit inside the first screen at 1440x900.
+ *
+ * 2026-12-10: every screen, phones included, now opens on the video's first
+ * frame and plays it straight away; the finished still is only the fallback
+ * (reduced motion, Save-Data, autoplay refused). See HeroVideo.
  */
 const POSTER = "/images/hero/poster.webp";
 
@@ -50,21 +53,21 @@ export function CinematicHero() {
   return (
     <div className="relative w-full">
       <div
+        data-hero-media
+        suppressHydrationWarning
         className="relative h-[36svh] min-h-[260px] w-full overflow-hidden bg-(--color-paper) sm:h-[56svh] lg:h-[clamp(320px,calc(100svh-540px),62svh)] lg:min-h-0"
         style={{
           maskImage: "linear-gradient(to bottom, #000 calc(100% - 120px), transparent)",
           WebkitMaskImage: "linear-gradient(to bottom, #000 calc(100% - 120px), transparent)",
         }}
       >
-        {/* The still is the largest paint on every screen, so it is a real,
-            responsive image (AVIF/WebP sized to the device, fetched at high
-            priority) rather than a fixed 1920px video poster. Phones never
-            load the video and keep this; wider screens play the video over it. */}
+        {/* The finished assembly, as a responsive image: shown when the
+            video can't or shouldn't play (HeroVideo decides before first
+            paint; globals.css hides this while the video is on). */}
         <Image
           src={POSTER}
           alt=""
           fill
-          priority
           sizes="100vw"
           className="object-cover"
         />
