@@ -28,7 +28,7 @@ export function ValuesShowcase({ values }: { values: Value[] }) {
             <li key={value.title} className="border-b border-(--color-line-strong)">
               <button
                 type="button"
-                onPointerEnter={() => setActive(i)}
+                onPointerEnter={(e) => e.pointerType === "mouse" && setActive(i)}
                 onFocus={() => setActive(i)}
                 onClick={() => setActive(i)}
                 aria-pressed={on}

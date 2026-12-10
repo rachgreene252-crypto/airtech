@@ -20,13 +20,22 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
   const reduceMotion = useReducedMotionSafe();
   const lenisRef = useRef<LenisRef>(null);
   const pathname = usePathname();
+  const shownPath = useRef(pathname);
 
   // Lenis owns scroll position independently of the browser, so a
   // client-side route change (Next <Link>) left the visitor at their old
   // scroll Y on the new page — reading as "navigation dumps you in the
   // middle of the page." Force both Lenis and native scroll to the top on
   // every route change, before paint.
+  //
+  // 2026-12-10: only on an actual route change, never on first load. On a
+  // slow phone React finishes loading seconds after the page is visible;
+  // running this then threw a visitor who had already started scrolling
+  // back to the top (client: "it's getting stuck"). It also broke #anchor
+  // links on first load.
   useEffect(() => {
+    if (shownPath.current === pathname) return;
+    shownPath.current = pathname;
     lenisRef.current?.lenis?.scrollTo(0, { immediate: true });
     window.scrollTo(0, 0);
     // The new route's content mounts with a different real height than
@@ -38,6 +47,25 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     if (reduceMotion) return;
+
+    // Phones (<768px): touch scrolling is native (Lenis only smooths the
+    // wheel) and no ScrollTrigger runs there (useScrollGsap starts at 768px),
+    // so skip GSAP entirely: less JavaScript, and no ScrollTrigger.refresh().
+    // refresh() puts the scroll position back with window.scrollTo, which on
+    // a phone stops a flick dead each time a loading image changes the page
+    // height. Lenis still needs a frame loop for #anchor links.
+    if (!window.matchMedia("(min-width: 768px)").matches) {
+      let frame = requestAnimationFrame(function loop(time) {
+        lenisRef.current?.lenis?.raf(time);
+        frame = requestAnimationFrame(loop);
+      });
+      const resizeObserver = new ResizeObserver(() => lenisRef.current?.lenis?.resize());
+      resizeObserver.observe(document.documentElement);
+      return () => {
+        cancelAnimationFrame(frame);
+        resizeObserver.disconnect();
+      };
+    }
 
     let cancelled = false;
     let cleanup: (() => void) | undefined;
