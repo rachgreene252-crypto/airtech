@@ -19,8 +19,8 @@ import { useEffect, useRef } from "react";
  * - The finished still (next/image, rendered by CinematicHero) stays the
  *   fallback for reduced motion, Save-Data, 2G, no JavaScript, autoplay
  *   refused (e.g. iOS Low Power Mode), a failed download, or a slow
- *   connection (page took over 2.5 s to arrive, video not started within
- *   4 s, or stalled for 2.5 s). CSS in
+ *   connection (HTML took over 1.5 s from first byte to the hero, video not
+ *   started within 4 s, or stalled for 2.5 s). CSS in
  *   globals.css swaps the two on the box's data-video attribute.
  * - Inline scripts don't run on client-side navigations, so the effect runs
  *   the same function when the visitor comes back to the homepage via a link.
@@ -36,10 +36,15 @@ function startHeroVideo(
   pageLoad: boolean
 ) {
   if (!box) return;
-  // The page itself took over 2.5 s to arrive: the connection is too slow
-  // for the video to start cleanly, so keep the still from the outset
-  // rather than swap to the empty first frame and back.
-  if (pageLoad && performance.now() > 2500) return;
+  // The HTML took over 1.5 s to stream from its first byte to this point: the
+  // connection is too slow for the video to start cleanly, so keep the still
+  // from the outset rather than swap to the empty first frame and back.
+  // Measured from the first byte, not navigation start: a slow first
+  // connection (DNS, TLS) says nothing about download speed.
+  if (pageLoad) {
+    const nav = performance.getEntriesByType?.("navigation")[0] as PerformanceNavigationTiming | undefined;
+    if (nav && nav.responseStart > 0 && performance.now() - nav.responseStart > 1500) return;
+  }
   const video = box.querySelector("video");
   if (!video || video.getAttribute("src")) return;
   const conn = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
