@@ -18,9 +18,8 @@ import { useEffect, useRef } from "react";
  *   finished still.
  * - The finished still (next/image, rendered by CinematicHero) stays the
  *   fallback for reduced motion, Save-Data, 2G, no JavaScript, autoplay
- *   refused (e.g. iOS Low Power Mode), a failed download, or a slow
- *   connection (HTML took over 1.5 s from first byte to the hero, video not
- *   started within 4 s, or stalled for 2.5 s). CSS in
+ *   refused (e.g. iOS Low Power Mode), a failed download, or a connection
+ *   too slow for it (not started within 4 s, or stalled for 2.5 s). CSS in
  *   globals.css swaps the two on the box's data-video attribute.
  * - Inline scripts don't run on client-side navigations, so the effect runs
  *   the same function when the visitor comes back to the homepage via a link.
@@ -29,24 +28,14 @@ const SOURCES = { phone: "/videos/hero-mep-phone.mp4", wide: "/videos/hero-mep-d
 const FIRST_FRAME = "/images/hero/first-frame.webp";
 
 // Self-contained, plain JavaScript: it is also serialised into the inline script.
-function startHeroVideo(
-  box: HTMLElement | null,
-  sources: { phone: string; wide: string },
-  firstFrame: string,
-  pageLoad: boolean
-) {
-  if (!box) return;
-  // The HTML took over 1.5 s to stream from its first byte to this point: the
-  // connection is too slow for the video to start cleanly, so keep the still
-  // from the outset rather than swap to the empty first frame and back.
-  // Measured from the first byte, not navigation start: a slow first
-  // connection (DNS, TLS) says nothing about download speed.
-  if (pageLoad) {
-    const nav = performance.getEntriesByType?.("navigation")[0] as PerformanceNavigationTiming | undefined;
-    if (nav && nav.responseStart > 0 && performance.now() - nav.responseStart > 1500) return;
-  }
+function startHeroVideo(box: HTMLElement | null, sources: { phone: string; wide: string }, firstFrame: string) {
+  // Decide once per rendered hero. The inline script decides on a full page
+  // load; the effect must not then restart a video it chose not to play or
+  // gave up on. A hero React renders on a client navigation has no marker.
+  if (!box || box.hasAttribute("data-hero-init")) return;
+  box.setAttribute("data-hero-init", "");
   const video = box.querySelector("video");
-  if (!video || video.getAttribute("src")) return;
+  if (!video) return;
   const conn = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (reduced || (conn && (conn.saveData || /2g$/.test(conn.effectiveType || "")))) return;
@@ -89,13 +78,13 @@ function startHeroVideo(
   if (playing && playing.catch) playing.catch(fallBack);
 }
 
-const INLINE = `(${startHeroVideo.toString()})(document.currentScript&&document.currentScript.parentNode,${JSON.stringify(SOURCES)},${JSON.stringify(FIRST_FRAME)},true)`;
+const INLINE = `(${startHeroVideo.toString()})(document.currentScript&&document.currentScript.parentNode,${JSON.stringify(SOURCES)},${JSON.stringify(FIRST_FRAME)})`;
 
 export function HeroVideo({ label }: { label: string }) {
   const ref = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
-    startHeroVideo(ref.current?.parentElement ?? null, SOURCES, FIRST_FRAME, false);
+    startHeroVideo(ref.current?.parentElement ?? null, SOURCES, FIRST_FRAME);
   }, []);
 
   return (
