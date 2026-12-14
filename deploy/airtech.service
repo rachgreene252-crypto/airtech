@@ -15,6 +15,9 @@ Restart=always
 RestartSec=3
 # Give in-flight requests a moment on restart.
 TimeoutStopSec=20
+# Node exits 143 when systemd stops it with SIGTERM (every deploy): that is a
+# clean stop, not a failure.
+SuccessExitStatus=143
 NoNewPrivileges=true
 
 [Install]
