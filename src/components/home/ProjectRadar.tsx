@@ -59,6 +59,12 @@ const GENERIC_ROLE = "Featured in Airtech's project portfolio.";
 // so their names don't overprint each other.
 const CLUSTERED = new Set(["tansen", "butwal", "parasi", "dhulikhel"]);
 
+// Trigger the fade-in once a marker is 80px inside the top or bottom of the
+// screen. Top and bottom only: a plain "-80px" also shrinks the sides, and on
+// a phone the far-east cities (Biratnagar, Dharan, Birtamode) sit within 80px
+// of the right edge, so they never counted as "in view" and stayed invisible.
+const IN_VIEW_MARGIN = "-80px 0px";
+
 type RadarClient = Client & { industrySlug: string };
 
 function placeForText(text?: string): RadarPlace | undefined {
@@ -264,7 +270,7 @@ export function ProjectRadar() {
                           initial={reduce ? false : { pathLength: 0, opacity: 0 }}
                           whileInView={{ pathLength: 1, opacity: on ? 0.5 : 0.12 }}
                           animate={{ opacity: on ? 0.5 : 0.12 }}
-                          viewport={{ once: true, margin: "-80px" }}
+                          viewport={{ once: true, margin: IN_VIEW_MARGIN }}
                           transition={{ duration: 0.9, delay: 0.15 + i * 0.05, ease: [0.22, 1, 0.36, 1] }}
                         />
                       );
@@ -299,7 +305,7 @@ export function ProjectRadar() {
                       className="cursor-pointer outline-none [&:focus-visible>circle.node]:stroke-(--color-ink)"
                       initial={reduce ? false : { opacity: 0, scale: 0.4 }}
                       whileInView={{ opacity: 1, scale: 1 }}
-                      viewport={{ once: true, margin: "-80px" }}
+                      viewport={{ once: true, margin: IN_VIEW_MARGIN }}
                       transition={{ duration: 0.5, delay: 0.1 + i * 0.05, ease: [0.22, 1, 0.36, 1] }}
                       style={{ transformBox: "fill-box", transformOrigin: "center" }}
                     >
