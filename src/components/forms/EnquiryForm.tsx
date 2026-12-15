@@ -5,11 +5,13 @@ import { useSearchParams } from "next/navigation";
 import {
   ATTACHMENT_EXTENSIONS,
   enquirySchema,
+  firstInvalidStep,
   intentOptions,
   isAllowedAttachment,
   MAX_ATTACHMENT_BYTES,
   MAX_ATTACHMENT_FILES,
   projectStageOptions,
+  stepErrors,
   type EnquiryInput,
 } from "@/lib/enquiry";
 import { submitEnquiry } from "@/app/(site)/contact/actions";
@@ -66,6 +68,10 @@ export function EnquiryForm({ industries, initialIntent = [] }: { industries: In
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
   const formTopRef = useRef<HTMLDivElement>(null);
+  // Set the moment Send is pressed. `disabled={isPending}` only takes effect
+  // after React re-renders, so clicks landing before that (a fast
+  // double-tap, a script) could otherwise send the enquiry more than once.
+  const sendingRef = useRef(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   function update<K extends keyof EnquiryInput>(key: K, value: EnquiryInput[K]) {
@@ -84,15 +90,10 @@ export function EnquiryForm({ industries, initialIntent = [] }: { industries: In
     formTopRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
+  // Same rules as the server action (src/lib/enquiry.ts), so a step that
+  // passes here can't be rejected on Send.
   function validateStep(current: number): boolean {
-    const nextErrors: Record<string, string> = {};
-    if (current === 0 && form.intent.length === 0) nextErrors.intent = "Choose at least one option to continue.";
-    if (current === 1) {
-      if (form.name.trim().length < 2) nextErrors.name = "Enter your name.";
-      if (!form.company.trim()) nextErrors.company = "Enter your company or organisation.";
-      if (!/^\S+@\S+\.\S+$/.test(form.email)) nextErrors.email = "Enter a valid email address.";
-      if (form.phone.trim().length < 6) nextErrors.phone = "Enter a phone number.";
-    }
+    const nextErrors = stepErrors(form, current);
     setErrors(nextErrors);
     return Object.keys(nextErrors).length === 0;
   }
@@ -130,12 +131,21 @@ export function EnquiryForm({ industries, initialIntent = [] }: { industries: In
   }
 
   function handleSubmit() {
+    if (sendingRef.current) return;
     const parsed = enquirySchema.safeParse(form);
     if (!parsed.success) {
+      // Take them to the step with the problem, with the field marked.
+      const bad = firstInvalidStep(form);
+      if (bad >= 0) {
+        setErrors(stepErrors(form, bad));
+        goToStep(bad);
+        return;
+      }
       setSubmitError("Please check the earlier steps: some required details are missing.");
       return;
     }
     setSubmitError(null);
+    sendingRef.current = true;
     startTransition(async () => {
       try {
         const result = await submitEnquiry(parsed.data, files);
@@ -147,6 +157,8 @@ export function EnquiryForm({ industries, initialIntent = [] }: { industries: In
       } catch {
         // Network failure or a rejected request: keep what they typed.
         setSubmitError("We couldn't send your enquiry just now. Please try again, email info@airtech.com.np or call +977-1-5319999.");
+      } finally {
+        sendingRef.current = false;
       }
     });
   }
@@ -293,9 +305,9 @@ export function EnquiryForm({ industries, initialIntent = [] }: { industries: In
                 onChange={(e) => update("company", e.target.value)}
               />
             </Field>
-            <Field label="Designation" id="enq-designation" optional>
+            <Field label="Designation" id="enq-designation" optional error={errors.designation}>
               <input
-                {...controlProps("enq-designation")}
+                {...controlProps("enq-designation", errors.designation)}
                 type="text"
                 name="designation"
                 autoComplete="organization-title"
@@ -333,9 +345,9 @@ export function EnquiryForm({ industries, initialIntent = [] }: { industries: In
         <fieldset>
           <legend className="font-display text-2xl font-semibold mb-6">Project details</legend>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-            <Field label="Project name" id="enq-project-name" optional>
+            <Field label="Project name" id="enq-project-name" optional error={errors.projectName}>
               <input
-                {...controlProps("enq-project-name")}
+                {...controlProps("enq-project-name", errors.projectName)}
                 name="projectName"
                 autoComplete="off"
                 type="text"
@@ -343,9 +355,9 @@ export function EnquiryForm({ industries, initialIntent = [] }: { industries: In
                 onChange={(e) => update("projectName", e.target.value)}
               />
             </Field>
-            <Field label="Location" id="enq-location" optional>
+            <Field label="Location" id="enq-location" optional error={errors.location}>
               <input
-                {...controlProps("enq-location")}
+                {...controlProps("enq-location", errors.location)}
                 name="location"
                 autoComplete="off"
                 type="text"
@@ -385,9 +397,9 @@ export function EnquiryForm({ industries, initialIntent = [] }: { industries: In
                 ))}
               </select>
             </Field>
-            <Field label="Budget" id="enq-budget" optional>
+            <Field label="Budget" id="enq-budget" optional error={errors.budget}>
               <input
-                {...controlProps("enq-budget")}
+                {...controlProps("enq-budget", errors.budget)}
                 name="budget"
                 autoComplete="off"
                 type="text"
@@ -398,9 +410,9 @@ export function EnquiryForm({ industries, initialIntent = [] }: { industries: In
             </Field>
           </div>
           <div className="mt-5">
-            <Field label="Requirements" id="enq-message" optional>
+            <Field label="Requirements" id="enq-message" optional error={errors.message}>
               <textarea
-                {...controlProps("enq-message")}
+                {...controlProps("enq-message", errors.message)}
                 name="message"
                 autoComplete="off"
                 rows={4}
@@ -410,7 +422,7 @@ export function EnquiryForm({ industries, initialIntent = [] }: { industries: In
               />
             </Field>
           </div>
-          <StepNav onBack={() => goToStep(1)} onNext={() => goToStep(3)} />
+          <StepNav onBack={() => goToStep(1)} onNext={handleNext} />
         </fieldset>
       )}
 

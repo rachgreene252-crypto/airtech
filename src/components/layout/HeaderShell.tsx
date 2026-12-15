@@ -28,7 +28,11 @@ export function HeaderShell({ transparent }: { transparent: boolean }) {
             "border-(--color-line) bg-(--color-paper) md:bg-(--color-paper)/90 md:backdrop-blur md:supports-backdrop-blur:bg-(--color-paper)/75"
       )}
     >
-      <Container className="flex h-16 items-center justify-between gap-4 py-3 sm:h-18 xl:gap-6">
+      {/* Below 360px (iPhone SE 1st gen, small Androids) the logo, Enquire and
+          the menu button only fit with a smaller logo and gaps: at 320px the
+          menu button was squeezed to 26px and pushed the page 5px sideways
+          (2026-12-14 audit). 360px and up are unchanged. */}
+      <Container className="flex h-16 items-center justify-between gap-4 py-3 max-[359px]:gap-3 sm:h-18 xl:gap-6">
         <Link href="/" className="flex items-center gap-3 shrink-0">
           <Image
             src="/images/brand/airtech-logo.png"
@@ -39,7 +43,7 @@ export function HeaderShell({ transparent }: { transparent: boolean }) {
             // Eager, but normal priority, so the hero photo gets the bandwidth first.
             sizes="188px"
             loading="eager"
-            className="h-7 w-auto sm:h-8"
+            className="h-7 w-auto max-[359px]:h-6 sm:h-8"
           />
           <span className="hidden sm:inline lg:hidden xl:inline font-mono text-[0.75rem] uppercase tracking-[0.14em] text-(--color-steel)">
             {siteSettings.tagline}
@@ -49,7 +53,7 @@ export function HeaderShell({ transparent }: { transparent: boolean }) {
         <div className="ml-auto flex items-center gap-1 lg:hidden">
           {/* Phones and tablets: the one action, always one tap away (replaces
               the fixed bottom bar some pages had, which covered content). */}
-          <ButtonLink href="/contact/project-enquiry" size="md" className="px-4 py-2">
+          <ButtonLink href="/contact/project-enquiry" size="md" className="px-4 py-2 max-[359px]:px-3">
             Enquire
           </ButtonLink>
         </div>
