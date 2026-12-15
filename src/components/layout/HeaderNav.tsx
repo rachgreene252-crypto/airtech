@@ -117,11 +117,41 @@ function MobileMenu({ items, onClose }: { items: NavGroup[]; onClose: () => void
   const phone = siteSettings.phone ?? "";
   const tel = phone.replace(/[^+\d]/g, "");
   const company = footerNav.find((g) => g.title === "Company")?.links ?? [];
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+
+  // Keyboard focus (2026-12-14 audit: it stayed on the page behind the
+  // menu): start on Close, and hand it back to the menu button on close.
+  // Its own effect with no dependencies, so it runs once per open, not on
+  // every re-render of the header.
+  useEffect(() => {
+    const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    closeRef.current?.focus();
+    return () => opener?.focus({ preventScroll: true });
+  }, []);
 
   useEffect(() => {
     document.body.style.overflow = "hidden";
     function onKeyDown(e: KeyboardEvent) {
       if (e.key === "Escape") onClose();
+      // Tab and Shift+Tab cycle within the menu instead of reaching the
+      // page underneath it.
+      if (e.key === "Tab" && dialogRef.current) {
+        const items = Array.from(
+          dialogRef.current.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')
+        );
+        if (items.length === 0) return;
+        const first = items[0];
+        const last = items[items.length - 1];
+        const inside = dialogRef.current.contains(document.activeElement);
+        if (e.shiftKey && (!inside || document.activeElement === first)) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && (!inside || document.activeElement === last)) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     }
     document.addEventListener("keydown", onKeyDown);
     return () => {
@@ -135,6 +165,7 @@ function MobileMenu({ items, onClose }: { items: NavGroup[]; onClose: () => void
   // one tap away, and the phone number and email as real tap targets.
   return (
     <motion.div
+      ref={dialogRef}
       role="dialog"
       aria-modal="true"
       aria-label="Menu"
@@ -155,6 +186,7 @@ function MobileMenu({ items, onClose }: { items: NavGroup[]; onClose: () => void
           />
         </Link>
         <button
+          ref={closeRef}
           type="button"
           aria-label="Close menu"
           onClick={onClose}

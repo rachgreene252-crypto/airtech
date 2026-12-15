@@ -4,6 +4,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { milestones } from "@/content/history";
 import { services } from "@/content/services";
 import { SYSTEM_COLOR, SYSTEM_SHORT, type SystemSlug } from "@/components/engineering/model";
+import { readableTextOn } from "@/lib/contrast";
 
 /**
  * How Airtech grew (2026-10-29). The milestones as a ledger, each row
@@ -71,7 +72,7 @@ export function CapabilityGrowth() {
                               className="flex h-12 items-end rounded-[2px] border p-1.5 font-mono text-[0.6875rem] font-semibold uppercase leading-none lg:h-14 lg:text-[0.75rem]"
                               style={
                                 on
-                                  ? { background: SYSTEM_COLOR[s], borderColor: SYSTEM_COLOR[s], color: "white" }
+                                  ? { background: SYSTEM_COLOR[s], borderColor: SYSTEM_COLOR[s], color: readableTextOn(SYSTEM_COLOR[s]) }
                                   : { borderColor: "var(--color-line-strong)", borderStyle: "dashed", color: "transparent" }
                               }
                             >

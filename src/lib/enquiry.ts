@@ -19,21 +19,21 @@ export const projectStageOptions = [
   { value: "operational", label: "Operational (existing building)" },
 ] as const;
 
-const text = (max: number) => z.string().trim().max(max, `Keep this under ${max} characters`);
+const text = (max: number) => z.string().trim().max(max, `Keep this under ${max} characters.`);
 
 export const enquirySchema = z.object({
   intent: z
     .array(z.enum(intentOptions.map((o) => o.value) as [string, ...string[]]))
-    .min(1, "Choose at least one option")
+    .min(1, "Choose at least one option to continue.")
     .max(intentOptions.length),
-  name: text(120).min(2, "Enter your name"),
-  company: text(160).min(1, "Enter your company or organisation"),
+  name: text(120).min(2, "Enter your name."),
+  company: text(160).min(1, "Enter your company or organisation."),
   designation: text(120).optional(),
-  email: z.string().trim().max(254).email("Enter a valid email"),
+  email: z.string().trim().max(254, "Keep this under 254 characters.").email("Enter a valid email address."),
   phone: z
     .string()
     .trim()
-    .regex(/^\+?[0-9 ()\-]{6,20}$/, "Enter a valid phone number"),
+    .regex(/^\+?[0-9 ()\-]{6,20}$/, "Enter a phone number: 6 to 20 digits, with +, spaces, brackets or dashes if needed."),
   projectName: text(200).optional(),
   location: text(200).optional(),
   industry: text(120).optional(),
@@ -43,6 +43,49 @@ export const enquirySchema = z.object({
   /** Honeypot: hidden from people, filled in by bots. */
   website: z.string().max(500).optional(),
 });
+
+/**
+ * The form step each field is asked on: 0 What you need, 1 Contact,
+ * 2 Project. (The honeypot `website` is on none.)
+ */
+export const FIELD_STEP: Partial<Record<keyof EnquiryInput, number>> = {
+  intent: 0,
+  name: 1,
+  company: 1,
+  designation: 1,
+  email: 1,
+  phone: 1,
+  projectName: 2,
+  location: 2,
+  industry: 2,
+  projectStage: 2,
+  budget: 2,
+  message: 2,
+};
+
+/**
+ * Field errors for one form step, from the same schema the server action
+ * enforces. Checking each step against the server's rules means a step
+ * can't pass in the browser and then fail on Send (2026-12-14: a phone
+ * like "01-5319999 ext 12" or a 6000-character message used to get as far
+ * as Send and then show only "check the earlier steps").
+ */
+export function stepErrors(input: EnquiryInput, step: number): Record<string, string> {
+  const result = enquirySchema.safeParse(input);
+  if (result.success) return {};
+  const errors: Record<string, string> = {};
+  for (const issue of result.error.issues) {
+    const field = String(issue.path[0]) as keyof EnquiryInput;
+    if (FIELD_STEP[field] === step && !errors[field]) errors[field] = issue.message;
+  }
+  return errors;
+}
+
+/** The first step with an invalid field, or -1 when every step is valid. */
+export function firstInvalidStep(input: EnquiryInput): number {
+  for (const step of [0, 1, 2]) if (Object.keys(stepErrors(input, step)).length) return step;
+  return -1;
+}
 
 /**
  * Vercel Functions reject request bodies over 4.5MB, so attachments are
